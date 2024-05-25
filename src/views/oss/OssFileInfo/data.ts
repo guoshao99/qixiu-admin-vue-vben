@@ -156,3 +156,23 @@ export const retrieveDetailFormSchema: DescItem[] = [
     label: '上传时间',
   },
 ];
+
+/**
+ * 新增/编辑表单
+ */
+export const insertOrUpdateFormSchema: FormSchema[] = [
+  {
+    field: 'id',
+    // 只是为了把ID带过来
+    label: '主键ID',
+    component: 'Render',
+    ifShow: false,
+  },
+  {
+    field: 'fileCategoryId',
+    label: '文件分类',
+    required: false,
+    component: 'Select',
+    componentProps: {},
+  },
+];

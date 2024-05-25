@@ -1,5 +1,5 @@
 import { defHttp } from '@/utils/http/axios';
-import { OssFileInfoApiResult } from './model/OssFileInfoModel';
+import { OssFileInfoApiResult, OssFileInfoInsertOrUpdateForm } from './model/OssFileInfoModel';
 import { getToken } from '@/utils/auth';
 import { getAppEnvConfig } from '@/utils/env';
 
@@ -56,4 +56,27 @@ export const downloadOssFileApi = (id: string) => {
   const { VITE_GLOB_UPLOAD_URL } = getAppEnvConfig();
   // 拼串在新窗口打开
   window.open(`${VITE_GLOB_UPLOAD_URL}/${id}?Authorization=${Authorization}`);
+};
+
+/**
+ * 上传文件信息-上传
+ */
+export const uploadOssFileInfoApi = (ids: string[]) => {
+  return defHttp.delete<void>({
+    url: Api.REST,
+    params: {
+      ids: ids,
+    },
+  });
+};
+
+/**
+ * 上传文件信息-修改
+ */
+
+export const updateOssFileInfoApi = (id: string, updateForm: OssFileInfoInsertOrUpdateForm) => {
+  return defHttp.put<void>({
+    url: `${Api.REST}`,
+    params: updateForm,
+  });
 };

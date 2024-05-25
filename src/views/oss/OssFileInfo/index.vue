@@ -3,6 +3,10 @@
     <BasicTable @register="registerTable">
       <template #toolbar>
         <!--    不允许新增    -->
+        <!--    新增按钮    -->
+        <a-button v-if="hasPermission('OssFileInfo:create')" type="primary" @click="handleInsert">
+          上传
+        </a-button>
       </template>
       <template #action="{ record }">
         <!--   每行最右侧一列的工具栏   -->
@@ -15,6 +19,12 @@
               onClick: handleRetrieveDetail.bind(null, record),
             },
             // 不允许编辑
+            {
+              tooltip: '编辑',
+              ifShow: hasPermission('OssFileInfo:update'),
+              icon: 'clarity:note-edit-line',
+              onClick: handleUpdate.bind(null, record),
+            },
             {
               tooltip: '删除',
               ifShow: hasPermission('OssFileInfo:delete'),
@@ -37,6 +47,8 @@
     </BasicTable>
     <!--  详情侧边抽屉  -->
     <OssFileInfoDetailDrawer @register="registerDetailDrawer" />
+    <!--  编辑侧边抽屉  -->
+    <OssFileInfoUpdateDrawer @register="registerUpdateDrawer" @success="handleSuccess" />
   </div>
 </template>
 <script lang="ts" setup>
@@ -50,9 +62,11 @@
     listOssFileInfoApi,
   } from '@/api/oss/OssFileInfoApi';
   import OssFileInfoDetailDrawer from './detail-drawer.vue';
+  import OssFileInfoUpdateDrawer from './update-drawer.vue';
 
   // 查看详情
   const [registerDetailDrawer, { openDrawer: openDetailDrawer }] = useDrawer();
+  const [registerUpdateDrawer, { openDrawer: openUpdateDrawer }] = useDrawer();
   const [registerTable, { reload }] = useTable({
     title: '上传文件信息',
     api: listOssFileInfoApi,
@@ -84,6 +98,32 @@
    */
   function handleRetrieveDetail(record: Recordable) {
     openDetailDrawer(true, { record });
+  }
+
+  /**
+   * 单击新增按钮事件
+   */
+  function handleInsert() {
+    openUpdateDrawer(true, {
+      isUpdateView: false,
+    });
+  }
+
+  /**
+   * 编辑成功后事件
+   */
+  function handleSuccess() {
+    reload();
+  }
+
+  /**
+   * 单击编辑按钮事件
+   */
+  function handleUpdate(record: Recordable) {
+    openUpdateDrawer(true, {
+      record,
+      isUpdateView: true,
+    });
   }
 
   /**
