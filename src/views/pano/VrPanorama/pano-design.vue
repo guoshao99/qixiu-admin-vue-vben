@@ -1822,8 +1822,370 @@
                   </div>
                 </div>
 
-                
+                <!-- 基础信息表单 benig-->
+                <div
+                  class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
+                >
+                  <div class="flex h-50 items-center px-10">
+                    <div class="Title-fiRxjo kysLRI text-xl font-medium">作品信息</div>
+                    <div class="inline-block ml-10">
+                      <div
+                        >
+                        <!-- <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-off_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-off_svg__b" fill="#fff"><use xlink:href="#collapse-off_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-off_svg__a"></use><path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg> -->
+                        <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOn-hohULD IconOn-hohULD eLvBmp"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2l-.001-1.086L0 9.939l1.414-1.414 1.56 1.561V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-on_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-on_svg__b" fill="#fff"><use xlink:href="#collapse-on_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-on_svg__a"></use><path fill="#909090" mask="url(#collapse-on_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg>
+                      </div> </div
+                    ><svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconClose-cPStkx NjMdy ml-auto"
+                    >
+                      <defs>
+                        <path
+                          d="M10.59 0L12 1.41 7.409 5.998 12 10.591 10.59 12 6 7.409 1.409 12 0 10.59 4.59 6 0 1.41 1.41 0 6 4.59 10.59 0z"
+                          id="close_svg__a"
+                        />
+                      </defs>
+                      <g transform="translate(2 2)" fill="none" fill-rule="evenodd">
+                        <mask id="close_svg__b" fill="#fff">
+                          <use xlink:href="#close_svg__a" />
+                        </mask>
+                        <use fill="#FFF" xlink:href="#close_svg__a" />
+                        <path fill="#909090" mask="url(#close_svg__b)" d="M-7-6h25v25H-7z" />
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="flex-grow">
+                    <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+                      <div
+                        style="
+                          position: absolute;
+                          inset: 0px;
+                          overflow: scroll;
+                          margin-right: -17px;
+                          margin-bottom: -17px;
+                        "
+                      >
+                        <div class="p-10">
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>作品封面</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div
+                                class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-115"
+                              >
+                                <div class="absolute inset-3 flex items-center justify-center">
+                                  <img
+                                    class="Image-bQSkvr hyFyhU max-h-full max-w-full"
+                                    type="1"
+                                    src="./720漫游编辑-123213_files/thumb(2).jpg"
+                                    draggable="false"
+                                /></div>
+                              </div>
+                              <div class="mt-10 flex items-center justify-between">
+                                <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                                  建议尺寸：512x512</div
+                                ><button
+                                  class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                                  >设置封面</button
+                                >
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>作品标题</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative h-115">
+                                <textarea
+                                  class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                                  maxlength="500"
+                                  placeholder="请输入作品标题"
+                                >123213</textarea
+                                >
+                                <div
+                                  class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                                >
+                                  6/500</div
+                                >
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>作品分类</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative"
+                                ><button
+                                  class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                                  id="downshift-94-toggle-button"
+                                  aria-haspopup="listbox"
+                                  aria-expanded="false"
+                                  aria-labelledby="downshift-94-label downshift-94-toggle-button"
+                                  @click="rightOpenOrShrink($event)"
+                                >
+                                  <div class="flex truncate">装修记录</div
+                                  ><svg
+                                    width="16"
+                                    height="16"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
+                                  >
+                                    <path
+                                      d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
+                                      fill-rule="evenodd"
+                                      fill="#909090"
+                                    />
+                                  </svg>
+                                </button>
+                                <div
+                                  class="absolute z-30 mt-5 w-full select-none overflow-hidden rounded bg-white text-black focus:outline-none top-35"
+                                  id="downshift-94-menu"
+                                  role="listbox"
+                                  aria-labelledby="downshift-94-label"
+                                  tabindex="-1"
+                                >
+                                </div>
+                              </div>
+                              <div class="mt-20">所在城市</div>
+                              <div class="relative mt-10">
+                                <div class="relative flex items-center h-30 w-full">
+                                  <input
+                                    class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                                    placeholder="请输入所在城市"
+                                    id="headlessui-combobox-input-19"
+                                    role="combobox"
+                                    type="text"
+                                    aria-expanded="false"
+                                  />
+                                  <div class="absolute right-0 flex items-center"> </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>作品关键词</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative h-100">
+                                <textarea
+                                  class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                                  placeholder="请输入作品关键词，准确的关键词将利于搜索引擎搜索和收录，关键词间使用“,“分割，例：关键词1,关键词2"
+                                  maxlength="500"
+                                >
+123</textarea
+                                >
+                                <div
+                                  class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                                >
+                                  3/500</div
+                                >
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>作品简介</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative h-300">
+                                <textarea
+                                  class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                                  placeholder="请输入作品简介"
+                                  maxlength="10000"
+                                ></textarea>
+                                <div
+                                  class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                                >
+                                  0/10000</div
+                                >
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>第3方ID</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative flex items-center h-30"
+                                ><input
+                                  class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-55"
+                                  maxlength="50"
+                                  placeholder="请输入第3方平台对应ID"
+                                  value=""
+                                />
+                                <div class="absolute right-0 flex items-center">
+                                  <div class="mr-10 text-black-gray">0/50</div>
+                                </div>
+                              </div>
+                              <div class="mt-10 text-sm text-orange">
+                                注：通过第3方平台ID（如：房源ID，楼盘ID，项目ID等等）可以更方便地将720漫游作品与第3方平台内容的ID快速关联起来，用于企业用户播放器SDK接入或API接口调用等应用场景
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        style="
+                          position: absolute;
+                          height: 6px;
+                          right: 2px;
+                          bottom: 2px;
+                          left: 2px;
+                          border-radius: 3px;
+                        "
+                      >
+                        <div
+                          style="
+                            position: relative;
+                            display: block;
+                            height: 100%;
+                            cursor: pointer;
+                            border-radius: inherit;
+                            background-color: rgba(0, 0, 0, 0.2);
+                            width: 0px;
+                          "
+                        >
+                        </div>
+                      </div>
+                      <div
+                        style="
+                          position: absolute;
+                          width: 6px;
+                          right: 2px;
+                          bottom: 2px;
+                          top: 2px;
+                          border-radius: 3px;
+                        "
+                      >
+                        <div
+                          style="
+                            position: relative;
+                            display: block;
+                            width: 100%;
+                            cursor: pointer;
+                            border-radius: inherit;
+                            background-color: rgba(0, 0, 0, 0.2);
+                            height: 436px;
+                            transform: translateY(0px);
+                          "
+                        >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-10"
+                    ><button
+                      class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                      >完成设置</button
+                    ><button
+                      class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                      >取消设置</button
+                    >
+                  </div>
+                </div>
 
+                <!-- 基础信息表单 end-->
               </div>
               <div
                 style="
@@ -1926,6 +2288,8 @@
     sceneGroupSvgEvent('.IconMore-iIkDoK');
     sceneGroupSvgEvent('.IconPlus-hmSMER');
     sceneGroupSvgEvent('.IconArrow-iORbpK');
+    sceneGroupSvgEvent('.IconOff-gOYnoh');
+    sceneGroupSvgEvent('.IconOn-hohULD');
     panoFunMenu.value = await listAllVrFunMenuApi();
   });
 
