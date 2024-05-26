@@ -1,0 +1,66 @@
+import { defHttp } from '@/utils/http/axios';
+import { VrPanoramaApiResult, VrPanoramaInsertOrUpdateForm } from './model/VrPanoramaModel';
+
+enum Api {
+  REST = '/api/v1/vr-panoramas',
+}
+
+/**
+ * vr全景-分页列表
+ */
+export const listVrPanoramaApi = (queryForm: any) => {
+  // 选择的是日期，补全时分秒部分
+  if (queryForm.beginAt) {
+    queryForm.beginAt += ' 00:00:00';
+  }
+
+  if (queryForm.endAt) {
+    queryForm.endAt += ' 23:59:59';
+  }
+
+  return defHttp.get<VrPanoramaApiResult[]>({
+    url: Api.REST,
+    params: queryForm,
+  });
+};
+
+/**
+ * vr全景-详情
+ */
+export const retrieveVrPanoramaApi = (id: string) => {
+  return defHttp.get<VrPanoramaApiResult>({
+    url: `${Api.REST}/${id}`,
+  });
+};
+
+/**
+ * vr全景-新增
+ */
+export const insertVrPanoramaApi = (insertForm: VrPanoramaInsertOrUpdateForm) => {
+  return defHttp.post<void>({
+    url: Api.REST,
+    params: insertForm,
+  });
+};
+
+/**
+ * vr全景-编辑
+ */
+export const updateVrPanoramaApi = (id: string, updateForm: VrPanoramaInsertOrUpdateForm) => {
+  return defHttp.put<void>({
+    url: `${Api.REST}/${id}`,
+    params: updateForm,
+  });
+};
+
+/**
+ * vr全景-删除
+ */
+export const deleteVrPanoramaApi = (ids: string[]) => {
+  return defHttp.delete<void>({
+    url: Api.REST,
+    params: {
+      ids: ids,
+    },
+  });
+};

@@ -1,0 +1,1983 @@
+<template>
+  <Loading :loading="loading" :absolute="absolute" :tip="tip" />
+  <BasicModal
+    v-bind="$attrs"
+    @register="register"
+    :showCancelBtn="false"
+    :defaultFullscreen="true"
+    :showOkBtn="false"
+    :canFullscreen="false"
+    :closable="false"
+    title="全景设计"
+  >
+    <div id="app">
+      <div class="fixed inset-0 flex flex-col bg-black px-10 pt-15 pb-10 text-base text-white">
+        <div class="relative flex h-30 items-center justify-center"
+          ><a
+            @click="quitDesign"
+            class="Button-jTjrsS fToPnQ flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
+            ><img :src="getImageUrl('quit.png')" class="Icon-dCXBMr bFdKfA" />
+            <div class="ml-5">退出</div>
+          </a>
+          <!-- <button
+            class="Button-jTjrsS fToPnQ ml-10 flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
+          >
+            <img :src="getImageUrl('muban.png')" class="Icon-dCXBMr bFdKfA" />
+            <div class="ml-5">模板：经典1.0</div>
+          </button>
+          <a
+            class="BorderedButton-bOPeGP cVKQYs ml-10 flex-shrink-0 flex items-center justify-center rounded outline outline-1 focus:outline px-10 text-orange bg-orange bg-opacity-10 hover:text-orange-active h-30 text-base"
+            target="_blank"
+            ><img
+              :src="getImageUrl('vip.png')"
+              alt=""
+              class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+            />
+            <div class="ml-5">开通会员服务，解锁全部模板功能</div>
+          </a> -->
+          <div class="absolute inline-flex items-center justify-center">
+            <button
+              class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+            >
+              基础设置
+            </button>
+            <!-- <button
+              class="Button-jTjrsS fToPnQ ml-10 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
+            >
+              沙盘编辑
+            </button> -->
+          </div>
+          <button
+            class="Button-jTjrsS fToPnQ ml-auto flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
+          >
+            <img :src="getImageUrl('code_share.png')" class="Icon-dCXBMr bFdKfA" />
+            <div class="ml-5">分享</div>
+          </button>
+          <button
+            class="Button-jTjrsS fToPnQ ml-10 flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
+          >
+            <img :src="getImageUrl('yulan.png')" class="Icon-dCXBMr bFdKfA" />
+            <div class="ml-5">预览</div>
+          </button>
+          <button
+            class="Button-jTjrsS fToPnQ ml-10 flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+          >
+            <img :src="getImageUrl('baocun.png')" class="Icon-dCXBMr bFdKfA" />
+            <div class="ml-5">保存</div>
+          </button>
+        </div>
+        <div class="mt-15 flex flex-1">
+          <div class="flex w-40 flex-shrink-0 flex-col">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <Tooltip placement="right" v-for="(item, index) in panoFunMenu" :key="index">
+                  <template #title>{{ item.prompt }}</template>
+                  <div class="mb-5" @click="funMenuClick(item, index)" :data-index="index">
+                    <a
+                      aria-current="page"
+                      class="relative flex w-40 flex-col items-center justify-center rounded py-5"
+                      :class="
+                        panoFunMenuSelIndex == index
+                          ? 'bg-blue text-white'
+                          : 'text-black-gray hover:bg-black-border'
+                      "
+                      ><img
+                        :src="getImageUrl(item.menuImg)"
+                        alt=""
+                        class="Toolbar__Img-elPZQG hVqGve"
+                      />
+                      <div class="text-sm">{{ item.menuName }}</div>
+                    </a>
+                  </div>
+                </Tooltip>
+                <!-- <div class="mb-5">
+                  <a
+                    aria-current="page"
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 bg-blue text-white"
+                    ><img
+                      :src="getImageUrl('global.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">全局</div>
+                  </a>
+                </div>
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('shijiao.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">视角</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('redian.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">热点</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('tuceng.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">图层</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('yinyue.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">音乐</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('daolan.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">导览</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('texiao.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">特效</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('zhezhao.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">遮罩</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('shapan.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">沙盘</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('zimu.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">字幕</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('biaochi.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">标尺</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('duibi.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">对比</div>
+                  </a></div
+                >
+                <div class="mb-5"
+                  ><a
+                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
+                    ><img
+                      :src="getImageUrl('zhibeizheng.png')"
+                      alt=""
+                      class="Toolbar__Img-elPZQG hVqGve"
+                    />
+                    <div class="text-sm">指北针</div>
+                  </a></div
+                > -->
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 0px;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="mx-10 flex flex-grow flex-col">
+            <div
+              class="relative flex flex-grow items-center justify-center overflow-hidden rounded bg-black-#28"
+            >
+              <div class="absolute inset-0 flex items-center justify-center py-10">
+                <div
+                  class="relative flex items-center justify-center overflow-hidden rounded"
+                  style="position: absolute; inset: 0px"
+                >
+                  <div class="absolute inset-0" id="krp">
+                    <div
+                      id="player_krp"
+                      tabindex="-1"
+                      style="
+                        position: relative;
+                        overflow: hidden;
+                        height: 100%;
+                        line-height: normal;
+                        font-weight: normal;
+                        font-style: normal;
+                        outline: 0px;
+                        -webkit-tap-highlight-color: transparent;
+                        background: rgb(0, 0, 0);
+                        width: 100%;
+                      "
+                    >
+                      <div
+                        style="
+                          position: absolute;
+                          left: 0px;
+                          top: 0px;
+                          width: 873px;
+                          height: 679px;
+                          overflow: hidden;
+                          user-select: none;
+                          touch-action: none;
+                          -webkit-tap-highlight-color: transparent;
+                          cursor: default;
+                        "
+                      >
+                        <div
+                          style="
+                            position: absolute;
+                            left: 0px;
+                            top: 0px;
+                            width: 100%;
+                            height: 100%;
+                            overflow: hidden;
+                            pointer-events: none;
+                          "
+                        >
+                          <canvas
+                            width="873"
+                            height="679"
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: 0px;
+                              width: 873px;
+                              height: 679px;
+                            "
+                          ></canvas>
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            left: 0px;
+                            top: 0px;
+                            width: 100%;
+                            height: 100%;
+                            overflow: hidden;
+                            user-select: none;
+                            transform-style: preserve-3d;
+                          "
+                        >
+                          <div
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: 0px;
+                              width: 100%;
+                              height: 100%;
+                              overflow: hidden;
+                              user-select: none;
+                              transform-style: preserve-3d;
+                            "
+                          ></div>
+                          <div
+                            style="
+                              display: none;
+                              position: absolute;
+                              z-index: 3001;
+                              overflow: visible;
+                              opacity: 1;
+                              cursor: pointer;
+                              pointer-events: auto;
+                            "
+                          ></div>
+                          <div
+                            style="
+                              position: absolute;
+                              z-index: 3001;
+                              overflow: visible;
+                              opacity: 1;
+                              cursor: default;
+                              pointer-events: none;
+                              background: none;
+                              width: 0px;
+                              height: 0px;
+                              transform: translateZ(1e12px) translate(0px, 0px) translate(0px, 0px)
+                                rotate(0deg) translate(0px, 0px);
+                            "
+                          ></div>
+                          <div
+                            style="
+                              position: absolute;
+                              z-index: 3001;
+                              overflow: visible;
+                              opacity: 1;
+                              cursor: pointer;
+                              pointer-events: auto;
+                              background: none;
+                              width: 0px;
+                              height: 0px;
+                              transform: translateZ(1e12px) translate(0px, 0px) translate(0px, 0px)
+                                rotate(0deg) translate(0px, 0px);
+                            "
+                          ></div>
+                          <div
+                            style="
+                              display: none;
+                              position: absolute;
+                              z-index: 3001;
+                              overflow: visible;
+                              opacity: 0;
+                              color: rgb(0, 0, 0);
+                              text-size-adjust: none;
+                              pointer-events: auto;
+                              background: none;
+                              cursor: pointer;
+                              width: 87px;
+                              height: 35px;
+                              transform: translateZ(1e12px) translate(393px, 24px)
+                                translate(0px, -17.5px) rotate(0deg) translate(0px, 17.5px);
+                            "
+                          >
+                            <div
+                              style="
+                                position: absolute;
+                                top: 0px;
+                                left: 0px;
+                                transform-origin: 0px 0px;
+                                transform: scale(1);
+                                width: 100%;
+                                height: 100%;
+                                font-size: 12px;
+                                font-family: Arial;
+                                line-height: normal;
+                                color: rgb(0, 0, 0);
+                                pointer-events: none;
+                                visibility: visible;
+                              "
+                            >
+                              <div
+                                style="
+                                  position: absolute;
+                                  white-space: nowrap;
+                                  background-color: rgba(0, 0, 0, 0.5);
+                                "
+                              >
+                                <div
+                                  style="margin: 6px 10px 6px 10px; color: #ffffff; font-size: 20px"
+                                >
+                                  Exit VR
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              display: none;
+                              position: absolute;
+                              z-index: 3001;
+                              overflow: visible;
+                              opacity: 0;
+                              color: rgb(0, 0, 0);
+                              text-size-adjust: none;
+                              pointer-events: auto;
+                              background: none;
+                              cursor: pointer;
+                              width: 106px;
+                              height: 35px;
+                              transform: translateZ(1e12px) translate(384px, 620px)
+                                translate(0px, 17.5px) rotate(0deg) translate(0px, -17.5px);
+                            "
+                          >
+                            <div
+                              style="
+                                position: absolute;
+                                top: 0px;
+                                left: 0px;
+                                transform-origin: 0px 0px;
+                                transform: scale(1);
+                                width: 100%;
+                                height: 100%;
+                                font-size: 12px;
+                                font-family: Arial;
+                                line-height: normal;
+                                color: rgb(0, 0, 0);
+                                pointer-events: none;
+                                visibility: visible;
+                              "
+                            >
+                              <div
+                                style="
+                                  position: absolute;
+                                  white-space: nowrap;
+                                  background-color: rgba(0, 0, 0, 0.5);
+                                "
+                              >
+                                <div
+                                  style="margin: 6px 10px 6px 10px; color: #ffffff; font-size: 20px"
+                                >
+                                  VR Setup
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            style="
+                              position: absolute;
+                              z-index: 3001;
+                              overflow: visible;
+                              opacity: 1;
+                              cursor: default;
+                              pointer-events: none;
+                              background: none;
+                              width: 0px;
+                              height: 0px;
+                              transform: translateZ(1e12px) translate(0px, 0px) translate(0px, 0px)
+                                rotate(0deg) translate(0px, 0px);
+                            "
+                          >
+                            <video
+                              style="
+                                pointer-events: none;
+                                position: absolute;
+                                width: 100%;
+                                height: 100%;
+                                left: 0px;
+                                top: 0px;
+                                opacity: 1;
+                                background-color: transparent;
+                                transform: translateZ(0px);
+                                transform-origin: 0px 0px;
+                              "
+                            ></video>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        style="
+                          position: absolute;
+                          left: 0px;
+                          bottom: -1px;
+                          width: 100%;
+                          height: 156px;
+                          overflow: hidden;
+                          display: none;
+                          transform: translateZ(2e12px);
+                          z-index: 999999999;
+                        "
+                      >
+                        <div
+                          style="
+                            position: absolute;
+                            left: 0px;
+                            top: 0px;
+                            width: 100%;
+                            height: 100%;
+                            overflow: hidden;
+                            background-color: rgb(0, 0, 0);
+                            box-sizing: border-box;
+                            border-top: 1px solid rgba(255, 255, 255, 0.8);
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+                            opacity: 0.6;
+                          "
+                        ></div>
+                        <pre
+                          style="
+                            position: absolute;
+                            left: 5px;
+                            top: 0px;
+                            margin: 6px 0px;
+                            padding: 0px 16px 0px 0px;
+                            border: 0px;
+                            border-radius: 0px;
+                            width: 100%;
+                            height: 146px;
+                            overflow: hidden auto;
+                            text-align: left;
+                            white-space: pre-line;
+                            text-size-adjust: none;
+                            cursor: text;
+                            display: block !important;
+                            background: none !important;
+                            font-family: 'Courier New' !important;
+                            font-size: 11px !important;
+                            line-height: 1.2 !important;
+                            color: rgb(255, 255, 255) !important;
+                          "
+                        ><div>INFO: krpano 1.20.11 (build 2022-03-07)</div><div>INFO: HTML5/Desktop - Chrome 125.0 - WebGL<span
+                                                id="player_krp_log_extrainfo"></span></div><div>INFO: Registered to: OTHINK Technology Co.,Ltd.</div><div>INFO: Lensflare plugin 4.5 :: (build: 2018-10-03)</div></pre>
+                        <div
+                          style="
+                            position: absolute;
+                            right: 0px;
+                            top: 6px;
+                            padding: 0px 4px;
+                            height: 30px;
+                            user-select: none;
+                            cursor: pointer;
+                            -webkit-tap-highlight-color: transparent;
+                            font-family: 'Courier New';
+                            font-size: 10px;
+                            color: rgb(255, 255, 255);
+                          "
+                        >
+                          CLOSE
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            right: 2px;
+                            bottom: 4px;
+                            padding: 0px 4px 4px;
+                            height: 14px;
+                            user-select: none;
+                            cursor: pointer;
+                            -webkit-tap-highlight-color: transparent;
+                            font-family: 'Courier New';
+                            font-size: 14px;
+                            color: rgb(170, 170, 170);
+                          "
+                        >
+                          ⇵
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            right: 0px;
+                            bottom: 18px;
+                            padding: 0px 4px 4px;
+                            height: 12px;
+                            user-select: none;
+                            cursor: pointer;
+                            -webkit-tap-highlight-color: transparent;
+                            font-family: 'Courier New';
+                            font-size: 10px;
+                            color: rgb(15, 255, 0);
+                            display: none;
+                          "
+                        >
+                          LAYERS
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            right: 0px;
+                            bottom: 36px;
+                            padding: 4px 4px 0px;
+                            height: 12px;
+                            user-select: none;
+                            cursor: pointer;
+                            -webkit-tap-highlight-color: transparent;
+                            font-family: 'Courier New';
+                            font-size: 10px;
+                            color: rgb(15, 255, 0);
+                            display: none;
+                          "
+                        >
+                          HOTSPOTS
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            right: 0px;
+                            bottom: 50px;
+                            padding: 4px 4px 0px;
+                            height: 12px;
+                            user-select: none;
+                            cursor: pointer;
+                            -webkit-tap-highlight-color: transparent;
+                            font-family: 'Courier New';
+                            font-size: 10px;
+                            color: rgb(15, 255, 0);
+                            display: none;
+                          "
+                        >
+                          PANO
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="absolute flex left-10 bottom-0 z-[5000]">
+                    <div class="Theme8CustomButton css-1r5ng6f"
+                      ><img
+                        :src="getImageUrl('scene.png')"
+                        class="Theme8CustomButtonImgWp"
+                        alt=""
+                      />
+                      <div class="Theme8CustomText">场景选择</div>
+                    </div>
+                  </div>
+                  <div class="absolute top-20 left-20">
+                    <div class="mb-15 flex items-center" style="color: rgb(255, 255, 255)">
+                      <div class="mr-20">创作者：181*****278</div>
+                      <div>～人来过</div>
+                    </div>
+                    <svg
+                      width="60"
+                      height="32.8200439453125"
+                      viewBox="0 0 50 27.35003662109375"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                    >
+                      <path
+                        fill="rgba(255,255,255,1)"
+                        fill-rule="evenodd"
+                        d="M22.097 16.018a.85.85 0 0 1-.599 1.448h-10.35a.88.88 0 0 1-.88-.747 9.774 9.774 0 0 1-.036-.388 4.763 4.763 0 0 1-.015-.343c0-.358.024-.717.074-1.072a6.943 6.943 0 0 1 .999-2.702c.273-.433.585-.84.93-1.216.274-.3.564-.585.867-.855.144-.13.3-.263.462-.397.15-.124.305-.248.474-.38a40.45 40.45 0 0 1 1.681-1.222c1.42-.991 2.356-1.867 2.861-2.678.24-.385.379-.757.413-1.105.006-.068.01-.136.008-.203-.025-1.052-.442-1.748-1.277-2.128l-.133-.056a3.868 3.868 0 0 0-.727-.202 6.86 6.86 0 0 0-.957-.1c-.149-.006-.308-.009-.483-.009h-1.736a.853.853 0 0 1-.697-.36.768.768 0 0 1-.149-.449.848.848 0 0 1 .846-.851h1.71C15.476 0 15.569 0 15.662 0c.568-.005 1.135.039 1.695.13 2.201.382 3.24 1.653 3.27 4 .005.368-.036.736-.122 1.094a4.8 4.8 0 0 1-.462 1.184c-.734 1.339-2.061 2.395-3.264 3.25-.481.339-.979.688-1.457 1.055-.408.311-.8.644-1.173.997a8.288 8.288 0 0 0-.995 1.122c-.098.135-.19.273-.274.409a5.571 5.571 0 0 0-.527 1.115 5.028 5.028 0 0 0-.19.742 5.395 5.395 0 0 0-.074.673h9.41c.141 0 .28.036.403.104a.848.848 0 0 1 .196.143ZM10.991.557l.005.011-.001-.003a.842.842 0 0 1-.792 1.13H.843A.84.84 0 0 1 .001.868L0 .856V.85A.85.85 0 0 1 .842 0h9.361c.354 0 .67.223.788.557Zm21.465 1.249A5.476 5.476 0 0 0 28.386 0h-.502a5.684 5.684 0 0 0-1.107.111c-.09.019-.18.037-.267.062a5.505 5.505 0 0 0-4.124 5.337v6.472a5.505 5.505 0 0 0 4.39 5.4c.365.074.736.111 1.108.111h.503a5.468 5.468 0 0 0 4.068-1.805 5.505 5.505 0 0 0 1.43-3.704V5.513a5.505 5.505 0 0 0-1.43-3.706v-.001ZM48.333.673H37.044c-.409 0-.737.38-.737.848 0 .469.33.848.737.848h11.289c.409 0 .737-.38.737-.848 0-.468-.33-.848-.737-.848ZM32.19 5.765v5.968a4.035 4.035 0 0 1-.4 1.761 4.106 4.106 0 0 1-1.81 1.858c-2.702 1.378-5.905-.586-5.9-3.618v-5.97c-.007-3.034 3.197-5 5.898-3.62a3.937 3.937 0 0 1 .536.331 4.11 4.11 0 0 1 1.276 1.528c.265.55.401 1.152.4 1.762ZM2.62 16.225l5.771-13.52 1.856-.012-6.061 14.196a.853.853 0 0 1-1.116.448.477.477 0 0 1-.058-.03l-.013-.007a.847.847 0 0 1-.379-1.075ZM49.157 5.661H36.248a.846.846 0 0 0-.843.849.846.846 0 0 0 .843.848h12.91A.845.845 0 0 0 50 6.51a.846.846 0 0 0-.843-.849Zm-3.574 5.077a.795.795 0 0 1 1.116.14c.87 1.163 1.632 2.464 2.311 3.874a1.684 1.684 0 0 1-1.512 2.424H37.473a1.33 1.33 0 0 1-1.196-1.91c1.11-2.288 2.357-4.944 3.518-7.027h1.757c-1.202 2.189-2.364 4.74-3.238 6.72a.419.419 0 0 0 .383.589h8.44a.33.33 0 0 0 .303-.458c-.491-1.13-1.183-2.201-1.997-3.236a.795.795 0 0 1 .14-1.116ZM26.464 25.664v-3.492h-.714v.966q-.12-.132-.285-.291-.165-.159-.387-.357-.366-.318-.624-.516l.126-.234-.708-.246q-.246.486-.708 1.026-.456.54-.942.912l.444.582q.048-.03.09-.066.042-.036.09-.072v2.364q0 .234.036.396t.123.264q.087.102.228.15.141.048.351.054l.363.009q.153.003.282.003.13 0 .25-.003t.263-.009q.234-.006.381-.045t.24-.114q.093-.075.138-.192.045-.117.075-.285l.042-.267q.024-.159.036-.339l-.714-.216q0 .048-.003.114t-.009.135l-.012.132q-.006.063-.012.105-.018.15-.08.198-.064.048-.232.066-.072.006-.174.009-.102.003-.207.003t-.204-.003q-.099-.003-.17-.009-.097-.006-.154-.024-.057-.018-.084-.06-.027-.042-.036-.111-.009-.069-.009-.189v-1.86h.96v.132q0 .084-.003.177-.003.093-.009.183-.006.09-.012.15-.012.132-.042.174-.03.042-.168.042-.222 0-.438-.018l.12.732q.084 0 .25-.009.164-.009.266-.021.234-.036.366-.09.132-.054.204-.135.072-.081.093-.192.021-.111.033-.261.006-.096.012-.252l.012-.342q.006-.186.01-.393l.002-.405.084.096.456-.54v2.484h.714Zm-8.646-3.666.036.138h-2.208v1.314h.792v-.588h3.57v.588h.822v-1.314h-2.118l-.024-.072q-.012-.036-.024-.084-.036-.12-.075-.24t-.069-.192l-.81.096q.024.066.051.153.027.087.057.201Zm29.142.453q-.21-.207-.384-.345l-.522.474.18.168q.084.078.165.159l.168.168q.087.087.19.195-.343.024-.694.042-.35.018-.663.03-.312.012-.564.018-.252.006-.396.006.126-.09.288-.255.162-.165.366-.393.174-.198.333-.393.16-.195.315-.429l-.75-.336q-.138.21-.324.444t-.42.492q-.468.516-.72.684-.102.072-.225.126-.123.054-.26.084l.125.738q.504-.006 1.038-.021.534-.015 1.074-.036.54-.021 1.071-.048.531-.027 1.035-.057.084.102.156.195.072.093.132.177l.558-.48q-.132-.174-.339-.417-.207-.243-.465-.513t-.468-.477Zm-17.583 1.29q-.189.345-.369.609l.588.486.24-.372v2.694h.792v-3.162l.54.408q.228-.3.42-.612.192-.312.354-.642h.084v4.044h.786v-1.146h1.518v-.798h-1.518v-.678h1.392v-.786h-1.392v-.636h1.68v-.774H32.29q.06-.138.111-.276l.105-.282-.75-.21q-.198.612-.5 1.185-.304.573-.628 1.029v-.918q.096-.246.19-.513.092-.267.194-.579l-.726-.222q-.09.324-.234.696-.144.372-.315.741-.17.369-.36.714Zm-17.54-1.647q-.055-.294-.109-.468l-.798.042q.018.072.04.171.02.099.044.231 0 .018.012.054H8.86v1.236h.552v.69h1.59v.672H8.818v.756h2.184v.606q0 .114-.009.18-.009.066-.042.099t-.102.042q-.069.009-.189.009-.144 0-.306-.003t-.282-.015l.144.786q.264.006.504 0t.414-.03q.192-.024.327-.069.135-.045.22-.138.083-.093.122-.249.04-.156.04-.396v-.822h2.13v-.756h-2.13v-.672h1.53v-.708h.557v-1.218h-2.088q-.006-.006-.006-.03Zm14.447 4.329q-.12-.003-.276-.015l.144.834q.15.006.3-.003.15-.009.324-.027.234-.024.387-.084.153-.06.24-.174.087-.114.12-.294t.033-.45v-4.5h-.708v4.332q0 .126-.009.201-.009.075-.042.114-.033.039-.099.051-.066.012-.186.012-.108.006-.228.003Zm12.06-3.849v1.962H36.1v.81h2.244v1.806h.81v-1.806h2.238v-.81h-2.238v-1.962h2.004v-.768h-4.812v.768h1.998ZM6.7 22.67v-.78H2.416v.78H6.7Zm17.037.348q.183-.216.351-.45.222.192.522.468.12.12.225.216.105.096.195.186h-1.686q.21-.204.393-.42Zm13.581-.072q-.138-.168-.252-.288l-.576.438q.102.12.231.285.13.165.28.387.155.216.266.399.111.183.19.333l.635-.45q-.15-.276-.48-.714-.156-.222-.294-.39Zm2.62.408q-.238.33-.544.696l.606.444q.306-.342.57-.708.264-.366.48-.756l-.666-.354q-.21.348-.447.678Zm-26.818-.03H9.652v-.462h3.468v.462Zm5.514.24v-.54h-.798v.54h-1.788v3.48h4.38v-3.48h-1.794ZM2.482 26.186q-.276.228-.714.48l.582.684q.492-.318.813-.621.321-.303.51-.624.19-.321.264-.681.075-.36.075-.786v-.414h.738v1.806q0 .276.03.471.03.195.114.324t.231.195q.147.066.381.084.084.006.201.009.117.003.24.003.123 0 .243-.003t.216-.009q.234-.018.39-.072.156-.054.252-.162.096-.108.147-.273.051-.165.081-.399.012-.132.024-.306l.024-.33-.786-.198q-.012.288-.036.546-.012.144-.033.225-.02.081-.072.12-.05.039-.14.048-.09.009-.247.009-.162 0-.249-.009t-.129-.048q-.042-.039-.048-.12-.006-.081-.006-.219v-1.692h1.596v-.774H1.942v.774H3.19v.372q0 .342-.06.615-.06.273-.216.51t-.432.465Zm15.354-1.242h-.996v-.672h.996v.672Zm.798 0v-.672h.99v.672h-.99Zm29.07 2.148v-2.628h-4.236v2.628h4.236Zm-.798-.768H44.26v-1.08h2.646v1.08Zm-29.07.012h-.996v-.672h.996v.672Zm1.788-.672v.672h-.99v-.672h.99Z"
+                      />
+                    </svg>
+                    <!-- <img width="60"
+                      height="32.8200439453125" :src="getImageUrl('diqiu.png')"> -->
+                  </div>
+                  <div class="absolute right-15 top-15 flex flex-col">
+                    <div
+                      class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
+                      style="
+                        background-color: rgba(0, 0, 0, 0.3);
+                        border: 1px solid rgba(0, 0, 0, 0.6);
+                      "
+                    >
+                      <svg width="20" height="20" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <path
+                          fill="rgba(255,255,255,1)"
+                          fill-rule="evenodd"
+                          d="M6 2H2v4h1V3h3V2Zm8 0h4v4h-1V3h-3V2Zm2 2H4v12h12V4ZM5 15V5h10v10H5Zm-3 3v-4h1v3h3v1H2Zm12-1v1h4v-4h-1v3h-3Z"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
+                      style="
+                        background-color: rgba(0, 0, 0, 0.3);
+                        border: 1px solid rgba(0, 0, 0, 0.6);
+                      "
+                    >
+                      <svg width="20" height="20" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <path
+                          fill="rgba(255,255,255,1)"
+                          fill-rule="evenodd"
+                          d="m13.095 16.19-2.478-3.431-.617-.854-.617.854-2.478 3.432H0V3.81h20v12.38h-6.905ZM10 10.198 6.393 15.19H1V4.81h18v10.38h-5.393L10 10.198Zm-4.762 1.232a2.381 2.381 0 1 0 0-4.762 2.381 2.381 0 0 0 0 4.762Zm11.905-2.381a2.381 2.381 0 1 1-4.762 0 2.381 2.381 0 0 1 4.762 0ZM6.214 8.07q.405.405.405.977t-.405.976q-.404.405-.976.405t-.977-.405q-.404-.404-.404-.976t.404-.977q.405-.404.977-.404t.976.404Zm9.929.977q0-.572-.405-.977-.404-.404-.976-.404t-.977.404q-.404.405-.404.977t.404.976q.405.405.977.405t.976-.405q.405-.404.405-.976Z"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
+                      style="
+                        background-color: rgba(0, 0, 0, 0.3);
+                        border: 1px solid rgba(0, 0, 0, 0.6);
+                      "
+                    >
+                      <svg width="20" height="20" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <path
+                          fill="rgba(255,255,255,1)"
+                          fill-rule="evenodd"
+                          d="M10 15.532q-3.844 0-8.381-5.337l-.265-.312.254-.322Q5.628 4.468 10 4.468q4.371 0 8.392 5.093l.254.322-.265.312Q13.844 15.532 10 15.532Zm0-1q3.274 0 7.35-4.672Q13.752 5.468 10 5.468T2.65 9.86q4.076 4.672 7.35 4.672Zm3.097-4.661a3.097 3.097 0 1 1-6.194 0 3.097 3.097 0 0 1 6.194 0Zm-1 0q0-.868-.614-1.483-.614-.614-1.483-.614-.868 0-1.483.614-.614.615-.614 1.483 0 .869.614 1.483.615.614 1.483.614.869 0 1.483-.614.614-.614.614-1.483Z"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  <div style="display: flex; position: absolute; right: 20px; bottom: 5px">
+                    <div class="ml-30 flex flex-col items-center"
+                      ><img
+                        :src="getImageUrl('jianjie.png')"
+                        type="3"
+                        draggable="false"
+                        class="Image-bQSkvr hyFyhU"
+                        style="height: 36px; width: 36px"
+                      />
+                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">简介</div>
+                    </div>
+                    <div class="ml-30 flex flex-col items-center"
+                      ><img
+                        :src="getImageUrl('share.png')"
+                        type="3"
+                        draggable="false"
+                        class="Image-bQSkvr hyFyhU"
+                        style="height: 36px; width: 36px"
+                      />
+                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">分享</div>
+                    </div>
+                    <div class="ml-30 flex flex-col items-center"
+                      ><img
+                        :src="getImageUrl('dianzan.png')"
+                        type="3"
+                        draggable="false"
+                        class="Image-bQSkvr hyFyhU"
+                        style="height: 36px; width: 36px"
+                      />
+                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">赞</div>
+                    </div>
+                    <div class="ml-30 flex flex-col items-center"
+                      ><img
+                        :src="getImageUrl('liuyan.png')"
+                        type="3"
+                        draggable="false"
+                        class="Image-bQSkvr hyFyhU"
+                        style="height: 36px; width: 36px"
+                      />
+                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">留言</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-10 flex h-160 select-none">
+              <div class="mr-5 flex flex-1 flex-col">
+                <div class="flex h-30 items-center">
+                  <svg
+                    width="16"
+                    height="16"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    class="cursor-pointer select-none IconArrow-iORbpK hYTnFv mx-10 rotate-90 transform rounded-xs bg-black-#34"
+                    viewBox="0 0 1024 1024"
+                  >
+                    <defs />
+                    <path
+                      fill="#909090"
+                      d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                    />
+                  </svg>
+                  <div class="flex h-full flex-grow items-center">
+                    <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+                      <div
+                        style="
+                          position: absolute;
+                          inset: 0px;
+                          overflow: scroll;
+                          margin-right: -17px;
+                          margin-bottom: -17px;
+                        "
+                      >
+                        <div class="-ml-5 flex items-center">
+                          <div
+                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none bg-black-#28"
+                            draggable="true"
+                          >
+                            <div class="truncate">默认分组</div>
+                            <div
+                              class="ml-5 flex-shrink-0"
+                              type="button"
+                              role="button"
+                              aria-label="open menu"
+                              aria-haspopup="true"
+                              data-toggle="true"
+                              aria-expanded="false"
+                              aria-labelledby="downshift-0-label"
+                            >
+                              <svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                              >
+                                <defs>
+                                  <path
+                                    d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                    id="more_svg__a"
+                                  />
+                                </defs>
+                                <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                  <mask id="more_svg__b" fill="#fff">
+                                    <use xlink:href="#more_svg__a" />
+                                  </mask>
+                                  <use fill="#FFF" xlink:href="#more_svg__a" />
+                                  <path
+                                    fill="#909090"
+                                    mask="url(#more_svg__b)"
+                                    d="M-8-11h25v25H-8z"
+                                  />
+                                </g>
+                              </svg>
+                            </div>
+                          </div>
+                          <div
+                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none text-black-gray"
+                            draggable="true"
+                          >
+                            <div class="truncate">新的分组</div>
+                            <div
+                              class="ml-5 flex-shrink-0"
+                              type="button"
+                              role="button"
+                              aria-label="open menu"
+                              aria-haspopup="true"
+                              data-toggle="true"
+                              aria-expanded="false"
+                              aria-labelledby="downshift-1-label"
+                            >
+                              <svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                              >
+                                <defs>
+                                  <path
+                                    d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                    id="more_svg__a"
+                                  />
+                                </defs>
+                                <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                  <mask id="more_svg__b" fill="#fff">
+                                    <use xlink:href="#more_svg__a" />
+                                  </mask>
+                                  <use fill="#FFF" xlink:href="#more_svg__a" />
+                                  <path
+                                    fill="#909090"
+                                    mask="url(#more_svg__b)"
+                                    d="M-8-11h25v25H-8z"
+                                  />
+                                </g>
+                              </svg>
+                            </div>
+                          </div>
+                          <div
+                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none text-black-gray"
+                            draggable="true"
+                          >
+                            <div class="truncate">新的分组2</div>
+                            <div
+                              class="ml-5 flex-shrink-0"
+                              type="button"
+                              role="button"
+                              aria-label="open menu"
+                              aria-haspopup="true"
+                              data-toggle="true"
+                              aria-expanded="false"
+                              aria-labelledby="downshift-1-label"
+                            >
+                              <svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                              >
+                                <defs>
+                                  <path
+                                    d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                    id="more_svg__a"
+                                  />
+                                </defs>
+                                <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                  <mask id="more_svg__b" fill="#fff">
+                                    <use xlink:href="#more_svg__a" />
+                                  </mask>
+                                  <use fill="#FFF" xlink:href="#more_svg__a" />
+                                  <path
+                                    fill="#909090"
+                                    mask="url(#more_svg__b)"
+                                    d="M-8-11h25v25H-8z"
+                                  />
+                                </g>
+                              </svg>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div
+                        class="ScrollbarsHorizontal__TrackHorizontal-hiiDac dRnslv"
+                        style="position: absolute; height: 6px"
+                      >
+                        <div
+                          class="ScrollbarsHorizontal__ThumbHorizontal-ixMwst cRcCGG"
+                          style="position: relative; display: block; height: 100%; width: 0px"
+                        ></div>
+                      </div>
+                      <div
+                        style="
+                          position: absolute;
+                          width: 6px;
+                          right: 2px;
+                          bottom: 2px;
+                          top: 2px;
+                          border-radius: 3px;
+                        "
+                      >
+                        <div
+                          style="
+                            position: relative;
+                            display: block;
+                            width: 100%;
+                            cursor: pointer;
+                            border-radius: inherit;
+                            background-color: rgba(0, 0, 0, 0.2);
+                            height: 0px;
+                          "
+                        ></div>
+                      </div>
+                    </div>
+                    <div class="ml-20">
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconPlus-hmSMER gOPsnV"
+                      >
+                        <defs>
+                          <path d="M6 0v4h4v2H6v4H4V6H0V4h4V0h2z" id="plus_svg__a" />
+                        </defs>
+                        <g transform="translate(3 3)" fill="none" fill-rule="evenodd">
+                          <mask id="plus_svg__b" fill="#fff">
+                            <use xlink:href="#plus_svg__a" />
+                          </mask>
+                          <use fill="#909090" xlink:href="#plus_svg__a" />
+                          <path fill="#909090" mask="url(#plus_svg__b)" d="M-8-7h25v25H-8z" />
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <svg
+                    width="16"
+                    height="16"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    class="cursor-pointer select-none IconArrow-iORbpK hYTnFv ml-10 -rotate-90 transform rounded-xs bg-black-#34"
+                    viewBox="0 0 1024 1024"
+                  >
+                    <defs />
+                    <path
+                      fill="#909090"
+                      d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                    />
+                  </svg>
+                </div>
+                <div class="flex flex-1 flex-col rounded bg-black-#28 p-10">
+                  <div class="flex h-20 items-center">
+                    <div class="flex h-full flex-grow items-center">
+                      <div class="flex-grow"></div>
+                      <div class="ml-20">
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconPlus-hmSMER gOPsnV"
+                        >
+                          <defs>
+                            <path d="M6 0v4h4v2H6v4H4V6H0V4h4V0h2z" id="plus_svg__a" />
+                          </defs>
+                          <g transform="translate(3 3)" fill="none" fill-rule="evenodd">
+                            <mask id="plus_svg__b" fill="#fff">
+                              <use xlink:href="#plus_svg__a" />
+                            </mask>
+                            <use fill="#FFF" xlink:href="#plus_svg__a" />
+                            <path fill="#909090" mask="url(#plus_svg__b)" d="M-8-7h25v25H-8z" />
+                          </g>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-auto flex h-80 items-center">
+                    <div
+                      class="mr-10 flex h-full w-16 cursor-pointer items-center rounded bg-black-#34"
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv rotate-90 transform"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="flex h-full flex-grow items-center">
+                      <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+                        <div
+                          style="
+                            position: absolute;
+                            inset: 0px;
+                            overflow: scroll;
+                            margin-right: -17px;
+                            margin-bottom: -17px;
+                          "
+                        >
+                          <div class="-ml-10 flex items-center">
+                            <div
+                              class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
+                              draggable="true"
+                              ><img
+                                class="Image-bQSkvr hyFyhU h-full w-full rounded ring-2 ring-orange"
+                                :src="getImageUrl('thumb.jpg')"
+                                type="1"
+                                size="80"
+                                draggable="false"
+                              />
+                              <div
+                                class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
+                                title="sphere"
+                                >sphere
+                              </div>
+                              <img
+                                :src="getImageUrl('tupian_bs.png')"
+                                draggable="false"
+                                class="TypeMark__Icon-gZrabJ cOcOxF"
+                              />
+                              <div
+                                class="absolute top-4 right-4 rounded bg-black-black bg-opacity-50 hover:bg-blue hover:opacity-100"
+                                type="button"
+                                role="button"
+                                aria-label="open menu"
+                                aria-haspopup="true"
+                                data-toggle="true"
+                                aria-expanded="false"
+                                aria-labelledby="downshift-2-label"
+                              >
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                                >
+                                  <defs>
+                                    <path
+                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                      id="more_svg__a"
+                                    />
+                                  </defs>
+                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                    <mask id="more_svg__b" fill="#fff">
+                                      <use xlink:href="#more_svg__a" />
+                                    </mask>
+                                    <use fill="#FFF" xlink:href="#more_svg__a" />
+                                    <path
+                                      fill="#909090"
+                                      mask="url(#more_svg__b)"
+                                      d="M-8-11h25v25H-8z"
+                                    />
+                                  </g>
+                                </svg>
+                              </div>
+                            </div>
+                            <div
+                              class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
+                              draggable="true"
+                              ><img
+                                class="Image-bQSkvr hyFyhU h-full w-full rounded"
+                                :src="getImageUrl('thumb.jpg')"
+                                type="1"
+                                size="80"
+                                draggable="false"
+                              />
+                              <div
+                                class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
+                                title="9999"
+                                >9999
+                              </div>
+                              <img
+                                :src="getImageUrl('tupian_bs.png')"
+                                draggable="false"
+                                class="TypeMark__Icon-gZrabJ cOcOxF"
+                              />
+                              <div
+                                class="absolute top-4 right-4 rounded bg-black-black bg-opacity-50 hover:bg-blue hover:opacity-100"
+                                type="button"
+                                role="button"
+                                aria-label="open menu"
+                                aria-haspopup="true"
+                                data-toggle="true"
+                                aria-expanded="false"
+                                aria-labelledby="downshift-3-label"
+                              >
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                                >
+                                  <defs>
+                                    <path
+                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                      id="more_svg__a"
+                                    />
+                                  </defs>
+                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                    <mask id="more_svg__b" fill="#fff">
+                                      <use xlink:href="#more_svg__a" />
+                                    </mask>
+                                    <use fill="#FFF" xlink:href="#more_svg__a" />
+                                    <path
+                                      fill="#909090"
+                                      mask="url(#more_svg__b)"
+                                      d="M-8-11h25v25H-8z"
+                                    />
+                                  </g>
+                                </svg>
+                              </div>
+                            </div>
+                            <div
+                              class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
+                              draggable="true"
+                              ><img
+                                class="Image-bQSkvr hyFyhU h-full w-full rounded"
+                                :src="getImageUrl('diqiu.png')"
+                                type="1"
+                                size="80"
+                                draggable="false"
+                              />
+                              <div
+                                class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
+                                title="地球全景2"
+                                >地球全景2
+                              </div>
+                              <img
+                                :src="getImageUrl('tupian_bs.png')"
+                                draggable="false"
+                                class="TypeMark__Icon-gZrabJ cOcOxF"
+                              />
+                              <div
+                                class="absolute top-4 right-4 rounded bg-black-black bg-opacity-50 hover:bg-blue hover:opacity-100"
+                                type="button"
+                                role="button"
+                                aria-label="open menu"
+                                aria-haspopup="true"
+                                data-toggle="true"
+                                aria-expanded="false"
+                                aria-labelledby="downshift-4-label"
+                              >
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                                >
+                                  <defs>
+                                    <path
+                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                      id="more_svg__a"
+                                    />
+                                  </defs>
+                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                    <mask id="more_svg__b" fill="#fff">
+                                      <use xlink:href="#more_svg__a" />
+                                    </mask>
+                                    <use fill="#FFF" xlink:href="#more_svg__a" />
+                                    <path
+                                      fill="#909090"
+                                      mask="url(#more_svg__b)"
+                                      d="M-8-11h25v25H-8z"
+                                    />
+                                  </g>
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="ScrollbarsHorizontal__TrackHorizontal-hiiDac dRnslv"
+                          style="position: absolute; height: 6px"
+                        >
+                          <div
+                            class="ScrollbarsHorizontal__ThumbHorizontal-ixMwst cRcCGG"
+                            style="position: relative; display: block; height: 100%; width: 0px"
+                          ></div>
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            width: 6px;
+                            right: 2px;
+                            bottom: 2px;
+                            top: 2px;
+                            border-radius: 3px;
+                          "
+                        >
+                          <div
+                            style="
+                              position: relative;
+                              display: block;
+                              width: 100%;
+                              cursor: pointer;
+                              border-radius: inherit;
+                              background-color: rgba(0, 0, 0, 0.2);
+                              height: 0px;
+                            "
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="ml-10 flex h-full w-16 cursor-pointer items-center rounded bg-black-#34"
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex h-full w-90 flex-shrink-0 flex-col items-center justify-center">
+                <div
+                  class="mb-5 flex h-25 w-full cursor-pointer items-center justify-center rounded bg-black-#28 px-10 text-white hover:bg-black-#34"
+                >
+                  场景管理
+                </div>
+                <div
+                  class="flex w-full grow cursor-pointer flex-col items-center justify-center rounded bg-black-#28 hover:bg-black-#34"
+                >
+                  <img :src="getImageUrl('add_scene.png')" class="mb-5 h-25 w-25" alt="" />
+                  <div>添加场景</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="relative w-250 flex-shrink-0 bg-black">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="flex cursor-pointer select-none items-center justify-between"
+                    @click="rightOpenOrShrink($event)"
+                  >
+                    <div class="flex-direction flex">
+                      <div>基础信息</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      作品信息
+                      <div class="flex-direction ml-auto flex">
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="flex cursor-pointer select-none items-center justify-between"
+                    @click="rightOpenOrShrink($event)"
+                  >
+                    <div class="flex-direction flex">
+                      <div>开场设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      页面加载样式<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">系统默认</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      开场封面<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">未设置</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      开场沙盘<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">未设置</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      开场动画
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">开启</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      开场提示
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">开启</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="flex cursor-pointer select-none items-center justify-between"
+                    @click="rightOpenOrShrink($event)"
+                  >
+                    <div class="flex-direction flex">
+                      <div>界面设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      自定义LOGO<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">系统默认</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      场景选择
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">开启</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      全局开关
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">10开4关</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      互动功能
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">3开0关</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      搜索设置<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">关闭</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      界面语言<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">中文</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      界面配色<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">自定义</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="flex cursor-pointer select-none items-center justify-between"
+                    @click="rightOpenOrShrink($event)"
+                  >
+                    <div class="flex-direction flex">
+                      <div>营销设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <button
+                      class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                    >
+                      付费观看设置<img
+                        :src="getImageUrl('vip.png')"
+                        alt=""
+                        class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                      />
+                      <div class="flex-direction ml-auto flex">
+                        <div class="mr-5 text-black-gray">未设置</div>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                          viewBox="0 0 1024 1024"
+                        >
+                          <defs />
+                          <path
+                            fill="#909090"
+                            d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                          />
+                        </svg>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="flex cursor-pointer select-none items-center justify-between"
+                    @click="rightOpenOrShrink($event)"
+                  >
+                    <div class="flex-direction flex">
+                      <div>
+                        <div class="flex items-center"
+                          >自定义按钮设置<img
+                            :src="getImageUrl('vip.png')"
+                            alt=""
+                            class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                          />
+                          <div class="ml-5 text-black-gray">0/3</div>
+                        </div>
+                      </div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative">
+                      <button
+                        class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                        id="downshift-5-toggle-button"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-labelledby="downshift-5-label downshift-5-toggle-button"
+                        >创建
+                      </button>
+                      <div
+                        class="absolute z-30 mt-5 w-full select-none overflow-hidden rounded bg-white text-black focus:outline-none"
+                        id="downshift-5-menu"
+                        role="listbox"
+                        aria-labelledby="downshift-5-label"
+                        tabindex="-1"
+                      ></div>
+                    </div>
+                    <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray"
+                      >注：可添加3个按钮或分组, 每个分组最多可添加5个子按钮
+                    </div>
+                    <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                      添加后支持上下拖拽调整按钮/子按钮的先后顺序。
+                    </div>
+                    <div></div>
+                  </div>
+                </div>
+
+                
+
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 670px;
+                    transform: translateY(0px);
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="absolute left-1/2 top-65 -mr-1/2 -translate-x-1/2 transform text-base"
+      style="z-index: 12000"
+    >
+      <div class="flex flex-col items-center"></div>
+    </div>
+    <div
+      id="a11y-status-message"
+      role="status"
+      aria-live="polite"
+      aria-relevant="additions text"
+      style="
+        border: 0px;
+        clip: rect(0px, 0px, 0px, 0px);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0px;
+        position: absolute;
+        width: 1px;
+      "
+    ></div>
+  </BasicModal>
+</template>
+<script lang="ts" setup>
+  import { ref, computed } from 'vue';
+  import { BasicModal, useModalInner } from '/@/components/Modal';
+  import { Loading } from '/@/components/Loading';
+  import { Tooltip } from 'ant-design-vue';
+  import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
+
+  //左侧功能菜单
+  const panoFunMenu = ref({});
+  //左侧功能菜单当前选中的下标
+  const panoFunMenuSelIndex = ref(0);
+
+  function getImageUrl(url) {
+    if (url.startsWith('http') || url.startsWith('https')) {
+      return url;
+    }
+    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
+    return path.href;
+  }
+
+  const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
+    console.log('子组件打印从父组件传递过来的值');
+    console.log(data);
+    sceneGroupSvgEvent('.IconMore-iIkDoK');
+    sceneGroupSvgEvent('.IconPlus-hmSMER');
+    sceneGroupSvgEvent('.IconArrow-iORbpK');
+    panoFunMenu.value = await listAllVrFunMenuApi();
+  });
+
+  //右侧相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
+  function rightOpenOrShrink(event) {
+    const target = event.target;
+    // 获取当前点击元素的父元素
+    const parentElement = target.closest('.p-15');
+    //const parentElement = target.parentNode;
+    const elements = parentElement.querySelectorAll('.mt-20');
+    elements.forEach((element) => {
+      if (element.style.display === 'none') {
+        element.style.display = '';
+      } else {
+        element.style.display = 'none';
+      }
+    });
+  }
+
+  //底部场景分组，加号左右箭头 svg ...鼠标进出事件
+  function sceneGroupSvgEvent(className) {
+    const groupSvgs = document.querySelectorAll(className);
+    console.log(groupSvgs);
+    const originalFillColor = ref('#909090');
+    const newFillColor = ref('#FFF');
+    groupSvgs.forEach((svg) => {
+      svg.addEventListener('mouseenter', () => {
+        const path = svg.querySelector('path[fill]');
+        path.setAttribute('fill', newFillColor.value);
+      });
+
+      svg.addEventListener('mouseleave', () => {
+        const path = svg.querySelector('path[fill]');
+        path.setAttribute('fill', originalFillColor.value);
+      });
+    });
+  }
+
+  /**
+   * 退出设计
+   */
+  function quitDesign() {
+    closeModal();
+  }
+
+  /**
+   * 左侧菜单点击事件
+   */
+  function funMenuClick(item, index) {
+    panoFunMenuSelIndex.value = index;
+  }
+</script>
+<style scoped>
+  @import './pano-design.scss';
+</style>

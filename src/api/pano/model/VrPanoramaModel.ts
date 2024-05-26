@@ -1,0 +1,92 @@
+/**
+ * @model vr全景
+ */
+
+/*
+ ---- REQUEST ----
+ */
+
+/**
+ * vr全景-新增/编辑请求体
+ */
+export interface VrPanoramaInsertOrUpdateForm {
+  /**
+   * 作品标题
+   */
+  title: string;
+
+  /**
+   * 作品对内标题
+   */
+  internalTitle: string;
+
+  /**
+   * 作品封面
+   */
+  cover: string;
+
+  /**
+   * 作品分类
+   */
+  categoryId: string;
+
+  /**
+   * 作品关键词
+   */
+  keyword: string;
+
+  /**
+   * 作品简介
+   */
+  introduction: string;
+
+  /**
+   * 访问量
+   */
+  pageView: string;
+
+  /**
+   * 点赞量
+   */
+  likeCount: string;
+
+  /**
+   * 作者昵称
+   */
+  author: string;
+
+  /**
+   * 作者头像
+   */
+  authorAvatar: string;
+
+  /**
+   * 修改人
+   */
+  uodatedBy: string;
+
+}
+
+/*
+ ---- RESPONSE ----
+ */
+
+/**
+ * vr全景-通用响应体
+ */
+export type VrPanoramaApiResult = VrPanoramaInsertOrUpdateForm & {
+  /**
+   * 主键ID
+   */
+  id: string;
+
+  /**
+   * 创建时刻
+   */
+  createdAt: string;
+
+  /**
+   * 更新时刻
+   */
+  updatedAt: string;
+};
