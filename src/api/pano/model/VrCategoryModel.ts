@@ -14,7 +14,6 @@ export interface VrCategoryInsertOrUpdateForm {
    * 分类名称
    */
   categoryName: string;
-
 }
 
 /*

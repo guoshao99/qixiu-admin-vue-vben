@@ -6,6 +6,11 @@ import { DescItem } from '@/components/Description';
  */
 export const columns: BasicColumn[] = [
   {
+    title: '分类类型',
+    dataIndex: 'categoryType',
+    width: 80,
+  },
+  {
     title: '分类名称',
     dataIndex: 'categoryName',
     width: 80,
@@ -47,6 +52,10 @@ export const queryFormSchema: FormSchema[] = [
  */
 export const retrieveDetailFormSchema: DescItem[] = [
   {
+    field: 'categoryType',
+    label: '分类类型',
+  },
+  {
     field: 'categoryName',
     label: '分类名称',
   },
@@ -70,6 +79,28 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     label: '主键ID',
     component: 'Render',
     ifShow: false,
+  },
+  {
+    field: 'categoryType',
+    label: '分类类型',
+    required: true,
+    component: 'Select',
+    rules: [{ required: true }],
+    defaultValue: 'SYSTEM_ICON',
+    componentProps: {
+      options: [
+        {
+          label: '系统图标',
+          value: 'SYSTEM_ICON',
+          key: 'SYSTEM_ICON',
+        },
+        {
+          label: '用户图片',
+          value: 'USER_PIC',
+          key: 'USER_PIC',
+        },
+      ],
+    },
   },
   {
     field: 'categoryName',

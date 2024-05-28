@@ -11,6 +11,11 @@
  */
 export interface OssFileCategoryInsertOrUpdateForm {
   /**
+   * 分类类型
+   */
+  categoryType: string;
+
+  /**
    * 分类名称
    */
   categoryName: string;

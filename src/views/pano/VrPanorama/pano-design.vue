@@ -1829,10 +1829,32 @@
                   <div class="flex h-50 items-center px-10">
                     <div class="Title-fiRxjo kysLRI text-xl font-medium">作品信息</div>
                     <div class="inline-block ml-10">
-                      <div
+                      <div @click.stop="rightFormInfo">
+                        <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB hidden"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-off_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-off_svg__b" fill="#fff"><use xlink:href="#collapse-off_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-off_svg__a"></use><path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none CollapseToggle__IconOn-hohULD IconOn-hohULD eLvBmp"
                         >
-                        <!-- <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-off_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-off_svg__b" fill="#fff"><use xlink:href="#collapse-off_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-off_svg__a"></use><path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg> -->
-                        <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOn-hohULD IconOn-hohULD eLvBmp"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2l-.001-1.086L0 9.939l1.414-1.414 1.56 1.561V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-on_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-on_svg__b" fill="#fff"><use xlink:href="#collapse-on_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-on_svg__a"></use><path fill="#909090" mask="url(#collapse-on_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg>
+                          <defs>
+                            <path
+                              d="M12.975 12v2h-6v-2h6zm-8-12v14h-2l-.001-1.086L0 9.939l1.414-1.414 1.56 1.561V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
+                              id="collapse-on_svg__a"
+                            ></path>
+                          </defs>
+                          <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
+                            <mask id="collapse-on_svg__b" fill="#fff">
+                              <use xlink:href="#collapse-on_svg__a"></use>
+                            </mask>
+                            <use fill="#FFF" xlink:href="#collapse-on_svg__a"></use>
+                            <path
+                              fill="#909090"
+                              mask="url(#collapse-on_svg__b)"
+                              d="M-5-5h25v25H-5z"
+                            ></path>
+                          </g>
+                        </svg>
                       </div> </div
                     ><svg
                       width="16"
@@ -1870,7 +1892,7 @@
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
-                              @click="rightOpenOrShrink($event)"
+                              @click.stop="rightOpenOrShrink($event)"
                             >
                               <div class="flex-direction flex"> <div>作品封面</div> </div
                               ><svg
@@ -1912,7 +1934,7 @@
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
-                              @click="rightOpenOrShrink($event)"
+                              @click.stop="rightOpenOrShrink($event)"
                             >
                               <div class="flex-direction flex"> <div>作品标题</div> </div
                               ><svg
@@ -1935,7 +1957,8 @@
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   maxlength="500"
                                   placeholder="请输入作品标题"
-                                >123213</textarea
+                                >
+123213</textarea
                                 >
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
@@ -1948,7 +1971,7 @@
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
-                              @click="rightOpenOrShrink($event)"
+                              @click.stop="rightOpenOrShrink($event)"
                             >
                               <div class="flex-direction flex"> <div>作品分类</div> </div
                               ><svg
@@ -1973,7 +1996,7 @@
                                   aria-haspopup="listbox"
                                   aria-expanded="false"
                                   aria-labelledby="downshift-94-label downshift-94-toggle-button"
-                                  @click="rightOpenOrShrink($event)"
+                                  @click.stop="rightOpenOrShrink($event)"
                                 >
                                   <div class="flex truncate">装修记录</div
                                   ><svg
@@ -2017,7 +2040,7 @@
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
-                              @click="rightOpenOrShrink($event)"
+                              @click.stop="rightOpenOrShrink($event)"
                             >
                               <div class="flex-direction flex"> <div>作品关键词</div> </div
                               ><svg
@@ -2054,7 +2077,7 @@
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
-                              @click="rightOpenOrShrink($event)"
+                              @click.stop="rightOpenOrShrink($event)"
                             >
                               <div class="flex-direction flex"> <div>作品简介</div> </div
                               ><svg
@@ -2089,7 +2112,7 @@
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
-                              @click="rightOpenOrShrink($event)"
+                              @click.stop="rightOpenOrShrink($event)"
                             >
                               <div class="flex-direction flex"> <div>第3方ID</div> </div
                               ><svg
@@ -2273,6 +2296,8 @@
   const panoFunMenu = ref({});
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
+  //右侧表单显隐控制
+  const rightFormInfoSwitch = ref(false);
 
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
@@ -2290,6 +2315,7 @@
     sceneGroupSvgEvent('.IconArrow-iORbpK');
     sceneGroupSvgEvent('.IconOff-gOYnoh');
     sceneGroupSvgEvent('.IconOn-hohULD');
+    sceneGroupSvgEvent('.IconClose-cPStkx');
     panoFunMenu.value = await listAllVrFunMenuApi();
   });
 
@@ -2301,12 +2327,37 @@
     //const parentElement = target.parentNode;
     const elements = parentElement.querySelectorAll('.mt-20');
     elements.forEach((element) => {
-      if (element.style.display === 'none') {
-        element.style.display = '';
-      } else {
-        element.style.display = 'none';
-      }
+      element.classList.toggle('hidden');
+      // if (element.style.display === 'none') {
+      //   element.style.display = '';
+      // } else {
+      //   element.style.display = 'none';
+      // }
     });
+  }
+
+  //点击相关按钮 展示|隐藏表单
+  function rightFormInfoSwitchClick() {
+    //rightFormInfoSwitch
+  }
+
+  //右侧相关信息 表单上下箭头点击,需要优化
+  function rightFormInfo() {
+    const eDdtcxElements = document.querySelectorAll('.eDdtcx');
+
+    eDdtcxElements.forEach((element) => {
+      const mt20Elements = element.querySelectorAll('.mt-20');
+      mt20Elements.forEach((mt20Element) => {
+        mt20Element.classList.toggle('hidden');
+      });
+    });
+
+    const topSvgElement = document.querySelector('.IconOff-gOYnoh');
+    topSvgElement.classList.toggle('hidden');
+
+    const downSvgElement = document.querySelector('.IconOn-hohULD');
+    downSvgElement.classList.toggle('hidden');
+
   }
 
   //底部场景分组，加号左右箭头 svg ...鼠标进出事件
