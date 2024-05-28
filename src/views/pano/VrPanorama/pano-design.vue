@@ -1362,7 +1362,7 @@
                   </div>
                   <div class="mt-20">
                     <button
-                      @click.stop="rightFormInfoSwitchClick"
+                      @click.stop="rightCloseFormInfoSwitchClick"
                       class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
                     >
                       作品信息
@@ -1832,7 +1832,30 @@
                     <div class="Title-fiRxjo kysLRI text-xl font-medium">作品信息</div>
                     <div class="inline-block ml-10">
                       <div @click.stop="rightFormInfoOpenOrFold">
-                        <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB hidden"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-off_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-off_svg__b" fill="#fff"><use xlink:href="#collapse-off_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-off_svg__a"></use><path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg>
+                        <svg
+                          width="16"
+                          height="16"
+                          xmlns:xlink="http://www.w3.org/1999/xlink"
+                          class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB hidden"
+                        >
+                          <defs>
+                            <path
+                              d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
+                              id="collapse-off_svg__a"
+                            ></path>
+                          </defs>
+                          <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
+                            <mask id="collapse-off_svg__b" fill="#fff">
+                              <use xlink:href="#collapse-off_svg__a"></use>
+                            </mask>
+                            <use fill="#FFF" xlink:href="#collapse-off_svg__a"></use>
+                            <path
+                              fill="#909090"
+                              mask="url(#collapse-off_svg__b)"
+                              d="M-5-5h25v25H-5z"
+                            ></path>
+                          </g>
+                        </svg>
                         <svg
                           width="16"
                           height="16"
@@ -1859,7 +1882,7 @@
                         </svg>
                       </div> </div
                     ><svg
-                      @click.stop="rightFormInfoSwitchClick"
+                      @click.stop="rightCloseFormInfoSwitchClick"
                       width="16"
                       height="16"
                       xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1892,6 +1915,63 @@
                         "
                       >
                         <div class="p-10">
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click.stop="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>作者信息</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="mt-20">作者昵称</div>
+                              <div class="relative mt-10">
+                                <div class="relative flex items-center h-30 w-full">
+                                  <input
+                                    class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                                    placeholder="为空默认获取邮箱或手机号作为昵称"
+                                    id="headlessui-combobox-input-19"
+                                    role="combobox"
+                                    type="text"
+                                    aria-expanded="false"
+                                  />
+                                  <div class="absolute right-0 flex items-center"> </div>
+                                </div>
+                              </div>
+                              <div class="mt-20">作者头像(为空默认使用系统图标)</div>
+                              <div
+                                class="relative mt-10 w-full bg-black text-black-gray text-sm border border-dark rounded h-115"
+                              >
+                                <div class="absolute inset-3 flex items-center justify-center">
+                                  <img
+                                    class="Image-bQSkvr hyFyhU max-h-full max-w-full"
+                                    type="1"
+                                    src="./720漫游编辑-123213_files/thumb(2).jpg"
+                                    draggable="false"
+                                /></div>
+                              </div>
+                              <div class="mt-10 flex items-center justify-between">
+                                <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                                  建议尺寸：256x256</div
+                                ><button
+                                  class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                                  >设置头像</button
+                                >
+                              </div>
+                            </div>
+                          </div>
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
@@ -1960,13 +2040,46 @@
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   maxlength="500"
                                   placeholder="请输入作品标题"
-                                >
-</textarea
-                                >
+                                ></textarea>
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                                 >
-                                  6/500</div
+                                  0/500</div
+                                >
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click.stop="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>对内标题</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative h-115">
+                                <textarea
+                                  class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                                  maxlength="500"
+                                  placeholder="请输入对内标题"
+                                ></textarea>
+                                <div
+                                  class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                                >
+                                  0/500</div
                                 >
                               </div>
                             </div>
@@ -1993,38 +2106,16 @@
                               </svg>
                             </div>
                             <div class="mt-20">
-                              <div class="relative"
-                                ><button
-                                  class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
-                                  id="downshift-94-toggle-button"
-                                  aria-haspopup="listbox"
-                                  aria-expanded="false"
-                                  aria-labelledby="downshift-94-label downshift-94-toggle-button"
+                              <div class="relative">
+                                <Select
+                                  class="fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                                  allowClear
                                 >
-                                  <div class="flex truncate">装修记录</div
-                                  ><svg
-                                    width="16"
-                                    height="16"
-                                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                                    class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
-                                  >
-                                    <path
-                                      d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
-                                      fill-rule="evenodd"
-                                      fill="#909090"
-                                    />
-                                  </svg>
-                                </button>
-                                <div
-                                  class="absolute z-30 mt-5 w-full select-none overflow-hidden rounded bg-white text-black focus:outline-none top-35"
-                                  id="downshift-94-menu"
-                                  role="listbox"
-                                  aria-labelledby="downshift-94-label"
-                                  tabindex="-1"
-                                >
-                                </div>
+                                  <Select.Option value="测试类型">测试类型</Select.Option>
+                                  <Select.Option value="测试名称">测试名称</Select.Option>
+                                </Select>
                               </div>
-                              <div class="mt-20">所在城市</div>
+                              <!-- <div class="mt-20">所在城市</div>
                               <div class="relative mt-10">
                                 <div class="relative flex items-center h-30 w-full">
                                   <input
@@ -2037,7 +2128,7 @@
                                   />
                                   <div class="absolute right-0 flex items-center"> </div>
                                 </div>
-                              </div>
+                              </div> -->
                             </div>
                           </div>
                           <div class="mb-10 rounded bg-black-#28 p-15">
@@ -2066,13 +2157,11 @@
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   placeholder="请输入作品关键词，准确的关键词将利于搜索引擎搜索和收录，关键词间使用“,“分割，例：关键词1,关键词2"
                                   maxlength="500"
-                                >
-123</textarea
-                                >
+                                ></textarea>
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                                 >
-                                  3/500</div
+                                  0/500</div
                                 >
                               </div>
                             </div>
@@ -2102,17 +2191,17 @@
                                 <textarea
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   placeholder="请输入作品简介"
-                                  maxlength="10000"
+                                  maxlength="4000"
                                 ></textarea>
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                                 >
-                                  0/10000</div
+                                  0/4000</div
                                 >
                               </div>
                             </div>
                           </div>
-                          <div class="mb-10 rounded bg-black-#28 p-15">
+                          <!-- <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
                               @click.stop="rightOpenOrShrink($event)"
@@ -2148,7 +2237,7 @@
                                 注：通过第3方平台ID（如：房源ID，楼盘ID，项目ID等等）可以更方便地将720漫游作品与第3方平台内容的ID快速关联起来，用于企业用户播放器SDK接入或API接口调用等应用场景
                               </div>
                             </div>
-                          </div>
+                          </div> -->
                         </div>
                       </div>
                       <div
@@ -2205,6 +2294,7 @@
                       class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                       >完成设置</button
                     ><button
+                      @click.stop="rightCloseFormInfoSwitchClick"
                       class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
                       >取消设置</button
                     >
@@ -2289,19 +2379,28 @@
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, computed } from 'vue';
+  import { ref, computed, nextTick } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { Loading } from '/@/components/Loading';
-  import { Tooltip } from 'ant-design-vue';
+  import { Tooltip, Select } from 'ant-design-vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
 
   //左侧功能菜单
   const panoFunMenu = ref({});
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
+  //所有需要显示高亮色的元素class
+  const iconClasss = [
+    '.IconMore-iIkDoK',
+    '.IconPlus-hmSMER',
+    '.IconArrow-iORbpK',
+    '.IconOff-gOYnoh',
+    '.IconOn-hohULD',
+    '.IconClose-cPStkx',
+  ];
   //右侧表单显隐控制状态
   const rightFormInfoSwitchStatus = ref(false);
-
+  //获取本地图片
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
       return url;
@@ -2313,13 +2412,7 @@
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
     console.log('子组件打印从父组件传递过来的值');
     console.log(data);
-    // 图标鼠标进入进出事件，显示高亮
-    sceneGroupSvgEvent('.IconMore-iIkDoK');
-    sceneGroupSvgEvent('.IconPlus-hmSMER');
-    sceneGroupSvgEvent('.IconArrow-iORbpK');
-    sceneGroupSvgEvent('.IconOff-gOYnoh');
-    sceneGroupSvgEvent('.IconOn-hohULD');
-    sceneGroupSvgEvent('.IconClose-cPStkx');
+    redSceneGroupSvgEvent();
     panoFunMenu.value = await listAllVrFunMenuApi();
   });
 
@@ -2330,6 +2423,7 @@
     const parentElement = target.closest('.p-15');
     //const parentElement = target.parentNode;
     const elements = parentElement.querySelectorAll('.mt-20');
+    //隐藏元素
     elements.forEach((element) => {
       element.classList.toggle('hidden');
       // if (element.style.display === 'none') {
@@ -2338,11 +2432,20 @@
       //   element.style.display = 'none';
       // }
     });
+
+    //箭头翻转 rotate-180 transform
+    if (target.tagName === 'SVG' || target.tagName === 'svg') {
+      target.classList.toggle('rotate-180');
+      target.classList.toggle('transform');
+    }
   }
 
   //点击相关按钮 展示|隐藏表单
-  function rightFormInfoSwitchClick() {
+  function rightCloseFormInfoSwitchClick() {
     rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
+    nextTick(() => {
+      redSceneGroupSvgEvent();
+    });
   }
 
   //右侧相关信息 表单上下箭头点击,需要优化
@@ -2361,7 +2464,13 @@
 
     const downSvgElement = document.querySelector('.IconOn-hohULD');
     downSvgElement.classList.toggle('hidden');
+  }
 
+  function redSceneGroupSvgEvent(){
+    // 图标鼠标进入进出事件，显示高亮
+    iconClasss.forEach((iconItem) => {
+      sceneGroupSvgEvent(iconItem);
+    })
   }
 
   //底部场景分组，加号左右箭头 svg ...鼠标进出事件
