@@ -1362,6 +1362,7 @@
                   </div>
                   <div class="mt-20">
                     <button
+                      @click.stop="rightFormInfoSwitchClick"
                       class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
                     >
                       作品信息
@@ -1824,12 +1825,13 @@
 
                 <!-- 基础信息表单 benig-->
                 <div
+                  v-if="rightFormInfoSwitchStatus"
                   class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
                 >
                   <div class="flex h-50 items-center px-10">
                     <div class="Title-fiRxjo kysLRI text-xl font-medium">作品信息</div>
                     <div class="inline-block ml-10">
-                      <div @click.stop="rightFormInfo">
+                      <div @click.stop="rightFormInfoOpenOrFold">
                         <svg width="16" height="16" xmlns:xlink="http://www.w3.org/1999/xlink" class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB hidden"><defs><path d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z" id="collapse-off_svg__a"></path></defs><g transform="translate(0 1)" fill="none" fill-rule="evenodd"><mask id="collapse-off_svg__b" fill="#fff"><use xlink:href="#collapse-off_svg__a"></use></mask><use fill="#FFF" xlink:href="#collapse-off_svg__a"></use><path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z"></path></g></svg>
                         <svg
                           width="16"
@@ -1852,11 +1854,12 @@
                               fill="#909090"
                               mask="url(#collapse-on_svg__b)"
                               d="M-5-5h25v25H-5z"
-                            ></path>
+                            />
                           </g>
                         </svg>
                       </div> </div
                     ><svg
+                      @click.stop="rightFormInfoSwitchClick"
                       width="16"
                       height="16"
                       xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1958,7 +1961,7 @@
                                   maxlength="500"
                                   placeholder="请输入作品标题"
                                 >
-123213</textarea
+</textarea
                                 >
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
@@ -1973,7 +1976,8 @@
                               class="flex cursor-pointer select-none items-center justify-between"
                               @click.stop="rightOpenOrShrink($event)"
                             >
-                              <div class="flex-direction flex"> <div>作品分类</div> </div
+                              <div class="flex-direction flex">
+                                <div @click.stop="rightOpenOrShrink($event)">作品分类</div> </div
                               ><svg
                                 width="16"
                                 height="16"
@@ -1996,7 +2000,6 @@
                                   aria-haspopup="listbox"
                                   aria-expanded="false"
                                   aria-labelledby="downshift-94-label downshift-94-toggle-button"
-                                  @click.stop="rightOpenOrShrink($event)"
                                 >
                                   <div class="flex truncate">装修记录</div
                                   ><svg
@@ -2296,8 +2299,8 @@
   const panoFunMenu = ref({});
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
-  //右侧表单显隐控制
-  const rightFormInfoSwitch = ref(false);
+  //右侧表单显隐控制状态
+  const rightFormInfoSwitchStatus = ref(false);
 
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
@@ -2310,6 +2313,7 @@
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
     console.log('子组件打印从父组件传递过来的值');
     console.log(data);
+    // 图标鼠标进入进出事件，显示高亮
     sceneGroupSvgEvent('.IconMore-iIkDoK');
     sceneGroupSvgEvent('.IconPlus-hmSMER');
     sceneGroupSvgEvent('.IconArrow-iORbpK');
@@ -2338,11 +2342,11 @@
 
   //点击相关按钮 展示|隐藏表单
   function rightFormInfoSwitchClick() {
-    //rightFormInfoSwitch
+    rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
   }
 
   //右侧相关信息 表单上下箭头点击,需要优化
-  function rightFormInfo() {
+  function rightFormInfoOpenOrFold() {
     const eDdtcxElements = document.querySelectorAll('.eDdtcx');
 
     eDdtcxElements.forEach((element) => {
@@ -2363,7 +2367,6 @@
   //底部场景分组，加号左右箭头 svg ...鼠标进出事件
   function sceneGroupSvgEvent(className) {
     const groupSvgs = document.querySelectorAll(className);
-    console.log(groupSvgs);
     const originalFillColor = ref('#909090');
     const newFillColor = ref('#FFF');
     groupSvgs.forEach((svg) => {
