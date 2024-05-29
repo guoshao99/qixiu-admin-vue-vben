@@ -2108,7 +2108,8 @@
                             <div class="mt-20">
                               <div class="relative">
                                 <Select
-                                  class="fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                                  placeholder="请选择作品分类"
+                                  class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                                   allowClear
                                 >
                                   <Select.Option value="测试类型">测试类型</Select.Option>
@@ -2426,17 +2427,21 @@
     //隐藏元素
     elements.forEach((element) => {
       element.classList.toggle('hidden');
-      // if (element.style.display === 'none') {
-      //   element.style.display = '';
-      // } else {
-      //   element.style.display = 'none';
-      // }
     });
-
     //箭头翻转 rotate-180 transform
     if (target.tagName === 'SVG' || target.tagName === 'svg') {
       target.classList.toggle('rotate-180');
       target.classList.toggle('transform');
+    } else if (target.tagName === 'PATH' || target.tagName === 'path') { 
+      const parentSvg = target.parentElement;
+      parentSvg.classList.toggle('transform');
+      parentSvg.classList.toggle('rotate-180');
+    } else {
+      const svgElements = target.getElementsByTagName('svg');
+      for (let i = 0; i < svgElements.length; i++) {
+        svgElements[i].classList.toggle('rotate-180');
+        svgElements[i].classList.toggle('transform');
+      }
     }
   }
 
@@ -2470,7 +2475,12 @@
     // 图标鼠标进入进出事件，显示高亮
     iconClasss.forEach((iconItem) => {
       sceneGroupSvgEvent(iconItem);
-    })
+    });
+  }
+
+  //底部场景切换点击事件
+  function sceneSwitchClick(){
+
   }
 
   //底部场景分组，加号左右箭头 svg ...鼠标进出事件

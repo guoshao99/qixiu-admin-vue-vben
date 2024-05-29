@@ -64,3 +64,12 @@ export const deleteVrCategoryApi = (ids: string[]) => {
     },
   });
 };
+
+/**
+ * vr分类-所有分类数据
+ */
+export const retrieveVrCategoryAllApi = () => {
+  return defHttp.get<VrCategoryApiResult>({
+    url: `${Api.REST}/all`,
+  });
+};

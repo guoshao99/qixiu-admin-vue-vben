@@ -16,12 +16,13 @@
   import { BasicDrawer, useDrawerInner } from '@/components/Drawer';
   import { insertOrUpdateFormSchema } from '@/views/pano/VrPanorama/data';
   import { insertVrPanoramaApi, updateVrPanoramaApi } from '@/api/pano/VrPanoramaApi';
+  import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
 
   const isUpdateView = ref(true);
   let recordId: string;
   const getTitle = computed(() => (!unref(isUpdateView) ? '新增' : '编辑'));
 
-  const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
+  const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
     labelCol: {
       span: 4,
     },
@@ -32,6 +33,8 @@
     schemas: insertOrUpdateFormSchema,
     showActionButtonGroup: false,
   });
+
+  const vrCategoryIdoptions = ref({});
 
   const [registerDrawer, { setDrawerProps, closeDrawer }] = useDrawerInner(async (data) => {
     resetFields();
@@ -46,6 +49,17 @@
 
     // 主键ID
     recordId = data.record?.id || null;
+
+    //查询分类数据
+    vrCategoryIdoptions.value = await retrieveVrCategoryAllApi();
+    // 文件分类
+    updateSchema({
+      field: 'categoryId',
+      componentProps: {
+        options: vrCategoryIdoptions.value,
+        fieldNames: { label: 'categoryName', value: 'id' },
+      },
+    });
   });
 
   const emit = defineEmits(['success']);
@@ -54,6 +68,7 @@
     try {
       // values 的字段定义见 ./data.ts 的 insertOrUpdateFormSchema
       const values = await validate();
+
       setDrawerProps({ confirmLoading: true });
 
       if (recordId) {
