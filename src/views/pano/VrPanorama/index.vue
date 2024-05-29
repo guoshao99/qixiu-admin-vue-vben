@@ -32,6 +32,12 @@
               onClick: handleUpdate.bind(null, record),
             },
             {
+              tooltip: '设计',
+              ifShow: hasPermission('VrPanorama:update'),
+              icon: 'ant-design:ant-design-outlined',
+              onClick: handlePanoDesign.bind(record),
+            },
+            {
               tooltip: '删除',
               ifShow: hasPermission('VrPanorama:delete'),
               icon: 'ant-design:delete-outlined',
@@ -143,10 +149,10 @@
   /**
    * 单击设计按钮事件
    */
-  function handlePanoDesign(data) {
+  function handlePanoDesign(record: Recordable) {
     openModal(true, {
       flag: 2,
-      data,
+      data: record,
     });
   }
 </script>
