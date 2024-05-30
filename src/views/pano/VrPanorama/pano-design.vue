@@ -1972,7 +1972,7 @@
                               </div>
                             </div>
                           </div>
-                          <div class="mb-10 rounded bg-black-#28 p-15">
+                          <!-- <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
                               @click.stop="rightOpenOrShrink($event)"
@@ -2013,7 +2013,7 @@
                                 >
                               </div>
                             </div>
-                          </div>
+                          </div> -->
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
@@ -2049,7 +2049,7 @@
                               </div>
                             </div>
                           </div>
-                          <div class="mb-10 rounded bg-black-#28 p-15">
+                          <!-- <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
                               @click.stop="rightOpenOrShrink($event)"
@@ -2083,7 +2083,7 @@
                                 >
                               </div>
                             </div>
-                          </div>
+                          </div> -->
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
