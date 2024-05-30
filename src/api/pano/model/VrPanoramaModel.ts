@@ -61,9 +61,9 @@ export interface VrPanoramaInsertOrUpdateForm {
   authorAvatar: string;
 
   /**
-   * 修改人
+   * 封面图
    */
-  uodatedBy: string;
+  coverImage: string;
 
 }
 

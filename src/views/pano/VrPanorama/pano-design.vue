@@ -1,13 +1,13 @@
 <template>
-  <Loading :loading="loading" :absolute="absolute" :tip="tip" />
   <BasicModal
     v-bind="$attrs"
     @register="register"
     :showCancelBtn="false"
     :defaultFullscreen="true"
     :showOkBtn="false"
-    :canFullscreen="false"
+    :canFullscreen="true"
     :closable="false"
+    :destroyOnClose="true"
     title="全景设计"
   >
     <div id="app">
@@ -60,6 +60,7 @@
             <div class="ml-5">预览</div>
           </button>
           <button
+            @click.stop="savePanoramaInfoClick"
             class="Button-jTjrsS fToPnQ ml-10 flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
           >
             <img :src="getImageUrl('baocun.png')" class="Icon-dCXBMr bFdKfA" />
@@ -1002,6 +1003,7 @@
                     </div>
                     <div class="ml-20">
                       <svg
+                        @click.stop="addSceneGroupClick(1)"
                         width="16"
                         height="16"
                         xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1040,6 +1042,7 @@
                       <div class="flex-grow"></div>
                       <div class="ml-20">
                         <svg
+                          @click.stop="addSceneGroupClick(2)"
                           width="16"
                           height="16"
                           xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1940,6 +1943,7 @@
                               <div class="relative mt-10">
                                 <div class="relative flex items-center h-30 w-full">
                                   <input
+                                    v-model="panoramaData.vrPanorama.author"
                                     class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                                     placeholder="为空默认获取邮箱或手机号作为昵称"
                                     id="headlessui-combobox-input-19"
@@ -1958,7 +1962,7 @@
                                   <img
                                     class="Image-bQSkvr hyFyhU max-h-full max-w-full"
                                     type="1"
-                                    src="./720漫游编辑-123213_files/thumb(2).jpg"
+                                    :src="panoramaData.vrPanorama.authorAvatar"
                                     draggable="false"
                                 /></div>
                               </div>
@@ -1972,7 +1976,7 @@
                               </div>
                             </div>
                           </div>
-                          <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+                          <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
                               @click.stop="rightOpenOrShrink($event)"
@@ -2000,7 +2004,7 @@
                                   <img
                                     class="Image-bQSkvr hyFyhU max-h-full max-w-full"
                                     type="1"
-                                    src="./720漫游编辑-123213_files/thumb(2).jpg"
+                                    :src="panoramaData.vrPanorama.coverImage"
                                     draggable="false"
                                 /></div>
                               </div>
@@ -2013,7 +2017,7 @@
                                 >
                               </div>
                             </div>
-                          </div> -->
+                          </div>
                           <div class="mb-10 rounded bg-black-#28 p-15">
                             <div
                               class="flex cursor-pointer select-none items-center justify-between"
@@ -2040,6 +2044,7 @@
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   maxlength="500"
                                   placeholder="请输入作品标题"
+                                  v-model="panoramaData.vrPanorama.title"
                                 ></textarea>
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
@@ -2108,12 +2113,16 @@
                             <div class="mt-20">
                               <div class="relative">
                                 <Select
+                                  v-model:value="panoramaData.vrPanorama.categoryId"
                                   placeholder="请选择作品分类"
                                   class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                                   allowClear
                                 >
-                                  <Select.Option value="测试类型">测试类型</Select.Option>
-                                  <Select.Option value="测试名称">测试名称</Select.Option>
+                                  <Select.Option
+                                    :value="item.id"
+                                    v-for="(item, index) in vrCategoryIdOptions"
+                                  >{{ item.categoryName }}</Select.Option
+                                  >
                                 </Select>
                               </div>
                               <!-- <div class="mt-20">所在城市</div>
@@ -2158,6 +2167,7 @@
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   placeholder="请输入作品关键词，准确的关键词将利于搜索引擎搜索和收录，关键词间使用“,“分割，例：关键词1,关键词2"
                                   maxlength="500"
+                                  v-model="panoramaData.vrPanorama.keyword"
                                 ></textarea>
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
@@ -2193,6 +2203,7 @@
                                   class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                                   placeholder="请输入作品简介"
                                   maxlength="4000"
+                                  v-model="panoramaData.vrPanorama.introduction"
                                 ></textarea>
                                 <div
                                   class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
@@ -2377,14 +2388,45 @@
         width: 1px;
       "
     ></div>
+
+    <!---添加分组Modal-->
+    <Modal
+      :title="bottomGroupOpenModalTitle"
+      v-model:open="bottomGroupOpenModalStatus"
+      :centered="true"
+      :destroyOnClose="true"
+      :maskClosable="false"
+      @ok="bottomGroupOpenModalOkClick"
+    >
+      <div class="modalParts__Content-jilZIC gCyZNG">
+        <div class="flex h-full items-center">
+          <div class="relative flex items-center h-40 w-full">
+            <Input
+              class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black pr-55" 
+              placeholder="请输入分组名称" />
+          </div>
+        </div>
+      </div>
+    </Modal>
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, computed, nextTick } from 'vue';
+  import { ref, nextTick } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
-  import { Loading } from '/@/components/Loading';
-  import { Tooltip, Select } from 'ant-design-vue';
+  import { Tooltip, Select, Modal, Input } from 'ant-design-vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
+  import { retrieveVrPanoramaInfoApi, savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
+  import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
+
+  const emit = defineEmits(['success', 'close']);
+  let recordId: string;
+  //页面所有表单数据
+  // 1、全景基本信息（所属当前全景）
+  // 2、界面设置 （所属当前全景）
+  // 3、一级分组（所属当前全景）
+  // 4、二级分组（所属一级分组）
+  // 5、全景场景集合（场景所属在一级分组和二级分组下
+  const panoramaData = ref({});
 
   //左侧功能菜单
   const panoFunMenu = ref({});
@@ -2401,6 +2443,11 @@
   ];
   //右侧表单显隐控制状态
   const rightFormInfoSwitchStatus = ref(false);
+  //底部分组modal 相关变量
+  const bottomGroupOpenModalTitle = ref<string>('');
+  const bottomGroupOpenModalStatus = ref(false);
+  //分类数据
+  const vrCategoryIdOptions = ref({});
   //获取本地图片
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
@@ -2412,12 +2459,17 @@
 
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
     console.log('子组件打印从父组件传递过来的值');
-    console.log(data);
+    console.log(data.data.id);
+    // 主键ID
+    recordId = data.data?.id || null;
     redSceneGroupSvgEvent();
+    //查询分类数据
+    vrCategoryIdOptions.value = await retrieveVrCategoryAllApi();
     panoFunMenu.value = await listAllVrFunMenuApi();
+    panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
   });
 
-  //右侧相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
+  //右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
   function rightOpenOrShrink(event) {
     const target = event.target;
     // 获取当前点击元素的父元素
@@ -2453,7 +2505,7 @@
     });
   }
 
-  //右侧相关信息 表单上下箭头点击,需要优化
+  //右侧-相关信息 表单上下箭头点击,需要优化
   function rightFormInfoOpenOrFold() {
     const eDdtcxElements = document.querySelectorAll('.eDdtcx');
 
@@ -2478,13 +2530,24 @@
     });
   }
 
-  //底部场景切换点击事件
-  function sceneSwitchClick(){
+  //底部-添加场景分组点击事件
+  function addSceneGroupClick(level: number) {
+    bottomGroupOpenModalTitle.value = level == 1 ? '创建一级分组' : '创建二级分组';
+    bottomGroupOpenModalStatus.value = true;
+  }
+
+  //底部-点击确定分组事件
+  function bottomGroupOpenModalOkClick() {
+    bottomGroupOpenModalStatus.value = false;
+  }
+
+  //底部-场景切换点击事件
+  function sceneSwitchClick(event){
 
   }
 
-  //底部场景分组，加号左右箭头 svg ...鼠标进出事件
-  function sceneGroupSvgEvent(className) {
+  //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
+  function sceneGroupSvgEvent(className: String) {
     const groupSvgs = document.querySelectorAll(className);
     const originalFillColor = ref('#909090');
     const newFillColor = ref('#FFF');
@@ -2509,10 +2572,19 @@
   }
 
   /**
-   * 左侧菜单点击事件
+   * 左侧-菜单点击事件
    */
   function funMenuClick(item, index) {
     panoFunMenuSelIndex.value = index;
+  }
+
+  /**
+   * 全景-保存编辑
+   */
+  function savePanoramaInfoClick() {
+    savePanoramaInfoApi(panoramaData.value);
+    closeModal();
+    emit('success');
   }
 </script>
 <style scoped>

@@ -64,3 +64,22 @@ export const deleteVrPanoramaApi = (ids: string[]) => {
     },
   });
 };
+
+/**
+ * vr全景-全景详情
+ */
+export const retrieveVrPanoramaInfoApi = (id: string) => {
+  return defHttp.get<VrPanoramaApiResult>({
+    url: `${Api.REST}/getPanoramaInfo/${id}`,
+  });
+};
+
+/**
+ * vr全景-保存编辑
+ */
+export const savePanoramaInfoApi = (updateForm: Object) => {
+  return defHttp.put<void>({
+    url: `${Api.REST}/savePanoramaInfo`,
+    params: updateForm,
+  });
+};

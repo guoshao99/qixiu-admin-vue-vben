@@ -46,6 +46,11 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
+    title: '封面图',
+    dataIndex: 'coverImage',
+    width: 80,
+  },
+  {
     title: '创建时间',
     dataIndex: 'createdAt',
     width: 80,
@@ -103,6 +108,10 @@ export const retrieveDetailFormSchema: DescItem[] = [
   {
     field: 'introduction',
     label: '全景简介',
+  },
+  {
+    field: 'coverImage',
+    label: '封面图',
   },
   {
     field: 'pageView',
@@ -170,6 +179,18 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     componentProps: {
       maxlength: 500,
       showCount: true,
+    },
+  },
+  {
+    field: 'coverImage',
+    label: '封面图',
+    required: true,
+    component: 'ImageUpload',
+    componentProps: {
+      api: uploadApi,
+      accept: ['png', 'jpeg', 'jpg'],
+      maxSize: 2,
+      maxNumber: 1,
     },
   },
   {

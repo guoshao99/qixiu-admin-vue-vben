@@ -35,7 +35,7 @@
               tooltip: '设计',
               ifShow: hasPermission('VrPanorama:update'),
               icon: 'ant-design:ant-design-outlined',
-              onClick: handlePanoDesign.bind(record),
+              onClick: handlePanoDesign.bind(null, record),
             },
             {
               tooltip: '删除',
@@ -60,6 +60,7 @@
   </div>
 </template>
 <script lang="ts" setup>
+  import { ref } from 'vue';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { useDrawer } from '@/components/Drawer';
   // 设计弹窗
@@ -70,9 +71,8 @@
   import VrPanoramaDetailDrawer from './detail-drawer.vue';
   import VrPanoramaUpdateDrawer from './update-drawer.vue';
   import VrPanoDesign from './pano-design.vue';
-  import { ref } from 'vue';
 
-  // 设计弹窗
+  // 全景设计弹窗
   const [registerDesign, { openModal }] = useModal();
 
   // 查看详情
@@ -151,7 +151,6 @@
    */
   function handlePanoDesign(record: Recordable) {
     openModal(true, {
-      flag: 2,
       data: record,
     });
   }
