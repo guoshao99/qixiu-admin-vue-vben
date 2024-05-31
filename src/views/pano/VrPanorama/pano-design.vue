@@ -2121,7 +2121,7 @@
                                   <Select.Option
                                     :value="item.id"
                                     v-for="(item, index) in vrCategoryIdOptions"
-                                  >{{ item.categoryName }}</Select.Option
+                                    >{{ item.categoryName }}</Select.Option
                                   >
                                 </Select>
                               </div>
@@ -2303,8 +2303,9 @@
                   </div>
                   <div class="p-10"
                     ><button
+                      @click.stop="savePanoramaInfoClick"
                       class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
-                      >完成设置</button
+                      >保存设置</button
                     ><button
                       @click.stop="rightCloseFormInfoSwitchClick"
                       class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
@@ -2402,8 +2403,9 @@
         <div class="flex h-full items-center">
           <div class="relative flex items-center h-40 w-full">
             <Input
-              class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black pr-55" 
-              placeholder="请输入分组名称" />
+              class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black pr-55"
+              placeholder="请输入分组名称"
+            />
           </div>
         </div>
       </div>
@@ -2417,6 +2419,9 @@
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
   import { retrieveVrPanoramaInfoApi, savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
+  import { useMessage } from '@/hooks/web/useMessage';
+
+  const { createMessage, createErrorModal, createSuccessModal } = useMessage();
 
   const emit = defineEmits(['success', 'close']);
   let recordId: string;
@@ -2484,7 +2489,7 @@
     if (target.tagName === 'SVG' || target.tagName === 'svg') {
       target.classList.toggle('rotate-180');
       target.classList.toggle('transform');
-    } else if (target.tagName === 'PATH' || target.tagName === 'path') { 
+    } else if (target.tagName === 'PATH' || target.tagName === 'path') {
       const parentSvg = target.parentElement;
       parentSvg.classList.toggle('transform');
       parentSvg.classList.toggle('rotate-180');
@@ -2523,7 +2528,7 @@
     downSvgElement.classList.toggle('hidden');
   }
 
-  function redSceneGroupSvgEvent(){
+  function redSceneGroupSvgEvent() {
     // 图标鼠标进入进出事件，显示高亮
     iconClasss.forEach((iconItem) => {
       sceneGroupSvgEvent(iconItem);
@@ -2542,9 +2547,7 @@
   }
 
   //底部-场景切换点击事件
-  function sceneSwitchClick(event){
-
-  }
+  function sceneSwitchClick(event) {}
 
   //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
   function sceneGroupSvgEvent(className: String) {
@@ -2582,8 +2585,18 @@
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
-    savePanoramaInfoApi(panoramaData.value);
-    closeModal();
+    savePanoramaInfoApi(panoramaData.value)
+      .then((data) => {
+        if (data.code == 200) {
+          createMessage.success('保存成功');
+        } else {
+          createMessage.success('保存失败');
+        }
+      })
+      .catch(() => {
+        createMessage.success('保存失败');
+      });
+    //closeModal();
     emit('success');
   }
 </script>

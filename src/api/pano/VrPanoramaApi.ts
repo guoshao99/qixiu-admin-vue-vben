@@ -75,11 +75,16 @@ export const retrieveVrPanoramaInfoApi = (id: string) => {
 };
 
 /**
- * vr全景-保存编辑
+ * vr全景-保存编辑 isTransformResponse = false 不进行任何处理，直接返回原始数据
  */
 export const savePanoramaInfoApi = (updateForm: Object) => {
-  return defHttp.put<void>({
-    url: `${Api.REST}/savePanoramaInfo`,
-    params: updateForm,
-  });
+  return defHttp.put<void>(
+    {
+      url: `${Api.REST}/savePanoramaInfo`,
+      params: updateForm,
+    },
+    {
+      isTransformResponse: false,
+    },
+  );
 };
