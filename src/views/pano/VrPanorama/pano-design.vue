@@ -2389,13 +2389,11 @@
   // 5、全景场景集合（场景所属在一级分组和二级分组下
   const panoramaData = ref({});
   //全景分组表单属性
-  const panoramaGroupForm = {
-    panoramaId: null,
-    parentId: null,
+  const panoramaGroupForm = ref({
     groupName: null,
     level: null,
     sort: null,
-  };
+  });
 
   //左侧功能菜单
   const panoFunMenu = ref({});
@@ -2417,13 +2415,12 @@
   const bottomGroupOpenModalStatus = ref(false);
 
   //底部-默认一级二级分组
-  const defaultFirstGroups = ref([
-    {
-      groupName: '默认分组',
-      level: 1,
-      sort: 0,
-    },
-  ]);
+  const defaultFirstGroups = ref({
+    groupName: '默认分组',
+    level: 1,
+    sort: 0,
+    children: [],
+  });
   const childrenGroups = ref([]);
   const panoSceneData = ref([]);
   //底部-分组选中下标
@@ -2456,7 +2453,13 @@
       panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
       let data = panoramaData.value;
       let isExists = data.vrPanoramaGroup.length > 0;
-      let isExistsChildren = data.vrPanoramaGroup[0].children.length > 0;
+      let isExistsChildren = false;
+      if (isExists) {
+        isExistsChildren = data.vrPanoramaGroup[0].children.length > 0;
+      } else {
+        //默认一级分组
+        panoramaData.value.vrPanoramaGroup.push(defaultFirstGroups.value);
+      }
       if (isExists && isExistsChildren) {
         childrenGroups.value = data.vrPanoramaGroup[0].children;
       }
@@ -2471,8 +2474,6 @@
         console.log(groupId);
         panoSceneData.value = data.vrPanoramaScene.filter(item => item.groupId == groupId);
       }
-    } else {
-      panoramaData.value.vrPanoramaGroup = defaultFirstGroups.value;
     }
   }
 
@@ -2569,19 +2570,30 @@
   function addSceneGroupClick(level: number) {
     bottomGroupOpenModalTitle.value = level == 1 ? '创建一级分组' : '创建二级分组';
     bottomGroupOpenModalStatus.value = true;
-    panoramaGroupForm.level = level;
+    panoramaGroupForm.value.level = level;
   }
 
   //底部-分组模态框确定按钮事件
   function bottomGroupOpenModalOkClick() {
-    console.log('确定事件', panoramaGroupForm.level);
+    console.log('确定事件', panoramaGroupForm.value.level);
     bottomGroupOpenModalStatus.value = false;
+    if(panoramaGroupForm.value.level == 1) {
+      panoramaGroupForm.value.children = [];
+      panoramaData.value.vrPanoramaGroup.push(panoramaGroupForm.value);
+    } else {
+      console.log('一级分组下标',panoFirstGroupSelectIndex.value)
+      panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children.push(panoramaGroupForm.value);
+      console.log(panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children)
+      childrenGroups.value = panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children;
+    }
+    panoramaGroupForm.value = {};
   }
 
   //底部-分组模态框取消按钮事件
   function bottomGroupOpenModalCancelClick() {
     console.log('取消事件');
     bottomGroupOpenModalStatus.value = false;
+    panoramaGroupForm.value = {};
   }
 
   //底部-场景切换点击事件
@@ -2627,12 +2639,10 @@
       .then((data) => {
         if (data.code == 200) {
           createMessage.success('保存成功');
-        } else {
-          createMessage.success('保存失败');
         }
       })
       .catch(() => {
-        createMessage.success('保存失败');
+        createMessage.error('保存失败');
       });
     //closeModal();
     emit('success');
