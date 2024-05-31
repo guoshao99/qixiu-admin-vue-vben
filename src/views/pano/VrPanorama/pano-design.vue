@@ -832,6 +832,7 @@
                       d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
                     />
                   </svg>
+                  <!--一级分组-->
                   <div class="flex h-full flex-grow items-center">
                     <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
                       <div
@@ -843,11 +844,12 @@
                           margin-bottom: -17px;
                         "
                       >
-                      <!-- @click.stop="firstGroupClick" -->
                         <div class="-ml-5 flex items-center">
                           <div
+                            @click.stop="handleGroupClick(item, index)"
                             v-for="(item, index) in panoramaData.vrPanoramaGroup"
                             :key="index"
+                            :data-index="index"
                             :class="
                               panoFirstGroupSelectIndex == index
                                 ? 'bg-black-#28'
@@ -868,6 +870,7 @@
                               aria-labelledby="downshift-0-label"
                             >
                               <svg
+                                @click.stop="handleGroupSvgClick(item, index)"
                                 width="16"
                                 height="16"
                                 xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -977,6 +980,7 @@
                         d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
                       />
                     </svg>
+                    <!--二级分组-->
                     <div class="flex h-full flex-grow items-center">
                       <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
                         <div
@@ -990,6 +994,7 @@
                         >
                           <div class="-ml-20 flex items-center">
                             <div
+                              @click.stop="handleGroupClick(item, index)"
                               v-for="(item, index) in childrenGroups"
                               :key="index"
                               :class="
@@ -1000,7 +1005,7 @@
                               class="ml-20 flex max-w-125px cursor-pointer items-center"
                               draggable="true"
                             >
-                              <div class="truncate">{{ item.groupName }}</div>
+                              <div class="truncate" >{{ item.groupName }}</div>
                               <div
                                 class="ml-5 flex-shrink-0"
                                 type="button"
@@ -1012,6 +1017,7 @@
                                 aria-labelledby="downshift-72-label"
                               >
                                 <svg
+                                  @click.stop="handleGroupSvgClick(item, index)"
                                   width="16"
                                   height="16"
                                   xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1124,6 +1130,7 @@
                         />
                       </svg>
                     </div>
+                    <!--全景场景-->
                     <div class="flex h-full flex-grow items-center">
                       <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
                         <div
@@ -1137,11 +1144,16 @@
                         >
                           <div class="-ml-10 flex items-center">
                             <div
+                              @click.stop="handleSceneClick(item, index)"
+                              :data-index="index"
+                              v-for="(item, index) in panoSceneData"
+                              :key="index"
                               class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
                               draggable="true"
                               ><img
-                                class="Image-bQSkvr hyFyhU h-full w-full rounded ring-2 ring-orange"
-                                :src="getImageUrl('thumb.jpg')"
+                                :class="panoSceneSelectIndex == index ? 'ring-2 ring-orange' : ''"
+                                class="Image-bQSkvr hyFyhU h-full w-full rounded"
+                                :src="item.sceneCover"
                                 type="1"
                                 size="80"
                                 draggable="false"
@@ -1149,7 +1161,7 @@
                               <div
                                 class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
                                 title="sphere"
-                                >sphere
+                                >{{item.sceneName}}
                               </div>
                               <img
                                 :src="getImageUrl('tupian_bs.png')"
@@ -1167,118 +1179,7 @@
                                 aria-labelledby="downshift-2-label"
                               >
                                 <svg
-                                  width="16"
-                                  height="16"
-                                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                                >
-                                  <defs>
-                                    <path
-                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
-                                      id="more_svg__a"
-                                    />
-                                  </defs>
-                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                                    <mask id="more_svg__b" fill="#fff">
-                                      <use xlink:href="#more_svg__a" />
-                                    </mask>
-                                    <use fill="#FFF" xlink:href="#more_svg__a" />
-                                    <path
-                                      fill="#909090"
-                                      mask="url(#more_svg__b)"
-                                      d="M-8-11h25v25H-8z"
-                                    />
-                                  </g>
-                                </svg>
-                              </div>
-                            </div>
-                            <div
-                              class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
-                              draggable="true"
-                              ><img
-                                class="Image-bQSkvr hyFyhU h-full w-full rounded"
-                                :src="getImageUrl('thumb.jpg')"
-                                type="1"
-                                size="80"
-                                draggable="false"
-                              />
-                              <div
-                                class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
-                                title="9999"
-                                >9999
-                              </div>
-                              <img
-                                :src="getImageUrl('tupian_bs.png')"
-                                draggable="false"
-                                class="TypeMark__Icon-gZrabJ cOcOxF"
-                              />
-                              <div
-                                class="absolute top-4 right-4 rounded bg-black-black bg-opacity-50 hover:bg-blue hover:opacity-100"
-                                type="button"
-                                role="button"
-                                aria-label="open menu"
-                                aria-haspopup="true"
-                                data-toggle="true"
-                                aria-expanded="false"
-                                aria-labelledby="downshift-3-label"
-                              >
-                                <svg
-                                  width="16"
-                                  height="16"
-                                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                                >
-                                  <defs>
-                                    <path
-                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
-                                      id="more_svg__a"
-                                    />
-                                  </defs>
-                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                                    <mask id="more_svg__b" fill="#fff">
-                                      <use xlink:href="#more_svg__a" />
-                                    </mask>
-                                    <use fill="#FFF" xlink:href="#more_svg__a" />
-                                    <path
-                                      fill="#909090"
-                                      mask="url(#more_svg__b)"
-                                      d="M-8-11h25v25H-8z"
-                                    />
-                                  </g>
-                                </svg>
-                              </div>
-                            </div>
-                            <div
-                              class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
-                              draggable="true"
-                              ><img
-                                class="Image-bQSkvr hyFyhU h-full w-full rounded"
-                                :src="getImageUrl('diqiu.png')"
-                                type="1"
-                                size="80"
-                                draggable="false"
-                              />
-                              <div
-                                class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
-                                title="地球全景2"
-                                >地球全景2
-                              </div>
-                              <img
-                                :src="getImageUrl('tupian_bs.png')"
-                                draggable="false"
-                                class="TypeMark__Icon-gZrabJ cOcOxF"
-                              />
-                              <div
-                                class="absolute top-4 right-4 rounded bg-black-black bg-opacity-50 hover:bg-blue hover:opacity-100"
-                                type="button"
-                                role="button"
-                                aria-label="open menu"
-                                aria-haspopup="true"
-                                data-toggle="true"
-                                aria-expanded="false"
-                                aria-labelledby="downshift-4-label"
-                              >
-                                <svg
+                                  @click.stop="handleSceneSvgClick(item, index)"
                                   width="16"
                                   height="16"
                                   xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1374,6 +1275,7 @@
               </div>
             </div>
           </div>
+          <!--全景全局设置-->
           <div class="relative w-250 flex-shrink-0 bg-black">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
               <div
@@ -2523,6 +2425,7 @@
     },
   ]);
   const childrenGroups = ref([]);
+  const panoSceneData = ref([]);
   //底部-分组选中下标
   const panoFirstGroupSelectIndex = ref(0);
   const panoTwoGroupSelectIndex = ref(0);
@@ -2551,11 +2454,22 @@
     panoFunMenu.value = await listAllVrFunMenuApi();
     if (recordId) {
       panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
-      if (
-        panoramaData.value.vrPanoramaGroup.length > 0 &&
-        panoramaData.value.vrPanoramaGroup[0].children.length > 0
-      ) {
-        childrenGroups.value = panoramaData.value.vrPanoramaGroup[0].children;
+      let data = panoramaData.value;
+      let isExists = data.vrPanoramaGroup.length > 0;
+      let isExistsChildren = data.vrPanoramaGroup[0].children.length > 0;
+      if (isExists && isExistsChildren) {
+        childrenGroups.value = data.vrPanoramaGroup[0].children;
+      }
+      //获取默认场景
+      if (isExists) {
+        let groupId = null;
+        if (isExistsChildren) {
+          groupId = data.vrPanoramaGroup[0].children[0].id;
+        } else {
+          groupId = data.vrPanoramaGroup[0].id;
+        }
+        console.log(groupId);
+        panoSceneData.value = data.vrPanoramaScene.filter(item => item.groupId == groupId);
       }
     } else {
       panoramaData.value.vrPanoramaGroup = defaultFirstGroups.value;
@@ -2623,6 +2537,34 @@
     });
   }
 
+  //底部-分组点击事件
+  function handleGroupClick(item, index) {
+    console.log(item.level);
+    if(item.level == 1) {
+      panoFirstGroupSelectIndex.value = index;
+      childrenGroups.value = panoramaData.value.vrPanoramaGroup[index].children;
+    } else {
+      panoTwoGroupSelectIndex.value = index;
+    }
+    nextTick(() => {
+      redSceneGroupSvgEvent();
+    });
+  }
+  //底部-分组svg点击事件
+  function handleGroupSvgClick(item, index) {
+    console.log('9999999999999999')
+    console.log(item.level)
+  }
+
+  //底部-场景点击事件
+  function handleSceneClick(item, index) {
+    console.log(index)
+    panoSceneSelectIndex.value = index;
+  }
+  //底部-场景svg点击事件
+  function handleSceneSvgClick(item, index) {
+    console.log(index)
+  }
   //底部-添加场景分组点击事件
   function addSceneGroupClick(level: number) {
     bottomGroupOpenModalTitle.value = level == 1 ? '创建一级分组' : '创建二级分组';
