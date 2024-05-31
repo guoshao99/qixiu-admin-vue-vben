@@ -843,12 +843,20 @@
                           margin-bottom: -17px;
                         "
                       >
+                      <!-- @click.stop="firstGroupClick" -->
                         <div class="-ml-5 flex items-center">
                           <div
-                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none bg-black-#28"
+                            v-for="(item, index) in panoramaData.vrPanoramaGroup"
+                            :key="index"
+                            :class="
+                              panoFirstGroupSelectIndex == index
+                                ? 'bg-black-#28'
+                                : 'text-black-gray'
+                            "
+                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none"
                             draggable="true"
                           >
-                            <div class="truncate">默认分组</div>
+                            <div class="truncate">{{ item.groupName }}</div>
                             <div
                               class="ml-5 flex-shrink-0"
                               type="button"
@@ -858,88 +866,6 @@
                               data-toggle="true"
                               aria-expanded="false"
                               aria-labelledby="downshift-0-label"
-                            >
-                              <svg
-                                width="16"
-                                height="16"
-                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                              >
-                                <defs>
-                                  <path
-                                    d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
-                                    id="more_svg__a"
-                                  />
-                                </defs>
-                                <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                                  <mask id="more_svg__b" fill="#fff">
-                                    <use xlink:href="#more_svg__a" />
-                                  </mask>
-                                  <use fill="#FFF" xlink:href="#more_svg__a" />
-                                  <path
-                                    fill="#909090"
-                                    mask="url(#more_svg__b)"
-                                    d="M-8-11h25v25H-8z"
-                                  />
-                                </g>
-                              </svg>
-                            </div>
-                          </div>
-                          <div
-                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none text-black-gray"
-                            draggable="true"
-                          >
-                            <div class="truncate">新的分组</div>
-                            <div
-                              class="ml-5 flex-shrink-0"
-                              type="button"
-                              role="button"
-                              aria-label="open menu"
-                              aria-haspopup="true"
-                              data-toggle="true"
-                              aria-expanded="false"
-                              aria-labelledby="downshift-1-label"
-                            >
-                              <svg
-                                width="16"
-                                height="16"
-                                xmlns:xlink="http://www.w3.org/1999/xlink"
-                                class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                              >
-                                <defs>
-                                  <path
-                                    d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
-                                    id="more_svg__a"
-                                  />
-                                </defs>
-                                <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                                  <mask id="more_svg__b" fill="#fff">
-                                    <use xlink:href="#more_svg__a" />
-                                  </mask>
-                                  <use fill="#FFF" xlink:href="#more_svg__a" />
-                                  <path
-                                    fill="#909090"
-                                    mask="url(#more_svg__b)"
-                                    d="M-8-11h25v25H-8z"
-                                  />
-                                </g>
-                              </svg>
-                            </div>
-                          </div>
-                          <div
-                            class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none text-black-gray"
-                            draggable="true"
-                          >
-                            <div class="truncate">新的分组2</div>
-                            <div
-                              class="ml-5 flex-shrink-0"
-                              type="button"
-                              role="button"
-                              aria-label="open menu"
-                              aria-haspopup="true"
-                              data-toggle="true"
-                              aria-expanded="false"
-                              aria-labelledby="downshift-1-label"
                             >
                               <svg
                                 width="16"
@@ -1038,8 +964,113 @@
                 </div>
                 <div class="flex flex-1 flex-col rounded bg-black-#28 p-10">
                   <div class="flex h-20 items-center">
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv mr-10 rotate-90 transform rounded-xs bg-black-#34"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
                     <div class="flex h-full flex-grow items-center">
-                      <div class="flex-grow"></div>
+                      <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+                        <div
+                          style="
+                            position: absolute;
+                            inset: 0px;
+                            overflow: scroll;
+                            margin-right: -17px;
+                            margin-bottom: -17px;
+                          "
+                        >
+                          <div class="-ml-20 flex items-center">
+                            <div
+                              v-for="(item, index) in childrenGroups"
+                              :key="index"
+                              :class="
+                                panoTwoGroupSelectIndex == index
+                                  ? ''
+                                  : 'text-black-gray hover:text-white'
+                              "
+                              class="ml-20 flex max-w-125px cursor-pointer items-center"
+                              draggable="true"
+                            >
+                              <div class="truncate">{{ item.groupName }}</div>
+                              <div
+                                class="ml-5 flex-shrink-0"
+                                type="button"
+                                role="button"
+                                aria-label="open menu"
+                                aria-haspopup="true"
+                                data-toggle="true"
+                                aria-expanded="false"
+                                aria-labelledby="downshift-72-label"
+                              >
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                                >
+                                  <defs>
+                                    <path
+                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                      id="more_svg__a"
+                                    />
+                                  </defs>
+                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                    <mask id="more_svg__b" fill="#fff">
+                                      <use xlink:href="#more_svg__a" />
+                                    </mask>
+                                    <use fill="#FFF" xlink:href="#more_svg__a" />
+                                    <path
+                                      fill="#909090"
+                                      mask="url(#more_svg__b)"
+                                      d="M-8-11h25v25H-8z"
+                                    />
+                                  </g>
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          class="ScrollbarsHorizontal__TrackHorizontal-hiiDac dRnslv"
+                          style="position: absolute; height: 6px"
+                        >
+                          <div
+                            class="ScrollbarsHorizontal__ThumbHorizontal-ixMwst cRcCGG"
+                            style="position: relative; display: block; height: 100%; width: 0px"
+                          ></div>
+                        </div>
+                        <div
+                          style="
+                            position: absolute;
+                            width: 6px;
+                            right: 2px;
+                            bottom: 2px;
+                            top: 2px;
+                            border-radius: 3px;
+                          "
+                        >
+                          <div
+                            style="
+                              position: relative;
+                              display: block;
+                              width: 100%;
+                              cursor: pointer;
+                              border-radius: inherit;
+                              background-color: rgba(0, 0, 0, 0.2);
+                              height: 0px;
+                            "
+                          ></div>
+                        </div>
+                      </div>
                       <div class="ml-20">
                         <svg
                           @click.stop="addSceneGroupClick(2)"
@@ -1061,6 +1092,19 @@
                         </svg>
                       </div>
                     </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv ml-10 -rotate-90 transform rounded-xs bg-black-#34"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
                   </div>
                   <div class="mt-auto flex h-80 items-center">
                     <div
@@ -1845,18 +1889,18 @@
                             <path
                               d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
                               id="collapse-off_svg__a"
-                            ></path>
+                            />
                           </defs>
                           <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
                             <mask id="collapse-off_svg__b" fill="#fff">
-                              <use xlink:href="#collapse-off_svg__a"></use>
+                              <use xlink:href="#collapse-off_svg__a" />
                             </mask>
-                            <use fill="#FFF" xlink:href="#collapse-off_svg__a"></use>
+                            <use fill="#FFF" xlink:href="#collapse-off_svg__a" />
                             <path
                               fill="#909090"
                               mask="url(#collapse-off_svg__b)"
                               d="M-5-5h25v25H-5z"
-                            ></path>
+                            />
                           </g>
                         </svg>
                         <svg
@@ -1869,13 +1913,13 @@
                             <path
                               d="M12.975 12v2h-6v-2h6zm-8-12v14h-2l-.001-1.086L0 9.939l1.414-1.414 1.56 1.561V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
                               id="collapse-on_svg__a"
-                            ></path>
+                            />
                           </defs>
                           <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
                             <mask id="collapse-on_svg__b" fill="#fff">
-                              <use xlink:href="#collapse-on_svg__a"></use>
+                              <use xlink:href="#collapse-on_svg__a" />
                             </mask>
-                            <use fill="#FFF" xlink:href="#collapse-on_svg__a"></use>
+                            <use fill="#FFF" xlink:href="#collapse-on_svg__a" />
                             <path
                               fill="#909090"
                               mask="url(#collapse-on_svg__b)"
@@ -2398,11 +2442,13 @@
       :destroyOnClose="true"
       :maskClosable="false"
       @ok="bottomGroupOpenModalOkClick"
+      @cancel="bottomGroupOpenModalCancelClick"
     >
       <div class="modalParts__Content-jilZIC gCyZNG">
         <div class="flex h-full items-center">
           <div class="relative flex items-center h-40 w-full">
             <Input
+              v-model:value="panoramaGroupForm.groupName"
               class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black pr-55"
               placeholder="请输入分组名称"
             />
@@ -2422,6 +2468,14 @@
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage, createErrorModal, createSuccessModal } = useMessage();
+  //获取本地图片
+  function getImageUrl(url) {
+    if (url.startsWith('http') || url.startsWith('https')) {
+      return url;
+    }
+    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
+    return path.href;
+  }
 
   const emit = defineEmits(['success', 'close']);
   let recordId: string;
@@ -2432,6 +2486,14 @@
   // 4、二级分组（所属一级分组）
   // 5、全景场景集合（场景所属在一级分组和二级分组下
   const panoramaData = ref({});
+  //全景分组表单属性
+  const panoramaGroupForm = {
+    panoramaId: null,
+    parentId: null,
+    groupName: null,
+    level: null,
+    sort: null,
+  };
 
   //左侧功能菜单
   const panoFunMenu = ref({});
@@ -2448,31 +2510,57 @@
   ];
   //右侧表单显隐控制状态
   const rightFormInfoSwitchStatus = ref(false);
-  //底部分组modal 相关变量
+  //底部-分组modal 相关变量
   const bottomGroupOpenModalTitle = ref<string>('');
   const bottomGroupOpenModalStatus = ref(false);
+
+  //底部-默认一级二级分组
+  const defaultFirstGroups = ref([
+    {
+      groupName: '默认分组',
+      level: 1,
+      sort: 0,
+    },
+  ]);
+  const childrenGroups = ref([]);
+  //底部-分组选中下标
+  const panoFirstGroupSelectIndex = ref(0);
+  const panoTwoGroupSelectIndex = ref(0);
+  //底部-全景场景选中下标
+  const panoSceneSelectIndex = ref(0);
+
   //分类数据
   const vrCategoryIdOptions = ref({});
-  //获取本地图片
-  function getImageUrl(url) {
-    if (url.startsWith('http') || url.startsWith('https')) {
-      return url;
-    }
-    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
-    return path.href;
-  }
 
+  //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
     console.log('子组件打印从父组件传递过来的值');
     console.log(data.data.id);
     // 主键ID
     recordId = data.data?.id || null;
-    redSceneGroupSvgEvent();
-    //查询分类数据
+    await initData();
+
+    nextTick(() => {
+      redSceneGroupSvgEvent();
+    });
+  });
+
+  //初始化数据
+  async function initData() {
     vrCategoryIdOptions.value = await retrieveVrCategoryAllApi();
     panoFunMenu.value = await listAllVrFunMenuApi();
-    panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
-  });
+    if (recordId) {
+      panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
+      if (
+        panoramaData.value.vrPanoramaGroup.length > 0 &&
+        panoramaData.value.vrPanoramaGroup[0].children.length > 0
+      ) {
+        childrenGroups.value = panoramaData.value.vrPanoramaGroup[0].children;
+      }
+    } else {
+      panoramaData.value.vrPanoramaGroup = defaultFirstGroups.value;
+    }
+  }
 
   //右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
   function rightOpenOrShrink(event) {
@@ -2539,10 +2627,18 @@
   function addSceneGroupClick(level: number) {
     bottomGroupOpenModalTitle.value = level == 1 ? '创建一级分组' : '创建二级分组';
     bottomGroupOpenModalStatus.value = true;
+    panoramaGroupForm.level = level;
   }
 
-  //底部-点击确定分组事件
+  //底部-分组模态框确定按钮事件
   function bottomGroupOpenModalOkClick() {
+    console.log('确定事件', panoramaGroupForm.level);
+    bottomGroupOpenModalStatus.value = false;
+  }
+
+  //底部-分组模态框取消按钮事件
+  function bottomGroupOpenModalCancelClick() {
+    console.log('取消事件');
     bottomGroupOpenModalStatus.value = false;
   }
 
