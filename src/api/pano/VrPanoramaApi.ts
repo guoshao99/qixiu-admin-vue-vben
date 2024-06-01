@@ -88,3 +88,12 @@ export const savePanoramaInfoApi = (updateForm: Object) => {
     },
   );
 };
+
+/**
+ * vr id生成列表，每次生成30
+ */
+export const idListApi = () => {
+  return defHttp.get<Object>({
+    url: `${Api.REST}/idList`,
+  });
+};

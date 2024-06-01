@@ -2365,10 +2365,9 @@
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { Tooltip, Select, Modal, Input } from 'ant-design-vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
-  import { retrieveVrPanoramaInfoApi, savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
+  import { retrieveVrPanoramaInfoApi, savePanoramaInfoApi, idListApi } from '@/api/pano/VrPanoramaApi';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { useMessage } from '@/hooks/web/useMessage';
-
   const { createMessage, createErrorModal, createSuccessModal } = useMessage();
   //获取本地图片
   function getImageUrl(url) {
@@ -2388,6 +2387,8 @@
   // 4、二级分组（所属一级分组）
   // 5、全景场景集合（场景所属在一级分组和二级分组下
   const panoramaData = ref({});
+  //后端提供的ID列表，每次请求都会是新的ID
+  const panoIdData = ref([]);
   //全景分组表单属性
   const panoramaGroupForm = ref({
     groupName: null,
@@ -2416,6 +2417,7 @@
 
   //底部-默认一级二级分组
   const defaultFirstGroups = ref({
+    id: null,
     groupName: '默认分组',
     level: 1,
     sort: 0,
@@ -2449,6 +2451,7 @@
   async function initData() {
     vrCategoryIdOptions.value = await retrieveVrCategoryAllApi();
     panoFunMenu.value = await listAllVrFunMenuApi();
+    panoIdData.value = await idListApi();
     if (recordId) {
       panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
       let data = panoramaData.value;
@@ -2458,6 +2461,7 @@
         isExistsChildren = data.vrPanoramaGroup[0].children.length > 0;
       } else {
         //默认一级分组
+        defaultFirstGroups.value.id = getId();
         panoramaData.value.vrPanoramaGroup.push(defaultFirstGroups.value);
       }
       if (isExists && isExistsChildren) {
@@ -2475,6 +2479,18 @@
         panoSceneData.value = data.vrPanoramaScene.filter(item => item.groupId == groupId);
       }
     }
+  }
+
+  /**
+   * 获取id,用后及删
+   */
+  async function getId() {
+    if (panoIdData.value.length <= 0) {
+      panoIdData.value = await idListApi();
+    }
+    let id = panoIdData.value[0].id;
+    panoIdData.value.splice(0, 1);
+    return id;
   }
 
   //右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
@@ -2577,6 +2593,7 @@
   function bottomGroupOpenModalOkClick() {
     console.log('确定事件', panoramaGroupForm.value.level);
     bottomGroupOpenModalStatus.value = false;
+    
     if(panoramaGroupForm.value.level == 1) {
       panoramaGroupForm.value.children = [];
       panoramaData.value.vrPanoramaGroup.push(panoramaGroupForm.value);
@@ -2587,6 +2604,16 @@
       childrenGroups.value = panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children;
     }
     panoramaGroupForm.value = {};
+  }
+
+  function hashCode(str) {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      const char = str.charCodeAt(i);
+      hash = (hash << 5) - hash + char;
+      hash = -hash;
+    }
+    return hash; // 使用 Math.abs() 函数将哈希码转换为正数
   }
 
   //底部-分组模态框取消按钮事件
