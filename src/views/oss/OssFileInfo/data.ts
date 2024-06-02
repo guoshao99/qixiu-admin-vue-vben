@@ -66,6 +66,33 @@ export const columns: BasicColumn[] = [
 ];
 
 /**
+ * 表格列
+ */
+export const columnsMate: BasicColumn[] = [
+  {
+    title: '原始文件名',
+    dataIndex: 'originalFilename',
+    width: 80,
+  },
+  {
+    title: '扩展名',
+    dataIndex: 'extendName',
+    width: 80,
+    defaultHidden: true,
+  },
+  {
+    title: '对象存储直链',
+    dataIndex: 'directUrl',
+    width: 80,
+  },
+  {
+    title: '上传时间',
+    dataIndex: 'createdAt',
+    width: 80,
+  },
+];
+
+/**
  * 查询条件
  */
 export const queryFormSchema: FormSchema[] = [
@@ -93,6 +120,31 @@ export const queryFormSchema: FormSchema[] = [
   {
     field: '[beginAt, endAt]',
     label: '上传时间区间',
+    component: 'RangePicker',
+    componentProps: {
+      valueFormat: 'YYYY-MM-DD',
+      placeholder: ['开始时间', '结束时间'],
+      // 不显示时分秒部分
+      showTime: false,
+    },
+    colProps: { span: 8 },
+  },
+];
+
+/**
+ * 查询条件
+ */
+export const queryFormSchemaMate: FormSchema[] = [
+  {
+    field: 'originalFilename',
+    label: '原始文件名',
+    component: 'Input',
+    componentProps: {},
+    colProps: { span: 8 },
+  },
+  {
+    field: '[beginAt, endAt]',
+    label: '上传时间',
     component: 'RangePicker',
     componentProps: {
       valueFormat: 'YYYY-MM-DD',

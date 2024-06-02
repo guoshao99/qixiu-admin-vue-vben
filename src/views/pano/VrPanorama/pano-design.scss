@@ -2340,6 +2340,11 @@ img, video {
     margin-right: 15px
 }
 
+.mx-20 {
+    margin-left: 20px;
+    margin-right: 20px
+}
+
 .mx-5 {
     margin-left: 5px;
     margin-right: 5px
@@ -6614,4 +6619,20 @@ img, video {
 
 .group-input{
     margin: 10%;
+}
+
+
+// 素材库容器
+.container {
+    display: flex;
+    min-height: 500px;
+    max-height: 700px;
+}
+
+.category-div {
+    height: 70%; /* 假设父容器高度为100% */
+    overflow-y: auto; /* 添加垂直滚动条 */
+}
+.right-pane {
+    flex: 1;
 }
