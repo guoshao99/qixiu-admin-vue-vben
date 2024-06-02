@@ -1224,31 +1224,52 @@
                                 aria-expanded="false"
                                 aria-labelledby="downshift-2-label"
                               >
-                                <svg
-                                  @click.stop="handleSceneSvgClick(item, index)"
-                                  width="16"
-                                  height="16"
-                                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                                  class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                                >
-                                  <defs>
-                                    <path
-                                      d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
-                                      id="more_svg__a"
-                                    />
-                                  </defs>
-                                  <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                                    <mask id="more_svg__b" fill="#fff">
-                                      <use xlink:href="#more_svg__a" />
-                                    </mask>
-                                    <use fill="#FFF" xlink:href="#more_svg__a" />
-                                    <path
-                                      fill="#909090"
-                                      mask="url(#more_svg__b)"
-                                      d="M-8-11h25v25H-8z"
-                                    />
-                                  </g>
-                                </svg>
+                                <Popover trigger="click">
+                                  <template #content>
+                                    <div>
+                                      <div
+                                        class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
+                                        role="option"
+                                        >修改场景
+                                      </div>
+                                      <div
+                                        class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
+                                        role="option"
+                                        >删除场景
+                                      </div>
+                                      <div
+                                        class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
+                                        role="option"
+                                        >复制场景
+                                      </div>
+                                    </div>
+                                  </template>
+                                  <svg
+                                    @click.stop="handleSceneSvgClick(item, index)"
+                                    width="16"
+                                    height="16"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
+                                  >
+                                    <defs>
+                                      <path
+                                        d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z"
+                                        id="more_svg__a"
+                                      />
+                                    </defs>
+                                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                                      <mask id="more_svg__b" fill="#fff">
+                                        <use xlink:href="#more_svg__a" />
+                                      </mask>
+                                      <use fill="#FFF" xlink:href="#more_svg__a" />
+                                      <path
+                                        fill="#909090"
+                                        mask="url(#more_svg__b)"
+                                        d="M-8-11h25v25H-8z"
+                                      />
+                                    </g>
+                                  </svg>
+                                </Popover>
                               </div>
                             </div>
                           </div>
@@ -2611,13 +2632,33 @@
     });
   }
 
-  //底部-分组点击事件
+  /**
+   * 底部-分组切换事件
+   * @param item 数据
+   * @param index 下标
+   */
   function handleGroupClick(item, index) {
-    if(item.level == 1) {
+    let scenes = panoramaData.value.vrPanoramaScene;
+    let groups = panoramaData.value.vrPanoramaGroup[index];
+    if (item.level == 1) {
       panoFirstGroupSelectIndex.value = index;
+      panoTwoGroupSelectIndex.value = 0;
       childrenGroups.value = panoramaData.value.vrPanoramaGroup[index].children;
+      if (childrenGroups.value.length > 0) {
+        let groupId = childrenGroups.value[0].id;
+        panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+      } else {
+        let groupId = groups.id;
+        panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+      }
     } else {
       panoTwoGroupSelectIndex.value = index;
+      if (childrenGroups.value.length > 0) {
+        let groupId = childrenGroups.value[index].id;
+        panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+      } else {
+        panoSceneData.value = [];
+      }
     }
     nextTick(() => {
       redSceneGroupSvgEvent();
@@ -2628,15 +2669,6 @@
     console.log(item.level)
   }
 
-  //底部-场景点击事件
-  function handleSceneClick(item, index) {
-    console.log(index);
-    panoSceneSelectIndex.value = index;
-  }
-  //底部-场景svg点击事件
-  function handleSceneSvgClick(item, index) {
-    console.log(index);
-  }
   /**
    * 底部-添加|修改场景分组点击事件
    * @param level 等级
@@ -2701,8 +2733,6 @@
     bottomGroupOpenModaOperationIndex.value = -1;
     operGroupName.value = '';
     panoramaGroupForm.value = {};
-    console.log(modal)
-    showGroupDeleteConfirm()
   }
 
   /**
@@ -2727,7 +2757,7 @@
   }
 
   /**
-   * 底部-分组点击事件
+   * 底部-分组删除事件
    * @param level 等级
    * @param index 删除数据下标
    */
@@ -2749,8 +2779,19 @@
     }
   }
 
+  //底部-场景点击事件
+  function handleSceneClick(item, index) {
+    console.log(index);
+    panoSceneSelectIndex.value = index;
+  }
+  //底部-场景svg点击事件
+  function handleSceneSvgClick(item, index) {
+    console.log(index);
+  }
   //底部-场景切换点击事件
-  function sceneSwitchClick(event) {}
+  function sceneSwitchClick(event) {
+
+  }
 
   //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
   function sceneGroupSvgEvent(className: String) {
@@ -2774,7 +2815,14 @@
    * 退出设计
    */
   function quitDesign() {
+    panoramaGroupForm.value = {};
+    panoFunMenuSelIndex.value = 0;
+    rightFormInfoSwitchStatus.value = false;
+    panoFirstGroupSelectIndex.value = 0;
+    panoTwoGroupSelectIndex.value = 0;
+    panoSceneSelectIndex.value = 0;
     closeModal();
+    emit('success');
   }
 
   /**
@@ -2785,22 +2833,36 @@
   }
 
   /**
+   * 保存成功，清空数据
+   */
+  function clearData() {
+    deletedGroupIds.value = [];
+    deletedSceneIds.value = [];
+    delete panoramaData.value.deletedGroupIds;
+    delete panoramaData.value.deletedSceneIds;
+  }
+  /**
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
-    panoramaData.value.deletedGroupIds = deletedGroupIds.value;
-    panoramaData.value.deletedSceneIds = deletedSceneIds.value;
+    if (deletedGroupIds.value.length > 0) {
+      panoramaData.value.deletedGroupIds = deletedGroupIds.value;
+    }
+    if (deletedSceneIds.value.length > 0) {
+      panoramaData.value.deletedSceneIds = deletedSceneIds.value;
+    }
     savePanoramaInfoApi(panoramaData.value)
       .then((data) => {
         if (data.code == 200) {
           createMessage.success('保存成功');
+          clearData();
         }
       })
       .catch(() => {
         createMessage.error('保存失败');
       });
     //closeModal();
-    emit('success');
+    //emit('success');
   }
 </script>
 <style scoped>
