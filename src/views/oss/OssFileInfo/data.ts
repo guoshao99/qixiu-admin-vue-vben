@@ -59,6 +59,11 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
+    title: '缩略图',
+    dataIndex: 'thumbnail',
+    width: 80,
+  },
+  {
     title: '上传时间',
     dataIndex: 'createdAt',
     width: 80,
@@ -70,25 +75,28 @@ export const columns: BasicColumn[] = [
  */
 export const columnsMate: BasicColumn[] = [
   {
-    title: '原始文件名',
+    align: 'left',
+    title: '文件信息',
     dataIndex: 'originalFilename',
-    width: 80,
   },
   {
     title: '扩展名',
     dataIndex: 'extendName',
-    width: 80,
     defaultHidden: true,
   },
   {
     title: '对象存储直链',
     dataIndex: 'directUrl',
-    width: 80,
+    defaultHidden: true,
+  },
+  {
+    title: '缩略图',
+    dataIndex: 'thumbnail',
+    defaultHidden: true,
   },
   {
     title: '上传时间',
     dataIndex: 'createdAt',
-    width: 80,
   },
 ];
 
@@ -202,6 +210,10 @@ export const retrieveDetailFormSchema: DescItem[] = [
   {
     field: 'directUrl',
     label: '对象存储直链',
+  },
+  {
+    field: 'thumbnail',
+    label: '缩略图',
   },
   {
     field: 'createdAt',

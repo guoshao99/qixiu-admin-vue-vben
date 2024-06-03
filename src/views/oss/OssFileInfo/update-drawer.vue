@@ -49,7 +49,7 @@
 
     const fileCategoryIdoptions = ref({});
     // 请求文件分类接口
-    fileCategoryIdoptions.value = await listAllOssFileCategoryApi();
+    fileCategoryIdoptions.value = await listAllOssFileCategoryApi('');
 
     // 文件分类
     updateSchema({

@@ -2439,8 +2439,8 @@
       :centered="true"
       :destroyOnClose="true"
       :maskClosable="false"
-      @ok="bottomGroupOpenModalOkClick"
-      @cancel="bottomGroupOpenModalCancelClick"
+      @ok="handleSceneSelectRows"
+      @cancel="bottomSceneOpenModalStatus = false"
     >
       <div class="container">
         <div class="left-pane">
@@ -2453,112 +2453,30 @@
           >
           <div class="border-r pl-20 category-div" style="width: 220px">
             <div class="border-b pt-20 pb-20 pr-20">
-              <div class="flex h-40 cursor-pointer items-center rounded px-10 bg-blue text-white"
-                >风景<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
+              <div
+                @click.stop="handleCategoryClick(-1)"
+                :class="categoryIndex == -1 ? 'bg-blue text-white' : ''"
+                class="flex h-40 cursor-pointer items-center rounded px-10"
+                >全部<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
               /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10 bg-blue text-white"
-                >夜晚<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div class="flex h-40 cursor-pointer items-center rounded px-10"
-                >室内<img
-                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAOVBMVEUAAAD///////////////////////////////////////////////////////////////////////8KOjVvAAAAEnRSTlMAAQMnVVdgZ4CXmJmkqLrm/P6fh0bUAAAASUlEQVQ4y93TwQGAIBADwSgigiiw/RdrBXd+lXxnv5Fm21qj7xfdLSr4ReyzFZsdLDfAYfsJ0ILp5duu/OJKw3cpDd+lPfz0TQ/XaAbiCloU3gAAAABJRU5ErkJggg=="
-                  class="Icon-dCXBMr bFdKfA ml-auto"
+              <div
+                @click.stop="handleCategoryClick(index)"
+                v-for="(item, index) in ossFileCategorys" :key="index"
+                :class="categoryIndex == index ? 'bg-blue text-white' : ''"
+                class="flex h-40 cursor-pointer items-center rounded px-10"
+                >{{ item.categoryName }}<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
               /></div>
             </div>
           </div>
         </div>
         <div class="right-pane mr-15 ml-15">
           <!-- 右侧内容 -->
-          <BasicTable @register="registerTable">
+          <BasicTable
+            @register="registerTable"
+            rowKey="id"
+            ref="tableSceneRef"
+            :rowSelection="{ type: 'checkbox' }"
+          >
             <template #toolbar>
               <!--    上传    -->
               <a-button
@@ -2570,6 +2488,13 @@
                   <CloudUploadOutlined />
                 </template>
               </a-button>
+            </template>
+            <template #bodyCell="{ record, column }">
+              <!-- 自定义显示模板 -->
+              <div v-if="column.dataIndex === 'originalFilename'">
+                <Image :width="40" :src="record.thumbnail || record.directUrl" />
+                <span class="ml-15">{{ record.originalFilename }}</span>
+              </div>
             </template>
           </BasicTable>
         </div>
@@ -2605,7 +2530,7 @@
 <script lang="ts" setup>
   import { ref, nextTick, h } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
-  import { Tooltip, Select, Modal, Input, Popover } from 'ant-design-vue';
+  import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
   import { ExclamationCircleOutlined, CloudUploadOutlined } from '@ant-design/icons-vue';
   import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
@@ -2616,46 +2541,11 @@
     idListApi,
   } from '@/api/pano/VrPanoramaApi';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
-  import { insertOssFileCategoryApi } from '@/api/oss/OssFileCategoryApi';
+  import { insertOssFileCategoryApi, listAllOssFileCategoryApi } from '@/api/oss/OssFileCategoryApi';
+  import { listOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
-  const data: DataType[] = [];
-  for (let i = 0; i < 51; i++) {
-    data.push({
-      key: i,
-      name: `Edward King ${i}`,
-      createdAt: new Date().getTime(),
-    });
-  }
-
-  const [registerTable, { reload }] = useTable({
-    title: '素材列表',
-    dataSource: data,
-    //api: listVrPanoramaApi,
-    columns: columnsMate,
-    formConfig: {
-      /*
-    列表查询条件
-     */
-      // 输入框左侧标题的宽度
-      labelWidth: 100,
-      // 查询条件配置
-      schemas: queryFormSchemaMate,
-    },
-    useSearchForm: true,
-    showTableSetting: false,
-    bordered: true,
-    showIndexColumn: false,
-    actionColumn: {
-      width: 80,
-      title: '操作',
-      dataIndex: 'action',
-      slots: { customRender: 'action' },
-      fixed: undefined,
-    },
-  });
-
-  const { createMessage, createErrorModal, createSuccessModal } = useMessage();
+  const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   //获取本地图片
   function getImageUrl(url) {
@@ -2723,8 +2613,50 @@
   const deletedSceneIds = ref([]);
   const bottomSceneOpenModalStatus = ref(false);
   const categoryOpenModalStatus = ref(false);
-  const categoryIndex = ref(0);
+  const ossFileCategorys = ref([]);
+  const categoryIndex = ref(-1);
   const categoryForm = ref({});
+  const tableSearchInfo = ref({
+    mediaType: 'image',
+  });
+
+  // const data: DataType[] = [];
+  // for (let i = 0; i < 51; i++) {
+  //   data.push({
+  //     key: i,
+  //     name: `Edward King ${i}`,
+  //     createdAt: new Date().getTime(),
+  //   });
+  // }
+
+  const [registerTable, { reload, getSelectRows }] = useTable({
+    title: '素材列表',
+    //dataSource: data,
+    api: listOssFileInfoApi,
+    columns: columnsMate,
+    formConfig: {
+      /*
+    列表查询条件
+     */
+      // 输入框左侧标题的宽度
+      labelWidth: 100,
+      // 查询条件配置
+      schemas: queryFormSchemaMate,
+    },
+    //额外的请求参数
+    searchInfo: tableSearchInfo.value,
+    useSearchForm: true,
+    showTableSetting: false,
+    bordered: true,
+    showIndexColumn: false,
+    // actionColumn: {
+    //   width: 80,
+    //   title: '操作',
+    //   dataIndex: 'action',
+    //   slots: { customRender: 'action' },
+    //   fixed: undefined,
+    // },
+  });
 
   //分类数据
   const vrCategoryIdOptions = ref({});
@@ -3005,9 +2937,26 @@
    */
   function handleAddSceneClick() {
     bottomSceneOpenModalStatus.value = true;
+    categoryIndex.value = -1;
+    listAllOssFileCategoryApi('USER_PIC').then((result) => {
+      ossFileCategorys.value = result;
+    });
   }
 
-  //底部-场景点击事件
+  /**
+   * 确定场景选择
+   */
+  function handleSceneSelectRows() {
+    const selRecords = getSelectRows();
+    if (selRecords.length < 1) {
+      createMessage.error('请选择一条数据');
+      return;
+    }
+    console.log(selRecords);
+    bottomSceneOpenModalStatus.value = false;
+  }
+
+  //底部-场景图点击事件
   function handleSceneClick(item, index) {
     console.log(index);
     panoSceneSelectIndex.value = index;
@@ -3024,9 +2973,34 @@
    * 新增分类确定或取消
    */
   function handleOkOrCancelCategory(flag: boolean) {
-    console.log(flag);
-    console.log(categoryForm.value);
-    //await insertOssFileCategoryApi(values);
+    if (flag) {
+      categoryForm.value.categoryType = 'USER_PIC';
+      insertOssFileCategoryApi(categoryForm.value).then((ofc) => {
+        createMessage.success('新增成功');
+        listAllOssFileCategoryApi('USER_PIC').then((result) => {
+          ossFileCategorys.value = result;
+        });
+      });
+    }
+    categoryOpenModalStatus.value = false;
+    categoryForm.value = {};
+  }
+
+  /**
+   * 文件分类点击事件
+   */
+  function handleCategoryClick(index) {
+    categoryIndex.value = index;
+    if (index > -1) {
+      let categoryId = ossFileCategorys.value[index].id;
+      tableSearchInfo.value.fileCategoryId = index > -1 ? categoryId : null;
+      tableSearchInfo.value.mediaType = 'image';
+    } else {
+      tableSearchInfo.value.fileCategoryId = null;
+      tableSearchInfo.value.mediaType = null;
+    }
+    //查询分类文件
+    reload();
   }
 
   //底部-场景svg点击事件

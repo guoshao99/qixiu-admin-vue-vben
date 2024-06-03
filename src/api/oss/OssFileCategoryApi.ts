@@ -74,8 +74,9 @@ export const deleteOssFileCategoryApi = (ids: string[]) => {
 /**
  * 文件分类-所有分类
  */
-export const listAllOssFileCategoryApi = () => {
+export const listAllOssFileCategoryApi = (type: string) => {
+  type = type || '';
   return defHttp.get<OssFileCategoryApiResult>({
-    url: Api.REST + '/all',
+    url: Api.REST + `/all?type=${type}`,
   });
 };
