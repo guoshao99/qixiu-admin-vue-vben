@@ -884,11 +884,11 @@
                                       role="option"
                                       >删除分组
                                     </div>
-                                    <div
+                                    <!-- <div
                                       class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
                                       role="option"
                                       >一键排序
-                                    </div>
+                                    </div> -->
                                   </div>
                                 </template>
                                 <svg
@@ -1233,15 +1233,16 @@
                                         >修改场景
                                       </div>
                                       <div
+                                        @click.stop="handleSceneDeleteClick(index)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
                                         role="option"
                                         >删除场景
                                       </div>
-                                      <div
+                                      <!-- <div
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
                                         role="option"
                                         >复制场景
-                                      </div>
+                                      </div> -->
                                     </div>
                                   </template>
                                   <svg
@@ -2461,10 +2462,12 @@
               /></div>
               <div
                 @click.stop="handleCategoryClick(index)"
-                v-for="(item, index) in ossFileCategorys" :key="index"
+                v-for="(item, index) in ossFileCategorys"
+                :key="index"
                 :class="categoryIndex == index ? 'bg-blue text-white' : ''"
                 class="flex h-40 cursor-pointer items-center rounded px-10"
-                >{{ item.categoryName }}<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
+                >{{ item.categoryName
+                }}<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
               /></div>
             </div>
           </div>
@@ -2542,7 +2545,10 @@
     idListApi,
   } from '@/api/pano/VrPanoramaApi';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
-  import { insertOssFileCategoryApi, listAllOssFileCategoryApi } from '@/api/oss/OssFileCategoryApi';
+  import {
+    insertOssFileCategoryApi,
+    listAllOssFileCategoryApi,
+  } from '@/api/oss/OssFileCategoryApi';
   import { listOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
@@ -2949,8 +2955,31 @@
       createMessage.error('请选择一条数据');
       return;
     }
-    console.log(selRecords);
     bottomSceneOpenModalStatus.value = false;
+    //验证二级分组是否存在数据，有数据则把选中的场景数据放置在二级分组下，否则放置在一级分组下
+    let isData = childrenGroups.value.length > 0;
+    let groupId = isData
+      ? childrenGroups.value[panoTwoGroupSelectIndex.value].id
+      : panoramaData.value.vrPanorama[panoFirstGroupSelectIndex.value].id;
+    //thumbnail,directUrl ,originalFilename
+    //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
+    selRecords.forEach((rec) => {
+      panoramaData.value.vrPanoramaScene.push({
+        id: getId(),
+        audioAutoPlay: true,
+        audioLoopPlay: true,
+        groupId: groupId,
+        sceneCover: rec.thumbnail,
+        sceneImage: rec.directUrl,
+        sceneName: rec.originalFilename,
+      });
+    });
+    let scenes = panoramaData.value.vrPanoramaScene;
+    panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+  }
+
+  function handleSceneDeleteClick (index) {
+    console.log(index);
   }
 
   //底部-场景图点击事件
