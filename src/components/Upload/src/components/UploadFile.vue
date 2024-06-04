@@ -17,10 +17,11 @@
         {{ btnTitle || t('component.upload.choose') }}
       </a-button>
     </Upload>
+    <Loading :loading="compState.loading" :absolute="compState.absolute" :tip="compState.tip" />
   </div>
 </template>
 <script lang="ts" setup>
-  import { toRefs, PropType } from 'vue';
+  import { toRefs, PropType, reactive } from 'vue';
   import { CloudUploadOutlined } from '@ant-design/icons-vue';
   import { Upload, Alert } from 'ant-design-vue';
   // hooks
@@ -33,6 +34,7 @@
   import { isFunction } from '@/utils/is';
   import { warn } from '@/utils/log';
   import { useI18n } from '@/hooks/web/useI18n';
+  import { Loading } from '@/components/Loading';
 
   const props = defineProps({
     ...basicProps,
@@ -47,6 +49,12 @@
   const { accept, helpText, maxNumber, maxSize } = toRefs(props);
 
   const { t } = useI18n();
+
+  const compState = reactive({
+    absolute: true,
+    loading: false,
+    tip: '上传中...',
+  });
 
   const { getStringAccept, getHelpText } = useUploadType({
     acceptRef: accept,
@@ -75,6 +83,7 @@
       return warn('upload api must exist and be a function');
     }
     try {
+      compState.loading = true;
       item.status = UploadResultStatus.UPLOADING;
       const ret = await props.api?.(
         {
@@ -99,9 +108,11 @@
       } else {
         createMessage.error('上传失败');
       }
+      compState.loading = false;
     } catch (e) {
       console.log(e);
       item.status = UploadResultStatus.ERROR;
+      compState.loading = false;
       createMessage.error('上传文件异常');
     }
   }

@@ -2479,15 +2479,12 @@
           >
             <template #toolbar>
               <!--    上传    -->
-              <a-button
-                type="primary"
-                class="flex items-center justify-center rounded outline-none focus:outline-none mx-20 text-white bg-blue hover:bg-blue-active h-35 text-base w-85"
-              >
-                上传
-                <template #icon>
-                  <CloudUploadOutlined />
-                </template>
-              </a-button>
+              <UploadFile
+                btnTitle="上传文件"
+                :api="uploadApi"
+                :maxSize="60"
+                @success="uploadSuccess"
+              />
             </template>
             <template #bodyCell="{ record, column }">
               <!-- 自定义显示模板 -->
@@ -2534,6 +2531,8 @@
   import { ExclamationCircleOutlined, CloudUploadOutlined } from '@ant-design/icons-vue';
   import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
+  import { UploadFile } from '@/components/Upload';
+  import { uploadApi } from '@/api/sys/upload';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
   import {
     retrieveVrPanoramaInfoApi,
@@ -3000,6 +2999,13 @@
       tableSearchInfo.value.mediaType = null;
     }
     //查询分类文件
+    reload();
+  }
+
+  /**
+   * 文件上传成功
+   */
+  function uploadSuccess() {
     reload();
   }
 
