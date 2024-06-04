@@ -4,9 +4,16 @@
       <template #toolbar>
         <!--    不允许新增    -->
         <!--    新增按钮    -->
-        <a-button v-if="hasPermission('OssFileInfo:create')" type="primary" @click="handleInsert">
+        <!-- <a-button v-if="hasPermission('OssFileInfo:create')" type="primary" >
           上传
-        </a-button>
+        </a-button> -->
+        <UploadFile
+          btnTitle="上传文件"
+          :api="uploadApi"
+          :maxSize="10"
+          v-if="hasPermission('OssFileInfo:create')"
+          @success="uploadSuccess"
+        />
       </template>
       <template #action="{ record }">
         <!--   每行最右侧一列的工具栏   -->
@@ -53,6 +60,8 @@
 </template>
 <script lang="ts" setup>
   import { BasicTable, TableAction, useTable } from '@/components/Table';
+  import { UploadFile } from '@/components/Upload';
+  import { uploadApi } from '@/api/sys/upload';
   import { useDrawer } from '@/components/Drawer';
   import { hasPermission } from '@/utils/auth';
   import { columns, queryFormSchema } from './data';
@@ -107,6 +116,13 @@
     openUpdateDrawer(true, {
       isUpdateView: false,
     });
+  }
+
+  /**
+   * 文件上传成功事件
+   */
+  function uploadSuccess(data) {
+    reload();
   }
 
   /**
