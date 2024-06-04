@@ -16,6 +16,10 @@ type SortableOptions = Merge<
 type ListType = 'text' | 'picture' | 'picture-card';
 
 export const basicProps = {
+  data: {
+    type: Object as PropType<any>,
+    default: () => ({}),
+  },
   listType: {
     type: String as PropType<ListType>,
     default: 'picture-card',

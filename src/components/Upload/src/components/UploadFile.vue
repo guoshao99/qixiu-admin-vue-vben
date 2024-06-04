@@ -43,7 +43,6 @@
       default: () => [],
     },
   });
-
   const emit = defineEmits(['success']);
 
   const { accept, helpText, maxNumber, maxSize } = toRefs(props);
@@ -89,6 +88,7 @@
         {
           data: {
             ...(props.uploadParams || {}),
+            ...(props.data || {}),
           },
           file: item.file,
           name: props.name,

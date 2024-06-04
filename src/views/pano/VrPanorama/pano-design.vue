@@ -2481,8 +2481,10 @@
               <!--    上传    -->
               <UploadFile
                 btnTitle="上传文件"
+                :accept="['png', 'jpg', 'jpeg']"
                 :api="uploadApi"
                 :maxSize="60"
+                :uploadParams="uploadParams"
                 @success="uploadSuccess"
               />
             </template>
@@ -2525,10 +2527,10 @@
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, h } from 'vue';
+  import { ref, nextTick, h, reactive } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
   import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
-  import { ExclamationCircleOutlined, CloudUploadOutlined } from '@ant-design/icons-vue';
+  import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { UploadFile } from '@/components/Upload';
@@ -2557,6 +2559,7 @@
 
   const emit = defineEmits(['success', 'close']);
   let recordId: string;
+  let saveBtnFlag = ref(false);
   //页面所有表单数据
   // 1、全景基本信息（所属当前全景）
   // 2、界面设置 （所属当前全景）
@@ -2618,15 +2621,10 @@
   const tableSearchInfo = ref({
     mediaType: 'image',
   });
-
-  // const data: DataType[] = [];
-  // for (let i = 0; i < 51; i++) {
-  //   data.push({
-  //     key: i,
-  //     name: `Edward King ${i}`,
-  //     createdAt: new Date().getTime(),
-  //   });
-  // }
+  //文件上传参数
+  const uploadParams = reactive({
+    fileCategoryId: null,
+  });
 
   const [registerTable, { reload, getSelectRows }] = useTable({
     title: '素材列表',
@@ -2994,9 +2992,11 @@
       let categoryId = ossFileCategorys.value[index].id;
       tableSearchInfo.value.fileCategoryId = index > -1 ? categoryId : null;
       tableSearchInfo.value.mediaType = 'image';
+      uploadParams.fileCategoryId = categoryId;
     } else {
       tableSearchInfo.value.fileCategoryId = null;
       tableSearchInfo.value.mediaType = null;
+      uploadParams.fileCategoryId = null;
     }
     //查询分类文件
     reload();
@@ -3074,15 +3074,21 @@
     if (deletedSceneIds.value.length > 0) {
       panoramaData.value.deletedSceneIds = deletedSceneIds.value;
     }
+    if (saveBtnFlag.value) {
+      return;
+    }
+    saveBtnFlag.value = true;
     savePanoramaInfoApi(panoramaData.value)
       .then((data) => {
         if (data.code == 200) {
           createMessage.success('保存成功');
           clearData();
         }
+        saveBtnFlag.value = false;
       })
       .catch(() => {
         createMessage.error('保存失败');
+        saveBtnFlag.value = false;
       });
     //closeModal();
     //emit('success');
