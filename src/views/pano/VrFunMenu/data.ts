@@ -36,6 +36,11 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
+    title: '菜单状态',
+    dataIndex: 'status',
+    width: 80,
+  },
+  {
     title: '创建时间',
     dataIndex: 'createdAt',
     width: 80,
@@ -123,6 +128,10 @@ export const retrieveDetailFormSchema: DescItem[] = [
     label: '排序',
   },
   {
+    field: 'status',
+    label: '菜单状态',
+  },
+  {
     field: 'prompt',
     label: '提示文字',
   },
@@ -193,5 +202,17 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: true,
     component: 'Input',
     componentProps: {},
+  },
+  {
+    field: 'status',
+    label: '菜单状态',
+    required: true,
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '禁用', value: 0 },
+        { label: '启用', value: 1 },
+      ],
+    },
   },
 ];

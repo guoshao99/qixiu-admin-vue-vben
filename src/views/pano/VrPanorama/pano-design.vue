@@ -1233,7 +1233,7 @@
                                         >修改场景
                                       </div>
                                       <div
-                                        @click.stop="handleSceneDeleteClick(index)"
+                                        @click.stop="handleSceneDeleteClick(item)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
                                         role="option"
                                         >删除场景
@@ -2692,7 +2692,6 @@
       } else {
         //默认一级分组
         defaultFirstGroups.value.id = getId();
-        console.log(defaultFirstGroups.value.id);
         panoramaData.value.vrPanoramaGroup.push(defaultFirstGroups.value);
       }
       if (isExists && isExistsChildren) {
@@ -2719,7 +2718,6 @@
       panoIdData.value = idListApi();
     }
     let id = panoIdData.value[0].id;
-    console.log(id);
     panoIdData.value.splice(0, 1);
     return id;
   }
@@ -2783,6 +2781,17 @@
     iconClasss.forEach((iconItem) => {
       sceneGroupSvgEvent(iconItem);
     });
+  }
+
+  /**
+   * 获取当前选中分组ID,有二级返回二级否则一级
+   */
+  function getSelectGroupId() {
+    let isData = childrenGroups.value.length > 0;
+    let groupId = isData
+      ? childrenGroups.value[panoTwoGroupSelectIndex.value].id
+      : panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].id;
+    return groupId;
   }
 
   /**
@@ -2920,7 +2929,12 @@
   function handleGroupDeleteClick(level: number, index: number) {
     let groups = panoramaData.value.vrPanoramaGroup;
     if (level == 1) {
-      deletedGroupIds.value.push(groups[index].id);
+      if (groups.length == 1) {
+        createMessage.error('必须保留一个分组');
+        return;
+      }
+      let groupId = groups[index].id;
+      deletedGroupIds.value.push(groupId);
       let isExists = groups[index].children.length > 0;
       if (isExists) {
         groups[index].children.forEach((item) => {
@@ -2928,11 +2942,14 @@
         });
       }
       groups.splice(index, 1);
+      panoFirstGroupSelectIndex.value = 0;
     } else {
-      deletedGroupIds.value.push(groups[index].children[index].id);
-      groups[index].children.splice(index, 1);
-      childrenGroups.value.splice(index, 1);
+      deletedGroupIds.value.push(childrenGroups.value[index].id);
+      groups[panoFirstGroupSelectIndex.value].children.splice(index, 1);
+      panoTwoGroupSelectIndex.value = 0;
     }
+    childrenGroups.value = groups[panoFirstGroupSelectIndex.value].children;
+    handleSceneDeleteByGroupId();
   }
 
   /**
@@ -2956,11 +2973,7 @@
       return;
     }
     bottomSceneOpenModalStatus.value = false;
-    //验证二级分组是否存在数据，有数据则把选中的场景数据放置在二级分组下，否则放置在一级分组下
-    let isData = childrenGroups.value.length > 0;
-    let groupId = isData
-      ? childrenGroups.value[panoTwoGroupSelectIndex.value].id
-      : panoramaData.value.vrPanorama[panoFirstGroupSelectIndex.value].id;
+    let groupId = getSelectGroupId();
     //thumbnail,directUrl ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
     selRecords.forEach((rec) => {
@@ -2978,8 +2991,46 @@
     panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
   }
 
-  function handleSceneDeleteClick (index) {
-    console.log(index);
+  /**
+   * 删除场景,通过场景ID删除场景
+   */
+  function handleSceneDeleteClick(item) {
+    let scenes = panoramaData.value.vrPanoramaScene;
+    deletedSceneIds.value.push(item.id);
+
+    let delIndex = -1;
+    for (let i = 0; i < scenes.length; i++) {
+      if (scenes[i].id === item.id) {
+        delIndex = i;
+        break;
+      }
+    }
+    panoramaData.value.vrPanoramaScene.splice(delIndex, 1);
+
+    let groupId = getSelectGroupId();
+    panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+  }
+
+  /**
+   * 删除场景,通过分组ID删除场景
+   */
+  function handleSceneDeleteByGroupId() {
+    let scenes = panoramaData.value.vrPanoramaScene;
+    //根据相同的id删除
+    deletedGroupIds.value.forEach((groupId) => {
+      for (let s = 0; s < scenes.length; s++) {
+        if (scenes[s].groupId === groupId) {
+          deletedSceneIds.value.push(scenes[s].id);
+        }
+      }
+    });
+
+    //删除场景数据
+    panoramaData.value.vrPanoramaScene = panoramaData.value.vrPanoramaScene.filter(
+      (item) => !deletedSceneIds.value.includes(item.id),
+    );
+    let groupId = getSelectGroupId();
+    panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
   }
 
   //底部-场景图点击事件
@@ -3042,8 +3093,6 @@
   function handleSceneSvgClick(item, index) {
     console.log(index);
   }
-  //底部-场景切换点击事件
-  function sceneSwitchClick(event) {}
 
   //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
   function sceneGroupSvgEvent(className: String) {
