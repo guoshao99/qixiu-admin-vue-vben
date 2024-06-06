@@ -1228,6 +1228,7 @@
                                   <template #content>
                                     <div>
                                       <div
+                                        @click.stop="showUpdatePanoInfo(item)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
                                         role="option"
                                         >修改场景
@@ -2527,15 +2528,18 @@
         </div>
       </Modal>
     </Modal>
+    <!--修改场景信息-->
+    <VrUpdatePanoinfo @register="registerUpdatePanoInfo" @success="handleSuccess" />
   </BasicModal>
 </template>
 <script lang="ts" setup>
   import { ref, nextTick, h, reactive } from 'vue';
-  import { BasicModal, useModalInner } from '/@/components/Modal';
+  import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
+  import VrUpdatePanoinfo from './update-panoinfo.vue';
   import { UploadFile } from '@/components/Upload';
   import { uploadApi } from '@/api/sys/upload';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
@@ -2676,6 +2680,9 @@
       redSceneGroupSvgEvent();
     });
   });
+
+  // 修改场景弹窗
+  const [registerUpdatePanoInfo, { openModal: openModalUpdatePanoInfo }] = useModal();
 
   //初始化数据
   async function initData() {
@@ -3031,6 +3038,16 @@
     );
     let groupId = getSelectGroupId();
     panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+  }
+
+  /**
+   * 打开修改场景信息
+   */
+  function showUpdatePanoInfo(obj) {
+    let sceneData = panoramaData.value.vrPanoramaScene.filter((item) => item.id == obj.id);
+    openModalUpdatePanoInfo(true, {
+      data: sceneData[0],
+    });
   }
 
   //底部-场景图点击事件
