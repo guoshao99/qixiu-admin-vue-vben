@@ -8,45 +8,49 @@
     title="修改场景"
     z-index="1031"
   >
-    <a-form
+    <Form
       layout="horizontal"
       ref="formRef"
       :model="panoInfoData"
       :rules="rules"
-      :label-col="labelCol"
       :wrapper-col="wrapperCol"
     >
-      <a-form-item ref="sceneName" label="Activity name" name="sceneName">
-        <a-input :value="panoInfoData.sceneName"/>
-      </a-form-item>
+      <FormItem ref="sceneName" label="Activity name" name="sceneName" :label-col="labelCol">
+        <a-input v-model:value="panoInfoData.sceneName" />
+      </FormItem>
 
-      <a-form-item :wrapper-col="{ span: 14, offset: 4 }">
+      <FormItem :wrapper-col="{ span: 14, offset: 4 }">
         <a-button type="primary" @click="onSubmit">Create</a-button>
         <a-button style="margin-left: 10px" @click="resetForm">Reset</a-button>
-      </a-form-item>
-    </a-form>
+      </FormItem>
+    </Form>
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, reactive } from 'vue';
+  import { ref, reactive, defineComponent } from 'vue';
   import { BasicModal, useModalInner } from '/@/components/Modal';
-  import type { Rule, FormItem } from 'ant-design-vue/es/form';
+  import type { Rule } from 'ant-design-vue/es/form';
+  import { Form, FormItem } from 'ant-design-vue';
   import { useMessage } from '@/hooks/web/useMessage';
 
+  defineComponent({
+    components: {
+      Form,
+      FormItem, // 局部注册
+    },
+  });
   const { createMessage } = useMessage();
 
   const emit = defineEmits(['success']);
 
   let panoInfoData = reactive({});
-  const labelCol = { span: 4 };
   const wrapperCol = { span: 14 };
+  const labelCol = { style: { width: '150px' } };
   const formRef = ref();
 
   //数据初始化
   const [register, { closeModal }] = useModalInner(async (data) => {
-    console.log(data.data);
     panoInfoData = data.data;
-    console.log(panoInfoData);
   });
 
   const rules: Record<string, Rule[]> = {
@@ -57,7 +61,7 @@
   };
 
   const onSubmit = () => {
-    console.log(formRef.value)
+    console.log(formRef.value);
     formRef.value
       .validate()
       .then(() => {})
