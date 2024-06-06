@@ -5,6 +5,8 @@
     :defaultFullscreen="false"
     :canFullscreen="true"
     :destroyOnClose="true"
+    :showCancelBtn="false"
+    :showOkBtn="false"
     title="修改场景"
     z-index="1031"
   >
@@ -15,11 +17,20 @@
       :rules="rules"
       :wrapper-col="wrapperCol"
     >
-      <FormItem ref="sceneName" label="Activity name" name="sceneName" :label-col="labelCol">
-        <a-input v-model:value="panoInfoData.sceneName" />
+      <FormItem ref="sceneName" label="场景名称" name="sceneName" :label-col="labelCol">
+        <a-input v-model:value="panoInfoData.sceneName" maxlength="50" />
+      </FormItem>
+      <FormItem ref="sceneCover" label="封面图" name="sceneCover" :label-col="labelCol">
+        <a-input v-model:value="panoInfoData.sceneCover" />
+      </FormItem>
+      <FormItem ref="sceneImage" label="场景图" name="sceneImage" :label-col="labelCol">
+        <a-input v-model:value="panoInfoData.sceneImage" />
+      </FormItem>
+      <FormItem ref="audio" label="背景音乐" name="audio" :label-col="labelCol">
+        <a-input v-model:value="panoInfoData.audio" />
       </FormItem>
 
-      <FormItem :wrapper-col="{ span: 14, offset: 4 }">
+      <FormItem :wrapper-col="{ span: 14, offset: 14 }">
         <a-button type="primary" @click="onSubmit">Create</a-button>
         <a-button style="margin-left: 10px" @click="resetForm">Reset</a-button>
       </FormItem>
@@ -54,10 +65,9 @@
   });
 
   const rules: Record<string, Rule[]> = {
-    sceneName: [
-      { required: true, message: 'Please input Activity name', trigger: 'change' },
-      { min: 3, max: 5, message: 'Length should be 3 to 5', trigger: 'blur' },
-    ],
+    sceneName: [{ required: true, message: '场景名称不能为空', trigger: 'change' }],
+    sceneImage: [{ required: true, message: '场景图不能为空', trigger: 'change' }],
+    sceneCover: [{ required: true, message: '场景封面图不能为空', trigger: 'change' }],
   };
 
   const onSubmit = () => {
