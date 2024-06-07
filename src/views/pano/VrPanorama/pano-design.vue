@@ -2529,7 +2529,7 @@
       </Modal>
     </Modal>
     <!--修改场景信息-->
-    <VrUpdatePanoinfo @register="registerUpdatePanoInfo" @success="handleSuccess" />
+    <VrUpdatePanoinfo @register="registerUpdatePanoInfo" @success="handleSceneUpdateSuccess" />
   </BasicModal>
 </template>
 <script lang="ts" setup>
@@ -3048,6 +3048,17 @@
     openModalUpdatePanoInfo(true, {
       data: sceneData[0],
     });
+  }
+
+  /**
+   * 修改场景信息确定事件
+   * @param result 子组件传递回来的值
+   */
+  function handleSceneUpdateSuccess(result) {
+    const index = panoramaData.value.vrPanoramaScene.findIndex((item) => item.id == result.id);
+    panoramaData.value.vrPanoramaScene[index] = result;
+    const showIndex = panoSceneData.value.findIndex((item) => item.id == result.id);
+    panoSceneData.value[showIndex] = result;
   }
 
   //底部-场景图点击事件

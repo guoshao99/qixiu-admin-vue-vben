@@ -13,26 +13,26 @@
     <Form
       layout="horizontal"
       ref="formRef"
-      :model="panoInfoData"
+      :model="sceneInfoData"
       :rules="rules"
       :wrapper-col="wrapperCol"
     >
       <FormItem ref="sceneName" label="场景名称" name="sceneName" :label-col="labelCol">
-        <a-input v-model:value="panoInfoData.sceneName" maxlength="50" />
+        <a-input v-model:value="sceneInfoData.sceneName" maxlength="50" />
       </FormItem>
       <FormItem ref="sceneCover" label="封面图" name="sceneCover" :label-col="labelCol">
-        <a-input v-model:value="panoInfoData.sceneCover" />
+        <a-input v-model:value="sceneInfoData.sceneCover" />
       </FormItem>
       <FormItem ref="sceneImage" label="场景图" name="sceneImage" :label-col="labelCol">
-        <a-input v-model:value="panoInfoData.sceneImage" />
+        <a-input v-model:value="sceneInfoData.sceneImage" />
       </FormItem>
       <FormItem ref="audio" label="背景音乐" name="audio" :label-col="labelCol">
-        <a-input v-model:value="panoInfoData.audio" />
+        <a-input type="hidden" v-model:value="sceneInfoData.audio" />
       </FormItem>
 
       <FormItem :wrapper-col="{ span: 14, offset: 14 }">
-        <a-button type="primary" @click="onSubmit">Create</a-button>
-        <a-button style="margin-left: 10px" @click="resetForm">Reset</a-button>
+        <a-button type="primary" @click="onSubmit">确定</a-button>
+        <a-button style="margin-left: 10px" @click="onCancel">取消</a-button>
       </FormItem>
     </Form>
   </BasicModal>
@@ -54,14 +54,15 @@
 
   const emit = defineEmits(['success']);
 
-  let panoInfoData = reactive({});
+  let sceneInfoData = reactive({});
   const wrapperCol = { span: 14 };
-  const labelCol = { style: { width: '150px' } };
+  const labelCol = { style: { width: '120px' } };
   const formRef = ref();
 
   //数据初始化
   const [register, { closeModal }] = useModalInner(async (data) => {
-    panoInfoData = data.data;
+    //sceneInfoData = Object.assign(sceneInfoData, data.data);
+    sceneInfoData = JSON.parse(JSON.stringify(data.data));
   });
 
   const rules: Record<string, Rule[]> = {
@@ -74,13 +75,19 @@
     console.log(formRef.value);
     formRef.value
       .validate()
-      .then(() => {})
+      .then(() => {
+        emit('success', sceneInfoData);
+        closeModal();
+      })
       .catch((error) => {
         console.log('error', error);
       });
   };
-  const resetForm = () => {
-    formRef.value.resetFields();
+  // const resetForm = () => {
+  //   formRef.value.resetFields();
+  // };
+  const onCancel = () => {
+    closeModal();
   };
 </script>
 <style scoped></style>
