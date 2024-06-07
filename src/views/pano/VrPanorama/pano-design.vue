@@ -2433,103 +2433,10 @@
     </Modal>
     <!---对话框 Modal-->
     <modalContextHolder />
-    <!--作品素材库-->
-    <Modal
-      width="60%"
-      title="素材库"
-      v-model:open="bottomSceneOpenModalStatus"
-      :centered="true"
-      :destroyOnClose="true"
-      :maskClosable="false"
-      @ok="handleSceneSelectRows"
-      @cancel="bottomSceneOpenModalStatus = false"
-    >
-      <div class="container">
-        <div class="left-pane">
-          <!-- 左侧内容 -->
-          <button
-            @click.stop="showCategoryModal"
-            style="width: 80%"
-            class="flex items-center justify-center rounded outline-none focus:outline-none mx-20 text-white bg-blue hover:bg-blue-active h-35 text-base"
-            >新增分类</button
-          >
-          <div class="border-r pl-20 category-div" style="width: 220px">
-            <div class="border-b pt-20 pb-20 pr-20">
-              <div
-                @click.stop="handleCategoryClick(-1)"
-                :class="categoryIndex == -1 ? 'bg-blue text-white' : ''"
-                class="flex h-40 cursor-pointer items-center rounded px-10"
-                >全部<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-              <div
-                @click.stop="handleCategoryClick(index)"
-                v-for="(item, index) in ossFileCategorys"
-                :key="index"
-                :class="categoryIndex == index ? 'bg-blue text-white' : ''"
-                class="flex h-40 cursor-pointer items-center rounded px-10"
-                >{{ item.categoryName
-                }}<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
-              /></div>
-            </div>
-          </div>
-        </div>
-        <div class="right-pane mr-15 ml-15">
-          <!-- 右侧内容 -->
-          <BasicTable
-            @register="registerTable"
-            rowKey="id"
-            ref="tableSceneRef"
-            :rowSelection="{ type: 'checkbox' }"
-          >
-            <template #toolbar>
-              <!--    上传    -->
-              <UploadFile
-                btnTitle="上传文件"
-                :accept="['png', 'jpg', 'jpeg']"
-                :api="uploadApi"
-                :maxSize="60"
-                :uploadParams="uploadParams"
-                @success="uploadSuccess"
-              />
-            </template>
-            <template #bodyCell="{ record, column }">
-              <!-- 自定义显示模板 -->
-              <div v-if="column.dataIndex === 'originalFilename'">
-                <Image :width="40" :src="record.thumbnail || record.directUrl" />
-                <span class="ml-15">{{ record.originalFilename }}</span>
-              </div>
-            </template>
-          </BasicTable>
-        </div>
-      </div>
-      <Modal
-        title="新增分类"
-        v-model:open="categoryOpenModalStatus"
-        :centered="true"
-        :destroyOnClose="true"
-        :maskClosable="false"
-        @ok="handleOkOrCancelCategory(true)"
-        @cancel="handleOkOrCancelCategory(false)"
-      >
-        <div class="modalParts__Content-jilZIC gCyZNG">
-          <div class="flex h-full items-center">
-            <div class="relative flex items-center h-40 w-full">
-              <Input
-                v-model:value="categoryForm.categoryName"
-                allowClear
-                maxlength="15"
-                showCount
-                class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black"
-                placeholder="请输入分类名称"
-              />
-              <Input type="hidden" v-model:value="categoryForm.id" placeholder="请输入分类名称ID" />
-            </div>
-          </div>
-        </div>
-      </Modal>
-    </Modal>
     <!--修改场景信息-->
     <VrUpdatePanoinfo @register="registerUpdatePanoInfo" @success="handleSceneUpdateSuccess" />
+    <!--素材库组件-->
+    <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
   </BasicModal>
 </template>
 <script lang="ts" setup>
@@ -2537,11 +2444,8 @@
   import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
-  import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
-  import { BasicTable, TableAction, useTable } from '@/components/Table';
   import VrUpdatePanoinfo from './update-panoinfo.vue';
-  import { UploadFile } from '@/components/Upload';
-  import { uploadApi } from '@/api/sys/upload';
+  import MaterialIndex from '../material/index.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
   import {
     retrieveVrPanoramaInfoApi,
@@ -2549,11 +2453,6 @@
     idListApi,
   } from '@/api/pano/VrPanoramaApi';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
-  import {
-    insertOssFileCategoryApi,
-    listAllOssFileCategoryApi,
-  } from '@/api/oss/OssFileCategoryApi';
-  import { listOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
@@ -2623,47 +2522,6 @@
   //底部-全景场景选中下标
   const panoSceneSelectIndex = ref(0);
   const deletedSceneIds = ref([]);
-  const bottomSceneOpenModalStatus = ref(false);
-  const categoryOpenModalStatus = ref(false);
-  const ossFileCategorys = ref([]);
-  const categoryIndex = ref(-1);
-  const categoryForm = ref({});
-  const tableSearchInfo = ref({
-    mediaType: 'image',
-  });
-  //文件上传参数
-  const uploadParams = reactive({
-    fileCategoryId: null,
-  });
-
-  const [registerTable, { reload, getSelectRows }] = useTable({
-    title: '素材列表',
-    //dataSource: data,
-    api: listOssFileInfoApi,
-    columns: columnsMate,
-    formConfig: {
-      /*
-    列表查询条件
-     */
-      // 输入框左侧标题的宽度
-      labelWidth: 100,
-      // 查询条件配置
-      schemas: queryFormSchemaMate,
-    },
-    //额外的请求参数
-    searchInfo: tableSearchInfo.value,
-    useSearchForm: true,
-    showTableSetting: false,
-    bordered: true,
-    showIndexColumn: false,
-    // actionColumn: {
-    //   width: 80,
-    //   title: '操作',
-    //   dataIndex: 'action',
-    //   slots: { customRender: 'action' },
-    //   fixed: undefined,
-    // },
-  });
 
   //分类数据
   const vrCategoryIdOptions = ref({});
@@ -2683,6 +2541,8 @@
 
   // 修改场景弹窗
   const [registerUpdatePanoInfo, { openModal: openModalUpdatePanoInfo }] = useModal();
+  // 素材库组件弹窗
+  const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
 
   //初始化数据
   async function initData() {
@@ -2963,27 +2823,24 @@
    * 添加场景按钮
    */
   function handleAddSceneClick() {
-    bottomSceneOpenModalStatus.value = true;
-    categoryIndex.value = -1;
-    listAllOssFileCategoryApi('USER_PIC').then((result) => {
-      ossFileCategorys.value = result;
+    openModalMaterialIndex(true, {
+      data: {
+        queryMediaType: 'image',
+        categoryType: 'USER',
+        //rowSelectType: 'radio',
+      },
     });
   }
 
   /**
-   * 确定场景选择
+   * 确定选择场景
    */
-  function handleSceneSelectRows() {
-    const selRecords = getSelectRows();
-    if (selRecords.length < 1) {
-      createMessage.error('请选择一条数据');
-      return;
-    }
-    bottomSceneOpenModalStatus.value = false;
+  function handleSelectMateriaSuccess(rowsData) {
+    console.log('选择的数据', rowsData);
     let groupId = getSelectGroupId();
     //thumbnail,directUrl ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
-    selRecords.forEach((rec) => {
+    rowsData.forEach((rec) => {
       panoramaData.value.vrPanoramaScene.push({
         id: getId(),
         audioAutoPlay: true,
@@ -3065,56 +2922,6 @@
   function handleSceneClick(item, index) {
     console.log(index);
     panoSceneSelectIndex.value = index;
-  }
-
-  /**
-   * 显示新增分类模态框
-   */
-  function showCategoryModal() {
-    categoryOpenModalStatus.value = true;
-  }
-
-  /**
-   * 新增分类确定或取消
-   */
-  function handleOkOrCancelCategory(flag: boolean) {
-    if (flag) {
-      categoryForm.value.categoryType = 'USER_PIC';
-      insertOssFileCategoryApi(categoryForm.value).then((ofc) => {
-        createMessage.success('新增成功');
-        listAllOssFileCategoryApi('USER_PIC').then((result) => {
-          ossFileCategorys.value = result;
-        });
-      });
-    }
-    categoryOpenModalStatus.value = false;
-    categoryForm.value = {};
-  }
-
-  /**
-   * 文件分类点击事件
-   */
-  function handleCategoryClick(index) {
-    categoryIndex.value = index;
-    if (index > -1) {
-      let categoryId = ossFileCategorys.value[index].id;
-      tableSearchInfo.value.fileCategoryId = index > -1 ? categoryId : null;
-      tableSearchInfo.value.mediaType = 'image';
-      uploadParams.fileCategoryId = categoryId;
-    } else {
-      tableSearchInfo.value.fileCategoryId = null;
-      tableSearchInfo.value.mediaType = null;
-      uploadParams.fileCategoryId = null;
-    }
-    //查询分类文件
-    reload();
-  }
-
-  /**
-   * 文件上传成功
-   */
-  function uploadSuccess() {
-    reload();
   }
 
   //底部-场景svg点击事件

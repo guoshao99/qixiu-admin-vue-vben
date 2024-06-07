@@ -1,0 +1,253 @@
+<template>
+  <BasicModal
+    v-bind="$attrs"
+    @register="register"
+    width="60%"
+    :title="categoryType == 'SYSTEM' ? '系统素材库' : '用户素材库'"
+    :centered="true"
+    :destroyOnClose="true"
+    :maskClosable="false"
+    @ok="handleSceneSelectRows"
+  >
+    <div class="container">
+      <div class="left-pane">
+        <!-- 左侧内容 -->
+        <button
+          v-if="categoryType == 'USER'"
+          @click.stop="showCategoryModal"
+          style="width: 80%"
+          class="flex items-center justify-center rounded outline-none focus:outline-none mx-20 text-white bg-blue hover:bg-blue-active h-35 text-base"
+          >新增分类</button
+        >
+        <div class="border-r pl-20 category-div" style="width: 220px">
+          <div class="border-b pt-20 pb-20 pr-20">
+            <div
+              @click.stop="handleCategoryClick(-1)"
+              :class="categoryIndex == -1 ? 'bg-blue text-white' : ''"
+              class="flex h-40 cursor-pointer items-center rounded px-10"
+              >全部<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
+            /></div>
+            <div
+              @click.stop="handleCategoryClick(index)"
+              v-for="(item, index) in ossFileCategorys"
+              :key="index"
+              :class="categoryIndex == index ? 'bg-blue text-white' : ''"
+              class="flex h-40 cursor-pointer items-center rounded px-10"
+              >{{ item.categoryName
+              }}<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
+            /></div>
+          </div>
+        </div>
+      </div>
+      <div class="right-pane mr-15 ml-15">
+        <!-- 右侧内容 -->
+        <BasicTable
+          @register="registerTable"
+          rowKey="id"
+          ref="tableSceneRef"
+          :rowSelection="rowSelection"
+        >
+          <template #toolbar>
+            <!--    上传    -->
+            <UploadFile
+              v-if="categoryType == 'USER'"
+              btnTitle="上传文件"
+              :accept="['png', 'jpg', 'jpeg']"
+              :api="uploadApi"
+              :maxSize="60"
+              :uploadParams="uploadParams"
+              @success="uploadSuccess"
+            />
+          </template>
+          <template #bodyCell="{ record, column }">
+            <!-- 自定义显示模板 -->
+            <div v-if="column.dataIndex === 'originalFilename'">
+              <Image :width="40" :src="record.thumbnail || record.directUrl" />
+              <span class="ml-15">{{ record.originalFilename }}</span>
+            </div>
+          </template>
+        </BasicTable>
+      </div>
+    </div>
+    <Modal
+      title="新增分类"
+      v-model:open="categoryOpenModalStatus"
+      :centered="true"
+      :destroyOnClose="true"
+      :maskClosable="false"
+      @ok="handleOkOrCancelCategory(true)"
+      @cancel="handleOkOrCancelCategory(false)"
+    >
+      <div class="modalParts__Content-jilZIC gCyZNG">
+        <div class="flex h-full items-center">
+          <div class="relative flex items-center h-40 w-full">
+            <Input
+              v-model:value="categoryForm.categoryName"
+              allowClear
+              maxlength="15"
+              showCount
+              class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black"
+              placeholder="请输入分类名称"
+            />
+            <Input type="hidden" v-model:value="categoryForm.id" placeholder="请输入分类名称ID" />
+          </div>
+        </div>
+      </div>
+    </Modal>
+  </BasicModal>
+</template>
+<script lang="ts" setup>
+  import { ref, h, reactive } from 'vue';
+  import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
+  import { Modal, Input, Image } from 'ant-design-vue';
+  import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
+  import { BasicTable, useTable } from '@/components/Table';
+  import { UploadFile } from '@/components/Upload';
+  import { uploadApi } from '@/api/sys/upload';
+  import {
+    insertOssFileCategoryApi,
+    listAllOssFileCategoryApi,
+  } from '@/api/oss/OssFileCategoryApi';
+  import { listOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
+  import { useMessage } from '@/hooks/web/useMessage';
+
+  const { createMessage } = useMessage();
+
+  //获取本地图片
+  function getImageUrl(url) {
+    if (url.startsWith('http') || url.startsWith('https')) {
+      return url;
+    }
+    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
+    return path.href;
+  }
+
+  const emit = defineEmits(['success']);
+
+  const categoryOpenModalStatus = ref(false);
+  const ossFileCategorys = ref([]);
+  const categoryIndex = ref(-1);
+  const categoryType = ref('SYSTEM');
+  const categoryForm = ref({});
+  //表格默认多选，可传入rowType = radio 修改为单选
+  const rowSelection = reactive({ type: 'checkbox' });
+  const tableSearchInfo = ref({
+    mediaType: 'image',
+  });
+  const queryMediaType = ref('image');
+  //文件上传参数
+  const uploadParams = reactive({
+    fileCategoryId: null,
+  });
+
+  const [registerTable, { reload, getSelectRows }] = useTable({
+    title: '素材列表',
+    //dataSource: data,
+    api: listOssFileInfoApi,
+    columns: columnsMate,
+    formConfig: {
+      /*
+      列表查询条件
+       */
+      // 输入框左侧标题的宽度
+      labelWidth: 100,
+      // 查询条件配置
+      schemas: queryFormSchemaMate,
+    },
+    //额外的请求参数
+    searchInfo: tableSearchInfo.value,
+    useSearchForm: true,
+    showTableSetting: false,
+    bordered: true,
+    showIndexColumn: false,
+  });
+
+  //数据初始化
+  const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
+    console.log('子组件打印从父组件传递过来的值');
+    console.log(data.data);
+
+    if (data.data.rowSelectType == 'radio') {
+      rowSelection.type = 'radio';
+    }
+    //文件搜索参数
+    tableSearchInfo.value.mediaType = data.data.queryMediaType;
+    queryMediaType.value = data.data.queryMediaType;
+    //文件分类搜索参数
+    categoryType.value = data.data.categoryType;
+    // 主键ID
+    await initData();
+  });
+
+  //初始化数据
+  async function initData() {
+    listAllOssFileCategoryApi(categoryType.value).then((result) => {
+      ossFileCategorys.value = result;
+    });
+  }
+  /**
+   * 显示新增分类模态框
+   */
+  function showCategoryModal() {
+    categoryOpenModalStatus.value = true;
+  }
+
+  /**
+   * 新增分类确定或取消
+   */
+  function handleOkOrCancelCategory(flag: boolean) {
+    if (flag) {
+      categoryForm.value.categoryType = categoryType.value;
+      insertOssFileCategoryApi(categoryForm.value).then((ofc) => {
+        createMessage.success('新增成功');
+        listAllOssFileCategoryApi(categoryType.value).then((result) => {
+          ossFileCategorys.value = result;
+        });
+      });
+    }
+    categoryOpenModalStatus.value = false;
+    categoryForm.value = {};
+  }
+
+  /**
+   * 文件分类点击事件
+   */
+  function handleCategoryClick(index) {
+    categoryIndex.value = index;
+    if (index > -1) {
+      let categoryId = ossFileCategorys.value[index].id;
+      tableSearchInfo.value.fileCategoryId = index > -1 ? categoryId : null;
+      tableSearchInfo.value.mediaType = queryMediaType.value;
+      uploadParams.fileCategoryId = categoryId;
+    } else {
+      tableSearchInfo.value.fileCategoryId = null;
+      tableSearchInfo.value.mediaType = null;
+      uploadParams.fileCategoryId = null;
+    }
+    //查询分类文件
+    reload();
+  }
+
+  /**
+   * 文件上传成功
+   */
+  function uploadSuccess() {
+    reload();
+  }
+
+  /**
+   * 确定场景选择
+   */
+  function handleSceneSelectRows() {
+    const selRecords = getSelectRows();
+    if (selRecords.length < 1) {
+      createMessage.error('请选择一条数据');
+      return;
+    }
+    emit('success', selRecords);
+    closeModal();
+  }
+</script>
+<style scoped>
+  @import '../VrPanorama/pano-design.scss';
+</style>

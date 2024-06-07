@@ -86,18 +86,18 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: true,
     component: 'Select',
     rules: [{ required: true }],
-    defaultValue: 'SYSTEM_ICON',
+    defaultValue: 'SYSTEM',
     componentProps: {
       options: [
         {
-          label: '系统图标',
-          value: 'SYSTEM_ICON',
-          key: 'SYSTEM_ICON',
+          label: '系统数据',
+          value: 'SYSTEM',
+          key: 'SYSTEM',
         },
         {
-          label: '用户图片',
-          value: 'USER_PIC',
-          key: 'USER_PIC',
+          label: '用户数据',
+          value: 'USER',
+          key: 'USER',
         },
       ],
     },
