@@ -132,12 +132,13 @@
   //表格默认多选，可传入rowType = radio 修改为单选
   const rowSelection = reactive({ type: 'checkbox' });
   const tableSearchInfo = ref({
-    mediaType: 'image',
+    classified: '',
   });
-  const queryMediaType = ref('image');
+  const queryClassified = ref('');
   //文件上传参数
   const uploadParams = reactive({
     fileCategoryId: null,
+    classified: null,
   });
 
   const [registerTable, { reload, getSelectRows }] = useTable({
@@ -171,10 +172,11 @@
       rowSelection.type = 'radio';
     }
     //文件搜索参数
-    tableSearchInfo.value.mediaType = data.data.queryMediaType;
-    queryMediaType.value = data.data.queryMediaType;
+    tableSearchInfo.value.classified = data.data.queryClassified;
+    queryClassified.value = data.data.queryClassified;
     //文件分类搜索参数
     categoryType.value = data.data.categoryType;
+    uploadParams.classified = data.data.queryClassified;
     // 主键ID
     await initData();
   });
@@ -217,11 +219,9 @@
     if (index > -1) {
       let categoryId = ossFileCategorys.value[index].id;
       tableSearchInfo.value.fileCategoryId = index > -1 ? categoryId : null;
-      tableSearchInfo.value.mediaType = queryMediaType.value;
       uploadParams.fileCategoryId = categoryId;
     } else {
       tableSearchInfo.value.fileCategoryId = null;
-      tableSearchInfo.value.mediaType = null;
       uploadParams.fileCategoryId = null;
     }
     //查询分类文件

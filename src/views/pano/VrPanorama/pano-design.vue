@@ -2825,9 +2825,10 @@
   function handleAddSceneClick() {
     openModalMaterialIndex(true, {
       data: {
-        queryMediaType: 'image',
+        //queryMediaType: 'image',
         categoryType: 'USER',
         //rowSelectType: 'radio',
+        queryClassified: 'panorama',
       },
     });
   }
