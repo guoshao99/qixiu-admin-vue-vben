@@ -52,7 +52,7 @@
             <UploadFile
               v-if="categoryType == 'USER'"
               btnTitle="上传文件"
-              :accept="['png', 'jpg', 'jpeg']"
+              :accept="fileAccept"
               :api="uploadApi"
               :maxSize="60"
               :uploadParams="uploadParams"
@@ -62,7 +62,16 @@
           <template #bodyCell="{ record, column }">
             <!-- 自定义显示模板 -->
             <div v-if="column.dataIndex === 'originalFilename'">
-              <Image :width="40" :src="record.thumbnail || record.directUrl" />
+              <Image
+                :width="40"
+                :src="record.thumbnail || record.directUrl"
+                v-if="record.mediaType == 'image'"
+              />
+              <Image
+                :width="40"
+                :src="getImageUrl('mp3.png')"
+                v-else-if="record.mediaType == 'audio'"
+              />
               <span class="ml-15">{{ record.originalFilename }}</span>
             </div>
           </template>
@@ -113,7 +122,8 @@
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
-
+  //文件格式
+  const fileAccept = ref(['jpg', 'jpeg', 'png', 'gif', 'mp3', 'doc', 'pdf']);
   //获取本地图片
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
@@ -181,6 +191,7 @@
     uploadParams.classified = data.data.queryClassified;
     // 主键ID
     await initData();
+    updateFileAccept();
   });
 
   //初始化数据
@@ -188,6 +199,18 @@
     listAllOssFileCategoryApi(categoryType.value).then((result) => {
       ossFileCategorys.value = result;
     });
+  }
+
+  /**
+   * 修改可上传的文件格式
+   */
+  function updateFileAccept() {
+    let classified = uploadParams.classified;
+    if (classified == 'image' || classified == 'panorama') {
+      fileAccept.value = ['jpg', 'jpeg', 'png', 'gif'];
+    } else if (classified == 'mp3') {
+      fileAccept.value = ['mp3'];
+    }
   }
   /**
    * 显示新增分类模态框

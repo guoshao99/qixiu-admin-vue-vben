@@ -706,8 +706,8 @@
                   </div>
                   <div class="absolute top-20 left-20">
                     <div class="mb-15 flex items-center" style="color: rgb(255, 255, 255)">
-                      <div class="mr-20">创作者：181*****278</div>
-                      <div>～人来过</div>
+                      <div class="mr-20">创作者：{{ panoramaData.vrPanorama ? panoramaData.vrPanorama.author : '' }}</div>
+                      <div>{{ panoramaData.vrPanorama ? panoramaData.vrPanorama.pageView : '' }}人来过</div>
                     </div>
                     <svg
                       width="60"

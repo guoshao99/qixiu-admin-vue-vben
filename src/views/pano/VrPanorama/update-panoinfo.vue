@@ -51,7 +51,7 @@
         />
       </FormItem>
       <FormItem ref="audio" label="背景音乐" name="audio" :label-col="labelCol">
-        <a-input-search v-model:value="sceneInfoData.audio" placeholder="请选择背景音乐" >
+        <a-input-search v-model:value="sceneInfoData.audioName" placeholder="请选择背景音乐" >
           <template #enterButton>
             <div @click="handleMp3SelectClick">选择背景音乐</div>
           </template>
@@ -176,6 +176,7 @@
       sceneInfoData.sceneCover = sceneInfoData.sceneCover || rowsData[0].thumbnail;
     } else if (classified == 'mp3') {
       sceneInfoData.audio = rowsData[0].directUrl;
+      sceneInfoData.audioName = rowsData[0].originalFilename;
     }
   }
 </script>
