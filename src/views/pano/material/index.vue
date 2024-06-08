@@ -77,6 +77,7 @@
       :maskClosable="false"
       @ok="handleOkOrCancelCategory(true)"
       @cancel="handleOkOrCancelCategory(false)"
+      :z-index="modalZindex"
     >
       <div class="modalParts__Content-jilZIC gCyZNG">
         <div class="flex h-full items-center">
@@ -123,11 +124,12 @@
   }
 
   const emit = defineEmits(['success']);
-
+  const modalZindex = 1031;
   const categoryOpenModalStatus = ref(false);
   const ossFileCategorys = ref([]);
   const categoryIndex = ref(-1);
-  const categoryType = ref('SYSTEM');
+  //默认USER 数据，可传入SYSTEM查询系统数据
+  const categoryType = ref('USER');
   const categoryForm = ref({});
   //表格默认多选，可传入rowType = radio 修改为单选
   const rowSelection = reactive({ type: 'checkbox' });
@@ -175,7 +177,7 @@
     tableSearchInfo.value.classified = data.data.queryClassified;
     queryClassified.value = data.data.queryClassified;
     //文件分类搜索参数
-    categoryType.value = data.data.categoryType;
+    categoryType.value = data.data.categoryType || categoryType.value;
     uploadParams.classified = data.data.queryClassified;
     // 主键ID
     await initData();

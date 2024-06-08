@@ -9,7 +9,6 @@
     :showCancelBtn="false"
     :showOkBtn="false"
     title="修改场景"
-    z-index="1031"
   >
     <Form
       layout="horizontal"
@@ -24,7 +23,7 @@
       <FormItem ref="sceneImage" label="场景图" name="sceneImage" :label-col="labelCol">
         <a-input type="hidden" v-model:value="sceneInfoData.sceneImage" />
         <div>
-          <a-button type="primary">
+          <a-button type="primary" @click="handleSceneSelectClick">
             {{ sceneInfoData.sceneImage ? '更换场景图' : '选择场景图' }}
           </a-button>
         </div>
@@ -39,7 +38,7 @@
       <FormItem ref="sceneCover" label="封面图" name="sceneCover" :label-col="labelCol">
         <a-input type="hidden" v-model:value="sceneInfoData.sceneCover" />
         <div>
-          <a-button type="primary">
+          <a-button type="primary" @click="handleCoverSelectClick">
             {{ sceneInfoData.sceneCover ? '更换封面图' : '选择封面图' }}
           </a-button>
         </div>
@@ -52,8 +51,10 @@
         />
       </FormItem>
       <FormItem ref="audio" label="背景音乐" name="audio" :label-col="labelCol">
-        <a-input-search v-model:value="sceneInfoData.audio" placeholder="请选择背景音乐">
-          <template #enterButton> 选择背景音乐 </template>
+        <a-input-search v-model:value="sceneInfoData.audio" placeholder="请选择背景音乐" >
+          <template #enterButton>
+            <div @click="handleMp3SelectClick">选择背景音乐</div>
+          </template>
         </a-input-search>
       </FormItem>
 
@@ -62,13 +63,16 @@
         <a-button style="margin-left: 10px" @click="onCancel">取消</a-button>
       </FormItem>
     </Form>
+    <!--素材库组件-->
+    <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
   </BasicModal>
 </template>
 <script lang="ts" setup>
   import { ref, reactive, defineComponent } from 'vue';
-  import { BasicModal, useModalInner } from '/@/components/Modal';
+  import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import type { Rule } from 'ant-design-vue/es/form';
   import { Form, FormItem, Image } from 'ant-design-vue';
+  import MaterialIndex from '../material/index.vue';
   import { useMessage } from '@/hooks/web/useMessage';
 
   defineComponent({
@@ -86,10 +90,13 @@
   const labelCol = { style: { width: '120px' } };
   const formRef = ref();
 
+  // 素材库组件弹窗
+  const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
+
   //数据初始化
   const [register, { closeModal }] = useModalInner(async (data) => {
     //防止修改父级数据
-    sceneInfoData = Object.assign(sceneInfoData, JSON.parse(JSON.stringify(data.data)));
+    Object.assign(sceneInfoData, JSON.parse(JSON.stringify(data.data)));
   });
 
   const rules: Record<string, Rule[]> = {
@@ -116,5 +123,60 @@
   const onCancel = () => {
     closeModal();
   };
+
+  /**
+   * 选择场景图
+   */
+  function handleSceneSelectClick() {
+    openModalMaterialIndex(true, {
+      data: {
+        // categoryType: 'USER',
+        rowSelectType: 'radio',
+        queryClassified: 'panorama',
+      },
+    });
+  }
+
+  /**
+   * 选择封面图
+   */
+  function handleCoverSelectClick() {
+    openModalMaterialIndex(true, {
+      data: {
+        // categoryType: 'USER',
+        rowSelectType: 'radio',
+        queryClassified: 'image',
+      },
+    });
+  }
+
+  /**
+   * 选择背景音乐
+   */
+  function handleMp3SelectClick() {
+    openModalMaterialIndex(true, {
+      data: {
+        // categoryType: 'USER',
+        rowSelectType: 'radio',
+        queryClassified: 'mp3',
+      },
+    });
+  }
+
+  /**
+   * 确定素材选择事件
+   */
+  function handleSelectMateriaSuccess(rowsData) {
+    //如果图片类别是image 则是选择封面图的
+    let classified = rowsData[0].classified;
+    if (classified == 'image') {
+      sceneInfoData.sceneCover = rowsData[0].thumbnail;
+    } else if (classified == 'panorama') {
+      sceneInfoData.sceneImage = rowsData[0].directUrl;
+      sceneInfoData.sceneCover = sceneInfoData.sceneCover || rowsData[0].thumbnail;
+    } else if (classified == 'mp3') {
+      sceneInfoData.audio = rowsData[0].directUrl;
+    }
+  }
 </script>
 <style scoped></style>

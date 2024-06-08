@@ -2826,7 +2826,7 @@
     openModalMaterialIndex(true, {
       data: {
         //queryMediaType: 'image',
-        categoryType: 'USER',
+        // categoryType: 'USER',
         //rowSelectType: 'radio',
         queryClassified: 'panorama',
       },
@@ -2860,20 +2860,35 @@
    * 删除场景,通过场景ID删除场景
    */
   function handleSceneDeleteClick(item) {
-    let scenes = panoramaData.value.vrPanoramaScene;
-    deletedSceneIds.value.push(item.id);
+    modal.confirm({
+      title: '确定删除场景',
+      icon: h(ExclamationCircleOutlined),
+      content: h(
+        'div',
+        { style: 'color:black;z-index: 1032 !important' },
+        '场景下所有相关的数据也都将会被删除，确认删除？',
+      ),
+      okText: '确定',
+      cancelText: '取消',
+      onOk() {
+        //删除场景业务代码
+        let scenes = panoramaData.value.vrPanoramaScene;
+        deletedSceneIds.value.push(item.id);
 
-    let delIndex = -1;
-    for (let i = 0; i < scenes.length; i++) {
-      if (scenes[i].id === item.id) {
-        delIndex = i;
-        break;
-      }
-    }
-    panoramaData.value.vrPanoramaScene.splice(delIndex, 1);
+        let delIndex = -1;
+        for (let i = 0; i < scenes.length; i++) {
+          if (scenes[i].id === item.id) {
+            delIndex = i;
+            break;
+          }
+        }
+        panoramaData.value.vrPanoramaScene.splice(delIndex, 1);
 
-    let groupId = getSelectGroupId();
-    panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+        let groupId = getSelectGroupId();
+        panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+      },
+      onCancel() {},
+    });
   }
 
   /**
@@ -2913,10 +2928,14 @@
    * @param result 子组件传递回来的值
    */
   function handleSceneUpdateSuccess(result) {
-    const index = panoramaData.value.vrPanoramaScene.findIndex((item) => item.id == result.id);
-    panoramaData.value.vrPanoramaScene[index] = result;
-    const showIndex = panoSceneData.value.findIndex((item) => item.id == result.id);
-    panoSceneData.value[showIndex] = result;
+    let callbackData = {};
+    Object.assign(callbackData, JSON.parse(JSON.stringify(result)));
+    const index = panoramaData.value.vrPanoramaScene.findIndex(
+      (item) => item.id == callbackData.id,
+    );
+    panoramaData.value.vrPanoramaScene[index] = callbackData;
+    const showIndex = panoSceneData.value.findIndex((item) => item.id == callbackData.id);
+    panoSceneData.value[showIndex] = callbackData;
   }
 
   //底部-场景图点击事件
