@@ -869,7 +869,7 @@
                               aria-expanded="false"
                               aria-labelledby="downshift-0-label"
                             >
-                              <Popover trigger="click">
+                              <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                 <template #content>
                                   <div>
                                     <div
@@ -1039,7 +1039,7 @@
                                 aria-expanded="false"
                                 aria-labelledby="downshift-72-label"
                               >
-                                <Popover trigger="click">
+                                <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                   <template #content>
                                     <div>
                                       <div
@@ -1224,7 +1224,7 @@
                                 aria-expanded="false"
                                 aria-labelledby="downshift-2-label"
                               >
-                                <Popover trigger="click">
+                                <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                   <template #content>
                                     <div>
                                       <div
@@ -2498,6 +2498,10 @@
     '.IconOn-hohULD',
     '.IconClose-cPStkx',
   ];
+  //卡片样式
+  const popoverOverlayStyle = reactive({
+    zIndex: 1000,
+  });
   //右侧表单显隐控制状态
   const rightFormInfoSwitchStatus = ref(false);
   //底部-分组相关变量
