@@ -1,0 +1,1177 @@
+<template>
+  <div class="relative w-250 flex-shrink-0 bg-black">
+    <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+      <div
+        style="
+          position: absolute;
+          inset: 0px;
+          overflow: scroll;
+          margin-right: -17px;
+          margin-bottom: -17px;
+        "
+      >
+        <div class="mb-10 rounded bg-black-#28 p-15">
+          <div
+            class="flex cursor-pointer select-none items-center justify-between"
+            @click="rightOpenOrShrink($event)"
+          >
+            <div class="flex-direction flex">
+              <div>基础信息</div>
+            </div>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+              viewBox="0 0 1024 1024"
+            >
+              <defs />
+              <path
+                fill="#909090"
+                d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+              />
+            </svg>
+          </div>
+          <div class="mt-20">
+            <button
+              @click.stop="rightCloseFormInfoSwitchClick"
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              作品信息
+              <div class="flex-direction ml-auto flex">
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="mb-10 rounded bg-black-#28 p-15">
+          <div
+            class="flex cursor-pointer select-none items-center justify-between"
+            @click="rightOpenOrShrink($event)"
+          >
+            <div class="flex-direction flex">
+              <div>开场设置</div>
+            </div>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+              viewBox="0 0 1024 1024"
+            >
+              <defs />
+              <path
+                fill="#909090"
+                d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+              />
+            </svg>
+          </div>
+          <div class="mt-20">
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              页面加载样式<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">系统默认</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              开场封面<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">未设置</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              开场沙盘<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">未设置</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              开场动画
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">开启</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              开场提示
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">开启</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="mb-10 rounded bg-black-#28 p-15">
+          <div
+            class="flex cursor-pointer select-none items-center justify-between"
+            @click="rightOpenOrShrink($event)"
+          >
+            <div class="flex-direction flex">
+              <div>界面设置</div>
+            </div>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+              viewBox="0 0 1024 1024"
+            >
+              <defs />
+              <path
+                fill="#909090"
+                d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+              />
+            </svg>
+          </div>
+          <div class="mt-20">
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              自定义LOGO<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">系统默认</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              场景选择
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">开启</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              全局开关
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">10开4关</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              互动功能
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">3开0关</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              搜索设置<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">关闭</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              界面语言<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">中文</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              界面配色<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">自定义</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+        <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+          <div
+            class="flex cursor-pointer select-none items-center justify-between"
+            @click="rightOpenOrShrink($event)"
+          >
+            <div class="flex-direction flex">
+              <div>营销设置</div>
+            </div>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+              viewBox="0 0 1024 1024"
+            >
+              <defs />
+              <path
+                fill="#909090"
+                d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+              />
+            </svg>
+          </div>
+          <div class="mt-20">
+            <button
+              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              付费观看设置<img
+                :src="getImageUrl('vip.png')"
+                alt=""
+                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+              />
+              <div class="flex-direction ml-auto flex">
+                <div class="mr-5 text-black-gray">未设置</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div> -->
+        <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+          <div
+            class="flex cursor-pointer select-none items-center justify-between"
+            @click="rightOpenOrShrink($event)"
+          >
+            <div class="flex-direction flex">
+              <div>
+                <div class="flex items-center"
+                  >自定义按钮设置<img
+                    :src="getImageUrl('vip.png')"
+                    alt=""
+                    class="mx-5 h-16 w-16 flex-shrink-0 self-center"
+                  />
+                  <div class="ml-5 text-black-gray">0/3</div>
+                </div>
+              </div>
+            </div>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+              viewBox="0 0 1024 1024"
+            >
+              <defs />
+              <path
+                fill="#909090"
+                d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+              />
+            </svg>
+          </div>
+          <div class="mt-20">
+            <div class="relative">
+              <button
+                class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                id="downshift-5-toggle-button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-labelledby="downshift-5-label downshift-5-toggle-button"
+                >创建
+              </button>
+              <div
+                class="absolute z-30 mt-5 w-full select-none overflow-hidden rounded bg-white text-black focus:outline-none"
+                id="downshift-5-menu"
+                role="listbox"
+                aria-labelledby="downshift-5-label"
+                tabindex="-1"
+              ></div>
+            </div>
+            <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray"
+              >注：可添加3个按钮或分组, 每个分组最多可添加5个子按钮
+            </div>
+            <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+              添加后支持上下拖拽调整按钮/子按钮的先后顺序。
+            </div>
+            <div></div>
+          </div>
+        </div> -->
+
+        <!-- 基础信息表单 benig-->
+        <div
+          v-if="rightFormInfoSwitchStatus"
+          class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
+        >
+          <div class="flex h-50 items-center px-10">
+            <div class="Title-fiRxjo kysLRI text-xl font-medium">作品信息</div>
+            <div class="inline-block ml-10">
+              <div @click.stop="rightFormInfoOpenOrFold">
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB hidden"
+                >
+                  <defs>
+                    <path
+                      d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
+                      id="collapse-off_svg__a"
+                    />
+                  </defs>
+                  <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
+                    <mask id="collapse-off_svg__b" fill="#fff">
+                      <use xlink:href="#collapse-off_svg__a" />
+                    </mask>
+                    <use fill="#FFF" xlink:href="#collapse-off_svg__a" />
+                    <path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z" />
+                  </g>
+                </svg>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none CollapseToggle__IconOn-hohULD IconOn-hohULD eLvBmp"
+                >
+                  <defs>
+                    <path
+                      d="M12.975 12v2h-6v-2h6zm-8-12v14h-2l-.001-1.086L0 9.939l1.414-1.414 1.56 1.561V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
+                      id="collapse-on_svg__a"
+                    />
+                  </defs>
+                  <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
+                    <mask id="collapse-on_svg__b" fill="#fff">
+                      <use xlink:href="#collapse-on_svg__a" />
+                    </mask>
+                    <use fill="#FFF" xlink:href="#collapse-on_svg__a" />
+                    <path fill="#909090" mask="url(#collapse-on_svg__b)" d="M-5-5h25v25H-5z" />
+                  </g>
+                </svg>
+              </div> </div
+            ><svg
+              @click.stop="rightCloseFormInfoSwitchClick"
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconClose-cPStkx NjMdy ml-auto"
+            >
+              <defs>
+                <path
+                  d="M10.59 0L12 1.41 7.409 5.998 12 10.591 10.59 12 6 7.409 1.409 12 0 10.59 4.59 6 0 1.41 1.41 0 6 4.59 10.59 0z"
+                  id="close_svg__a"
+                />
+              </defs>
+              <g transform="translate(2 2)" fill="none" fill-rule="evenodd">
+                <mask id="close_svg__b" fill="#fff">
+                  <use xlink:href="#close_svg__a" />
+                </mask>
+                <use fill="#FFF" xlink:href="#close_svg__a" />
+                <path fill="#909090" mask="url(#close_svg__b)" d="M-7-6h25v25H-7z" />
+              </g>
+            </svg>
+          </div>
+          <div class="flex-grow">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <div class="p-10">
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex"> <div>作者信息</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="mt-20">作者昵称</div>
+                      <div class="relative mt-10">
+                        <div class="relative flex items-center h-30 w-full">
+                          <input
+                            v-model="panoramaData.vrPanorama.author"
+                            class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                            placeholder="为空默认获取邮箱或手机号作为昵称"
+                            id="headlessui-combobox-input-19"
+                            role="combobox"
+                            type="text"
+                            aria-expanded="false"
+                          />
+                          <div class="absolute right-0 flex items-center"> </div>
+                        </div>
+                      </div>
+                      <div class="mt-20">作者头像(为空默认使用系统图标)</div>
+                      <div
+                        class="relative mt-10 w-full bg-black text-black-gray text-sm border border-dark rounded h-115"
+                      >
+                        <div class="absolute inset-3 flex items-center justify-center">
+                          <img
+                            class="Image-bQSkvr hyFyhU max-h-full max-w-full"
+                            type="1"
+                            :src="panoramaData.vrPanorama.authorAvatar"
+                            draggable="false"
+                        /></div>
+                      </div>
+                      <div class="mt-10 flex items-center justify-between">
+                        <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                          建议尺寸：256x256</div
+                        ><button
+                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          >设置头像</button
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex"> <div>作品封面</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div
+                        class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-115"
+                      >
+                        <div class="absolute inset-3 flex items-center justify-center">
+                          <img
+                            class="Image-bQSkvr hyFyhU max-h-full max-w-full"
+                            type="1"
+                            :src="panoramaData.vrPanorama.coverImage"
+                            draggable="false"
+                        /></div>
+                      </div>
+                      <div class="mt-10 flex items-center justify-between">
+                        <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                          建议尺寸：512x512</div
+                        ><button
+                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          >设置封面</button
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex"> <div>作品标题</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative h-115">
+                        <textarea
+                          class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                          maxlength="500"
+                          placeholder="请输入作品标题"
+                          v-model="panoramaData.vrPanorama.title"
+                        ></textarea>
+                        <div
+                          class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                        >
+                          0/500</div
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click.stop="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>对内标题</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative h-115">
+                                <textarea
+                                  class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                                  maxlength="500"
+                                  placeholder="请输入对内标题"
+                                ></textarea>
+                                <div
+                                  class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                                >
+                                  0/500</div
+                                >
+                              </div>
+                            </div>
+                          </div> -->
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex">
+                        <div @click.stop="rightOpenOrShrink($event)">作品分类</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative">
+                        <Select
+                          v-model:value="panoramaData.vrPanorama.categoryId"
+                          placeholder="请选择作品分类"
+                          class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                          allowClear
+                        >
+                          <Select.Option
+                            :value="item.id"
+                            v-for="(item, index) in vrCategoryIdOptions"
+                            >{{ item.categoryName }}</Select.Option
+                          >
+                        </Select>
+                      </div>
+                      <!-- <div class="mt-20">所在城市</div>
+                              <div class="relative mt-10">
+                                <div class="relative flex items-center h-30 w-full">
+                                  <input
+                                    class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                                    placeholder="请输入所在城市"
+                                    id="headlessui-combobox-input-19"
+                                    role="combobox"
+                                    type="text"
+                                    aria-expanded="false"
+                                  />
+                                  <div class="absolute right-0 flex items-center"> </div>
+                                </div>
+                              </div> -->
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex"> <div>作品关键词</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative h-100">
+                        <textarea
+                          class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                          placeholder="请输入作品关键词，准确的关键词将利于搜索引擎搜索和收录，关键词间使用“,“分割，例：关键词1,关键词2"
+                          maxlength="500"
+                          v-model="panoramaData.vrPanorama.keyword"
+                        ></textarea>
+                        <div
+                          class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                        >
+                          0/500</div
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex"> <div>作品简介</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative h-300">
+                        <textarea
+                          class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                          placeholder="请输入作品简介"
+                          maxlength="4000"
+                          v-model="panoramaData.vrPanorama.introduction"
+                        ></textarea>
+                        <div
+                          class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                        >
+                          0/4000</div
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+                            <div
+                              class="flex cursor-pointer select-none items-center justify-between"
+                              @click.stop="rightOpenOrShrink($event)"
+                            >
+                              <div class="flex-direction flex"> <div>第3方ID</div> </div
+                              ><svg
+                                width="16"
+                                height="16"
+                                xmlns:xlink="http://www.w3.org/1999/xlink"
+                                class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                                viewBox="0 0 1024 1024"
+                              >
+                                <defs />
+                                <path
+                                  fill="#909090"
+                                  d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                                />
+                              </svg>
+                            </div>
+                            <div class="mt-20">
+                              <div class="relative flex items-center h-30"
+                                ><input
+                                  class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-55"
+                                  maxlength="50"
+                                  placeholder="请输入第3方平台对应ID"
+                                  value=""
+                                />
+                                <div class="absolute right-0 flex items-center">
+                                  <div class="mr-10 text-black-gray">0/50</div>
+                                </div>
+                              </div>
+                              <div class="mt-10 text-sm text-orange">
+                                注：通过第3方平台ID（如：房源ID，楼盘ID，项目ID等等）可以更方便地将720漫游作品与第3方平台内容的ID快速关联起来，用于企业用户播放器SDK接入或API接口调用等应用场景
+                              </div>
+                            </div>
+                          </div> -->
+                </div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                >
+                </div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 436px;
+                    transform: translateY(0px);
+                  "
+                >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-10"
+            ><button
+              @click.stop="savePanoramaInfoClick"
+              class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+              >保存设置</button
+            ><button
+              @click.stop="rightCloseFormInfoSwitchClick"
+              class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              >取消设置</button
+            >
+          </div>
+        </div>
+
+        <!-- 基础信息表单 end-->
+      </div>
+      <div
+        style="
+          position: absolute;
+          height: 6px;
+          right: 2px;
+          bottom: 2px;
+          left: 2px;
+          border-radius: 3px;
+        "
+      >
+        <div
+          style="
+            position: relative;
+            display: block;
+            height: 100%;
+            cursor: pointer;
+            border-radius: inherit;
+            background-color: rgba(0, 0, 0, 0.2);
+            width: 0px;
+          "
+        ></div>
+      </div>
+      <div
+        style="
+          position: absolute;
+          width: 6px;
+          right: 2px;
+          bottom: 2px;
+          top: 2px;
+          border-radius: 3px;
+        "
+      >
+        <div
+          style="
+            position: relative;
+            display: block;
+            width: 100%;
+            cursor: pointer;
+            border-radius: inherit;
+            background-color: rgba(0, 0, 0, 0.2);
+            height: 670px;
+            transform: translateY(0px);
+          "
+        ></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script lang="ts" setup>
+  import { ref, nextTick, h, reactive, defineProps } from 'vue';
+  import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
+  import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
+  import { useMessage } from '@/hooks/web/useMessage';
+  const { createMessage } = useMessage();
+  //接受父组件传递的数据
+  const props = defineProps(['data']);
+  const emit = defineEmits(['success']);
+  let saveBtnFlag = ref(false);
+  const panoramaData = ref({});
+
+  const vrCategoryIdOptions = ref([]);
+  //右侧表单显隐控制状态
+  const rightFormInfoSwitchStatus = ref(false);
+
+  //所有需要显示高亮色的元素class
+  const iconClasss = [
+    '.IconMore-iIkDoK',
+    '.IconPlus-hmSMER',
+    '.IconArrow-iORbpK',
+    '.IconOff-gOYnoh',
+    '.IconOn-hohULD',
+    '.IconClose-cPStkx',
+  ];
+
+  init();
+  async function init() {
+    console.log('收到数据', props);
+    console.log('收到数据', props.data);
+    Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
+    retrieveVrCategoryAllApi().then((result) => {
+      vrCategoryIdOptions.value = result;
+    });
+  }
+  //获取本地图片
+  function getImageUrl(url) {
+    if (url.startsWith('http') || url.startsWith('https')) {
+      return url;
+    }
+    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
+    return path.href;
+  }
+
+  function redSceneGroupSvgEvent() {
+    // 图标鼠标进入进出事件，显示高亮
+    iconClasss.forEach((iconItem) => {
+      sceneGroupSvgEvent(iconItem);
+    });
+  }
+
+  //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
+  function sceneGroupSvgEvent(className: String) {
+    const groupSvgs = document.querySelectorAll(className);
+    const originalFillColor = ref('#909090');
+    const newFillColor = ref('#FFF');
+    groupSvgs.forEach((svg) => {
+      svg.addEventListener('mouseenter', () => {
+        const path = svg.querySelector('path[fill]');
+        path.setAttribute('fill', newFillColor.value);
+      });
+
+      svg.addEventListener('mouseleave', () => {
+        const path = svg.querySelector('path[fill]');
+        path.setAttribute('fill', originalFillColor.value);
+      });
+    });
+  }
+
+  //右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
+  function rightOpenOrShrink(event) {
+    const target = event.target;
+    // 获取当前点击元素的父元素
+    const parentElement = target.closest('.p-15');
+    //const parentElement = target.parentNode;
+    const elements = parentElement.querySelectorAll('.mt-20');
+    //隐藏元素
+    elements.forEach((element) => {
+      element.classList.toggle('hidden');
+    });
+    //箭头翻转 rotate-180 transform
+    if (target.tagName === 'SVG' || target.tagName === 'svg') {
+      target.classList.toggle('rotate-180');
+      target.classList.toggle('transform');
+    } else if (target.tagName === 'PATH' || target.tagName === 'path') {
+      const parentSvg = target.parentElement;
+      parentSvg.classList.toggle('transform');
+      parentSvg.classList.toggle('rotate-180');
+    } else {
+      const svgElements = target.getElementsByTagName('svg');
+      for (let i = 0; i < svgElements.length; i++) {
+        svgElements[i].classList.toggle('rotate-180');
+        svgElements[i].classList.toggle('transform');
+      }
+    }
+  }
+
+  //点击相关按钮 展示|隐藏表单
+  function rightCloseFormInfoSwitchClick() {
+    rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
+    nextTick(() => {
+      redSceneGroupSvgEvent();
+    });
+  }
+
+  //右侧-相关信息 表单上下箭头点击,需要优化
+  function rightFormInfoOpenOrFold() {
+    const eDdtcxElements = document.querySelectorAll('.eDdtcx');
+
+    eDdtcxElements.forEach((element) => {
+      const mt20Elements = element.querySelectorAll('.mt-20');
+      mt20Elements.forEach((mt20Element) => {
+        mt20Element.classList.toggle('hidden');
+      });
+    });
+
+    const topSvgElement = document.querySelector('.IconOff-gOYnoh');
+    topSvgElement.classList.toggle('hidden');
+
+    const downSvgElement = document.querySelector('.IconOn-hohULD');
+    downSvgElement.classList.toggle('hidden');
+  }
+
+  /**
+   * 全景-保存编辑
+   */
+  function savePanoramaInfoClick() {
+    if (saveBtnFlag.value) {
+      return;
+    }
+    saveBtnFlag.value = true;
+    savePanoramaInfoApi(panoramaData.value)
+      .then((data) => {
+        if (data.code == 200) {
+          createMessage.success('保存成功');
+        }
+        saveBtnFlag.value = false;
+        emit('success', panoramaData.value);
+      })
+      .catch(() => {
+        createMessage.error('保存失败');
+        saveBtnFlag.value = false;
+      });
+    //closeModal();
+    //emit('success');
+  }
+</script>
+<style scoped>
+  @import './pano-design.scss';
+</style>
