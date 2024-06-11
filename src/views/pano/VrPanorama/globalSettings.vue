@@ -34,7 +34,7 @@
           </div>
           <div class="mt-20">
             <button
-              @click.stop="rightCloseFormInfoSwitchClick"
+              @click.stop="rightCloseFormInfoSwitchClick('workInfo', '作品信息')"
               class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               作品信息
@@ -222,6 +222,7 @@
           </div>
           <div class="mt-20">
             <button
+              @click.stop="rightCloseFormInfoSwitchClick('customLogo', '自定义LOGO')"
               class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               自定义LOGO<img
@@ -501,7 +502,9 @@
           class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
         >
           <div class="flex h-50 items-center px-10">
-            <div class="Title-fiRxjo kysLRI text-xl font-medium">作品信息</div>
+            <div class="Title-fiRxjo kysLRI text-xl font-medium">
+              {{ rightFormInfoSwitchTitle }}
+            </div>
             <div class="inline-block ml-10">
               <div @click.stop="rightFormInfoOpenOrFold">
                 <svg
@@ -567,7 +570,8 @@
               </g>
             </svg>
           </div>
-          <div class="flex-grow">
+          <!--基本信息-->
+          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'workInfo'">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
               <div
                 style="
@@ -631,6 +635,7 @@
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                           建议尺寸：256x256</div
                         ><button
+                          @click="handleModalMaterial('avatar')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置头像</button
                         >
@@ -673,6 +678,7 @@
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                           建议尺寸：512x512</div
                         ><button
+                          @click="handleModalMaterial('cover')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置封面</button
                         >
@@ -962,6 +968,240 @@
               </div>
             </div>
           </div>
+
+          <!--自定义LOGO-->
+          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'customLogo'">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <div class="p-10">
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
+                      <div class="flex-direction flex">
+                        <div>LOGO类型选择</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative">
+                        <Select
+                          placeholder="LOGO类型选择"
+                          class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                          allowClear
+                        >
+                          <Select.Option value="DEFAULT_LOGO">系统默认LOGO</Select.Option>
+                          <Select.Option value="CUSTOM_LOGO">自定义LOGO</Select.Option>
+                          <Select.Option value="NOT_DISPLAY">不显示LOGO</Select.Option>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
+                      <div class="flex-direction flex">
+                        <div>自定义LOGO</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div
+                        class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-115"
+                      >
+                        <div class="absolute inset-3 flex items-center justify-center">
+                          <img
+                            src="./720漫游编辑-MrGuo_files/d2d2e0ad783a060dc1922cc98b2935b6v5.jpg"
+                            type="2"
+                            class="Image-bQSkvr hyFyhU max-h-full max-w-full"
+                            draggable="false"
+                          /><img
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAACFJREFUCNdjYMAG+D9gEPz//39AJxg+n2cgm/j/H5PABADXoy0B+IC4TAAAAABJRU5ErkJggg=="
+                            class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
+                          />
+                        </div>
+                      </div>
+                      <div class="mt-10 flex items-center justify-between">
+                        <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                          尺寸不超过：200px
+                        </div>
+                        <button
+                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                        >
+                          添加图片
+                        </button>
+                      </div>
+                      <div class="mt-20">
+                        <div class="mb-10 flex justify-between"
+                          >缩放比例
+                          <div>50%</div>
+                        </div>
+                        <div class="px-5">
+                          <div class="relative h-15 border-b-4 border-black"
+                            ><img
+                              src="./720漫游编辑-MrGuo_files/s-handler.ab5719fea4ae64264cddc273cf8b7f3b.png"
+                              type="3"
+                              class="Image-bQSkvr hyFyhU absolute cursor-pointer"
+                              alt=""
+                              draggable="false"
+                              style="width: 9px; height: 15px; left: 0%; margin-left: -4px"
+                            />
+                          </div>
+                        </div>
+                        <div class="mt-10 flex items-center text-sm text-black-gray">
+                          <div>50%</div>
+                          <div class="ml-auto">200%</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
+                      <div class="flex-direction flex">
+                        <div>LOGO点击操作</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative">
+                        <Select
+                          placeholder="LOGO点击操作"
+                          class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                          allowClear
+                        >
+                          <Select.Option value="NO_OPERATION">无操作</Select.Option>
+                          <Select.Option value="OPEN_LINK">打开超链接网址</Select.Option>
+                        </Select>
+                      </div>
+                      <div class="mt-20">网址：</div>
+                      <div class="mt-10">
+                        <div class="relative h-115">
+                          <textarea
+                            class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                            placeholder="请输入链接地址"
+                            maxlength="500"
+                          ></textarea>
+                          <div
+                            class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                          >
+                            0/500
+                          </div>
+                        </div>
+                        <div class="mt-20 mb-10">链接打开方式：</div>
+                        <div class="relative">
+                          <Select
+                            placeholder="链接打开方式"
+                            class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                            allowClear
+                          >
+                            <Select.Option value="NEW_WINDOW">新窗口打开</Select.Option>
+                            <Select.Option value="THIS_WINDOW">本窗口打开</Select.Option>
+                            <Select.Option value="POPUP_WINDOW">弹出层打开</Select.Option>
+                          </Select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 757px;
+                    transform: translateY(0px);
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
           <div class="p-10"
             ><button
               @click.stop="savePanoramaInfoClick"
@@ -1024,12 +1264,18 @@
       </div>
     </div>
   </div>
+  <!--素材库组件-->
+  <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
 </template>
 <script lang="ts" setup>
   import { ref, nextTick, h, reactive, defineProps } from 'vue';
+  import MaterialIndex from '../material/index.vue';
+  import { useModal } from '/@/components/Modal';
+  import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
   import { useMessage } from '@/hooks/web/useMessage';
+
   const { createMessage } = useMessage();
   //接受父组件传递的数据
   const props = defineProps(['data']);
@@ -1040,6 +1286,12 @@
   const vrCategoryIdOptions = ref([]);
   //右侧表单显隐控制状态
   const rightFormInfoSwitchStatus = ref(false);
+  const rightFormInfoSwitchTitle = ref('作品信息');
+  const rightFormInfoSwitchType = ref('workInfo');
+  const selectMaterType = ref('');
+
+  // 素材库组件弹窗
+  const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
 
   //所有需要显示高亮色的元素class
   const iconClasss = [
@@ -1055,10 +1307,10 @@
   async function init() {
     console.log('收到数据', props);
     console.log('收到数据', props.data);
-    Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
     retrieveVrCategoryAllApi().then((result) => {
       vrCategoryIdOptions.value = result;
     });
+    Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
   }
   //获取本地图片
   function getImageUrl(url) {
@@ -1123,8 +1375,10 @@
   }
 
   //点击相关按钮 展示|隐藏表单
-  function rightCloseFormInfoSwitchClick() {
+  function rightCloseFormInfoSwitchClick(type: string, title: string) {
     rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
+    rightFormInfoSwitchTitle.value = title;
+    rightFormInfoSwitchType.value = type;
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
@@ -1149,6 +1403,32 @@
   }
 
   /**
+   * 打开素材库
+   */
+  function handleModalMaterial(materialType: string) {
+    selectMaterType.value = materialType;
+    openModalMaterialIndex(true, {
+      data: {
+        queryClassified: 'image',
+        rowSelectType: 'radio',
+      },
+    });
+  }
+
+  /**
+   * 确定选择素材
+   */
+  function handleSelectMateriaSuccess(rowsData) {
+    console.log('选择的数据', rowsData);
+    let thumbnail = rowsData[0].thumbnail;
+    if (selectMaterType.value == 'avatar') {
+      panoramaData.value.vrPanorama.authorAvatar = thumbnail;
+    } else if (selectMaterType.value == 'cover') {
+      panoramaData.value.vrPanorama.coverImage = thumbnail;
+    }
+  }
+
+  /**
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
@@ -1156,6 +1436,12 @@
       return;
     }
     saveBtnFlag.value = true;
+    
+    // panoramaData.value.vrPanoramaSetting = {
+    //   customLogoConfig: {
+    //     logoType: '1',
+    //   }
+    // }
     savePanoramaInfoApi(panoramaData.value)
       .then((data) => {
         if (data.code == 200) {
