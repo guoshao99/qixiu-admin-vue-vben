@@ -1007,6 +1007,7 @@
                     <div class="mt-20">
                       <div class="relative">
                         <Select
+                          v-model:value="customLogoConfig.logoType"
                           placeholder="LOGO类型选择"
                           class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                           allowClear
@@ -1018,7 +1019,10 @@
                       </div>
                     </div>
                   </div>
-                  <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="mb-10 rounded bg-black-#28 p-15"
+                    v-show="customLogoConfig.logoType == 'CUSTOM_LOGO'"
+                  >
                     <div
                       @click.stop="rightOpenOrShrink($event)"
                       class="flex cursor-pointer select-none items-center justify-between"
@@ -1046,11 +1050,15 @@
                       >
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
-                            src="./720漫游编辑-MrGuo_files/d2d2e0ad783a060dc1922cc98b2935b6v5.jpg"
-                            type="2"
+                            v-if="customLogoConfig.cusLogo"
+                            :src="customLogoConfig.cusLogo"
+                            alt="请先添加一张图片"
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
-                            draggable="false"
-                          /><img
+                          />
+                          <span v-else>请先添加一张图片</span>
+                          <img
+                            v-if="customLogoConfig.cusLogo"
+                            @click.stop="handleRemoveCustomLogo"
                             src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAACFJREFUCNdjYMAG+D9gEPz//39AJxg+n2cgm/j/H5PABADXoy0B+IC4TAAAAABJRU5ErkJggg=="
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                           />
@@ -1061,36 +1069,32 @@
                           尺寸不超过：200px
                         </div>
                         <button
+                          @click.stop="handleModalMaterial('customLogo')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           添加图片
                         </button>
                       </div>
                       <div class="mt-20">
-                        <div class="mb-10 flex justify-between"
-                          >缩放比例
-                          <div>50%</div>
-                        </div>
+                        <div class="mb-10 flex justify-between">缩放比例(%)</div>
                         <div class="px-5">
-                          <div class="relative h-15 border-b-4 border-black"
-                            ><img
-                              src="./720漫游编辑-MrGuo_files/s-handler.ab5719fea4ae64264cddc273cf8b7f3b.png"
-                              type="3"
-                              class="Image-bQSkvr hyFyhU absolute cursor-pointer"
-                              alt=""
-                              draggable="false"
-                              style="width: 9px; height: 15px; left: 0%; margin-left: -4px"
+                          <div class="relative flex items-center h-30 w-full">
+                            <InputNumber
+                              :max="200"
+                              :min="50"
+                              :defaultValue="50"
+                              v-model:value="customLogoConfig.scaleRatio"
+                              placeholder="请输入缩放比例"
                             />
                           </div>
-                        </div>
-                        <div class="mt-10 flex items-center text-sm text-black-gray">
-                          <div>50%</div>
-                          <div class="ml-auto">200%</div>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    class="mb-10 rounded bg-black-#28 p-15"
+                    v-show="customLogoConfig.logoType == 'CUSTOM_LOGO'"
+                  >
                     <div
                       @click.stop="rightOpenOrShrink($event)"
                       class="flex cursor-pointer select-none items-center justify-between"
@@ -1115,6 +1119,7 @@
                     <div class="mt-20">
                       <div class="relative">
                         <Select
+                          v-model:value="customLogoConfig.logoClickOperation"
                           placeholder="LOGO点击操作"
                           class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                           allowClear
@@ -1123,30 +1128,38 @@
                           <Select.Option value="OPEN_LINK">打开超链接网址</Select.Option>
                         </Select>
                       </div>
-                      <div class="mt-20">网址：</div>
-                      <div class="mt-10">
+                      <div class="mt-20" v-show="customLogoConfig.logoClickOperation == 'OPEN_LINK'"
+                        >网址：</div
+                      >
+                      <div
+                        class="mt-10"
+                        v-show="customLogoConfig.logoClickOperation == 'OPEN_LINK'"
+                      >
                         <div class="relative h-115">
-                          <textarea
+                          <a-textarea
+                            @change="linkChange"
+                            v-model:value="customLogoConfig.link"
                             class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                             placeholder="请输入链接地址"
-                            maxlength="500"
-                          ></textarea>
+                            :maxlength="500"
+                          />
                           <div
                             class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                           >
-                            0/500
+                            {{ linkLength }}/500
                           </div>
                         </div>
                         <div class="mt-20 mb-10">链接打开方式：</div>
                         <div class="relative">
                           <Select
+                            v-model:value="customLogoConfig.linkOpenType"
                             placeholder="链接打开方式"
                             class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                             allowClear
                           >
                             <Select.Option value="NEW_WINDOW">新窗口打开</Select.Option>
                             <Select.Option value="THIS_WINDOW">本窗口打开</Select.Option>
-                            <Select.Option value="POPUP_WINDOW">弹出层打开</Select.Option>
+                            <!-- <Select.Option value="POPUP_WINDOW">弹出层打开</Select.Option> -->
                           </Select>
                         </div>
                       </div>
@@ -1271,7 +1284,16 @@
   import { ref, nextTick, h, reactive, defineProps } from 'vue';
   import MaterialIndex from '../material/index.vue';
   import { useModal } from '/@/components/Modal';
-  import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
+  import {
+    Tooltip,
+    Select,
+    Modal,
+    Input,
+    Popover,
+    Image,
+    InputNumber,
+    Textarea,
+  } from 'ant-design-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
   import { useMessage } from '@/hooks/web/useMessage';
@@ -1282,6 +1304,8 @@
   const emit = defineEmits(['success']);
   let saveBtnFlag = ref(false);
   const panoramaData = ref({});
+  //副本数据,修改数据不保存时起作用
+  const panoramaDataCopy = ref({});
 
   const vrCategoryIdOptions = ref([]);
   //右侧表单显隐控制状态
@@ -1289,7 +1313,9 @@
   const rightFormInfoSwitchTitle = ref('作品信息');
   const rightFormInfoSwitchType = ref('workInfo');
   const selectMaterType = ref('');
-
+  //自定义logo对象
+  let customLogoConfig = reactive({});
+  let linkLength = ref(0);
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
 
@@ -1311,7 +1337,21 @@
       vrCategoryIdOptions.value = result;
     });
     Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
+    customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
+    Object.assign(panoramaDataCopy.value, JSON.parse(JSON.stringify(props.data)));
   }
+
+  /**
+   * 重新初始化数据
+   */
+  function initCopyData() {
+    //副本数据赋值到原始数据
+    //let copyData = { ...panoramaDataCopy.value };
+    //panoramaData.value = copyData;
+    panoramaData.value = Object.assign({}, panoramaDataCopy.value);
+    customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
+  }
+
   //获取本地图片
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
@@ -1379,6 +1419,7 @@
     rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
     rightFormInfoSwitchTitle.value = title;
     rightFormInfoSwitchType.value = type;
+    initCopyData();
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
@@ -1425,8 +1466,38 @@
       panoramaData.value.vrPanorama.authorAvatar = thumbnail;
     } else if (selectMaterType.value == 'cover') {
       panoramaData.value.vrPanorama.coverImage = thumbnail;
+    } else if (selectMaterType.value == 'customLogo') {
+      customLogoConfig.cusLogo = thumbnail;
     }
   }
+
+  //自定义logo begin
+  function handleRemoveCustomLogo() {
+    customLogoConfig.cusLogo = null;
+  }
+  function linkChange(e) {
+    linkLength.value = e.target.value.length;
+  }
+  function validateCustomLogo() {
+    if (customLogoConfig.logoType == 'CUSTOM_LOGO') {
+      if (!customLogoConfig.cusLogo) {
+        createMessage.error('请选择LOGO图片');
+        return false;
+      }
+      if (customLogoConfig.logoClickOperation == 'OPEN_LINK') {
+        if (!customLogoConfig.link) {
+          createMessage.error('请输入链接网址');
+          return false;
+        }
+        if (!/^https?:\/\//.test(customLogoConfig.link)) {
+          createMessage.error('网址输入有误');
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+  //自定义logo end
 
   /**
    * 全景-保存编辑
@@ -1435,13 +1506,10 @@
     if (saveBtnFlag.value) {
       return;
     }
+    if (!validateCustomLogo()) {
+      return;
+    }
     saveBtnFlag.value = true;
-    
-    // panoramaData.value.vrPanoramaSetting = {
-    //   customLogoConfig: {
-    //     logoType: '1',
-    //   }
-    // }
     savePanoramaInfoApi(panoramaData.value)
       .then((data) => {
         if (data.code == 200) {
