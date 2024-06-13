@@ -19,8 +19,8 @@
           class="flex items-center justify-center rounded outline-none focus:outline-none mx-20 text-white bg-blue hover:bg-blue-active h-35 text-base"
           >新增分类</button
         >
-        <div class="border-r pl-20 category-div" style="width: 220px">
-          <div class="border-b pt-20 pb-20 pr-20">
+        <div class="pl-20 category-div" style="width: 220px">
+          <div class="pt-20 pb-20 pr-20">
             <div
               @click.stop="handleCategoryClick(-1)"
               :class="categoryIndex == -1 ? 'bg-blue text-white' : ''"
@@ -274,5 +274,5 @@
   }
 </script>
 <style scoped>
-  @import '@/views/pano/VrPanorama/pano-design.scss';
+  @import './index.scss';
 </style>

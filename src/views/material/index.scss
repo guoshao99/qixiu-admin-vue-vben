@@ -1,0 +1,159 @@
+
+// 素材库容器
+.container {
+    display: flex;
+    min-height: 700px;
+    max-height: 700px;
+}
+
+.category-div {
+    height: 70%; /* 假设父容器高度为100% */
+    overflow-y: auto; /* 添加垂直滚动条 */
+}
+.right-pane {
+    flex: 1;
+}
+
+.flex {
+    display: flex
+}
+
+.items-center {
+    align-items: center
+}
+
+.justify-center {
+    justify-content: center
+}
+
+.rounded {
+    border-radius: 5px
+}
+
+.outline-none {
+    outline: 2px solid transparent;
+    outline-offset: 2px
+}
+
+.focus\:outline-none:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px
+}
+
+.mx-20 {
+    margin-left: 20px;
+    margin-right: 20px
+}
+
+.text-white {
+    --tw-text-opacity: 1;
+    color: rgba(255, 255, 255, var(--tw-text-opacity))
+}
+
+.bg-blue {
+    --tw-bg-opacity: 1;
+    background-color: rgba(40, 110, 250, var(--tw-bg-opacity))
+}
+
+.hover\:bg-blue-active:hover {
+    --tw-bg-opacity: 1;
+    background-color: rgba(0, 85, 255, var(--tw-bg-opacity))
+}
+
+.h-35 {
+    height: 35px
+}
+
+.h-40 {
+    height: 40px
+}
+
+.cursor-pointer {
+    cursor: pointer
+}
+
+.text-base {
+    font-size: 14px;
+    line-height: 20px
+}
+
+.pl-20 {
+    padding-left: 20px
+}
+
+.pt-20 {
+    padding-top: 20px
+}
+
+.pb-20 {
+    padding-bottom: 20px
+}
+
+.pr-20 {
+    padding-right: 20px
+}
+
+.px-10 {
+    padding-left: 10px;
+    padding-right: 10px
+}
+
+.bFdKfA {
+    width: 16px;
+    height: 16px;
+}
+
+.ml-auto {
+    margin-left: auto
+}
+
+.mr-15 {
+    margin-right: 15px
+}
+
+.ml-15 {
+    margin-left: 15px
+}
+
+.gCyZNG{
+    height: 200px;
+}
+
+.h-full {
+    height: 100%
+}
+
+.relative {
+    position: relative
+}
+
+.w-full {
+    width: 100%
+}
+
+.group-input{
+    margin: 10%;
+}
+
+.h-full {
+    height: 100%
+}
+
+.pl-10 {
+    padding-left: 10px
+}
+
+.ring-2 {
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)
+}
+
+.ring-blue {
+    --tw-ring-opacity: 1;
+    --tw-ring-color: rgba(40, 110, 250, var(--tw-ring-opacity))
+}
+
+.text-black {
+    --tw-text-opacity: 1;
+    color: rgba(26, 26, 26, var(--tw-text-opacity))
+}
