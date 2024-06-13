@@ -1433,7 +1433,7 @@
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import VrUpdatePanoinfo from './update-panoinfo.vue';
   import GlobalSettings from './globalSettings.vue';
-  import MaterialIndex from '../material/index.vue';
+  import MaterialIndex from '@/views/material/index.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
   import {
     retrieveVrPanoramaInfoApi,

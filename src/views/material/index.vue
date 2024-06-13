@@ -110,7 +110,7 @@
   import { ref, h, reactive } from 'vue';
   import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import { Modal, Input, Image } from 'ant-design-vue';
-  import { columnsMate, queryFormSchemaMate } from '../../oss/OssFileInfo/data.ts';
+  import { columnsMate, queryFormSchemaMate } from '@/views/oss/OssFileInfo/data.ts';
   import { BasicTable, useTable } from '@/components/Table';
   import { UploadFile } from '@/components/Upload';
   import { uploadApi } from '@/api/sys/upload';
@@ -274,5 +274,5 @@
   }
 </script>
 <style scoped>
-  @import '../VrPanorama/pano-design.scss';
+  @import '@/views/pano/VrPanorama/pano-design.scss';
 </style>

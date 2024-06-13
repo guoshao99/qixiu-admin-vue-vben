@@ -1289,7 +1289,7 @@
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU h-40 w-40"
-                            src="./720漫游编辑-MrGuo_files/remark.9eea3e8b2e8f15a8402085c0a12e3bda.png"
+                            :src="panoramaData.vrPanoramaSetting.introductionLogo"
                         /></div>
                       </div>
                       <div
@@ -1299,6 +1299,7 @@
                           >建议尺寸：80 X 80
                         </div>
                         <button
+                          @click="handleModalMaterial('cover')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
@@ -1341,18 +1342,16 @@
                           un-checked-children="关"
                         />
                       </div>
-                      <div class="mt-20 flex items-center justify-between"
+                      <!-- <div class="mt-20 flex items-center justify-between"
                         >注：VR模式
                         <Switch
-                          :class="
-                            panoramaData.vrPanoramaSetting.vrModeSwitch ? 'switch-blue' : ''
-                          "
+                          :class="panoramaData.vrPanoramaSetting.vrModeSwitch ? 'switch-blue' : ''"
                           v-model:checked="panoramaData.vrPanoramaSetting.vrModeSwitch"
                           checked-children="开"
                           un-checked-children="关"
                         />
-                      </div>
-                      <div class="mt-20 flex items-center justify-between">
+                      </div> -->
+                      <!-- <div class="mt-20 flex items-center justify-between">
                         视角切换选择
                         <Switch
                           :class="
@@ -1362,11 +1361,11 @@
                           checked-children="开"
                           un-checked-children="关"
                         />
-                      </div>
-                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                      </div> -->
+                      <!-- <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
                         开启后场景放到最大时会有回弹效果
-                      </div>
-                      <div class="mt-20 flex items-center justify-between">
+                      </div> -->
+                      <!-- <div class="mt-20 flex items-center justify-between">
                         <div
                           >手机横屏播放<span class="Tip-wfKVt cLnSgJ ml-5 text-sm text-black-gray"
                             >(仅手机端有效）</span
@@ -1380,10 +1379,10 @@
                           checked-children="开"
                           un-checked-children="关"
                         />
-                      </div>
-                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                      </div> -->
+                      <!-- <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
                         开启后手机端打开作品时会引导用户横屏观看作品，非横屏无法观看
-                      </div>
+                      </div> -->
                     </div>
                   </div>
                   <!-- <div class="mb-10 rounded bg-black-#28 p-15">
@@ -1616,7 +1615,7 @@
 </template>
 <script lang="ts" setup>
   import { ref, nextTick, h, reactive, defineProps } from 'vue';
-  import MaterialIndex from '../material/index.vue';
+  import MaterialIndex from '@/views/material/index.vue';
   import { useModal } from '/@/components/Modal';
   import {
     Tooltip,

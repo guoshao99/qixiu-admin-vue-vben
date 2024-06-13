@@ -72,7 +72,7 @@
   import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import type { Rule } from 'ant-design-vue/es/form';
   import { Form, FormItem, Image } from 'ant-design-vue';
-  import MaterialIndex from '../material/index.vue';
+  import MaterialIndex from '@/views/material/index.vue';
   import { useMessage } from '@/hooks/web/useMessage';
 
   defineComponent({

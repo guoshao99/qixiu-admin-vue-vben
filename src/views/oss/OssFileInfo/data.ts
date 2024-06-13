@@ -235,8 +235,29 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
   {
     field: 'fileCategoryId',
     label: '文件分类',
-    required: false,
+    required: true,
     component: 'Select',
+    componentProps: {},
+  },
+  {
+    field: 'classified',
+    label: '文件类别',
+    required: true,
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '图标', value: 'icon' },
+        { label: '图片', value: 'image' },
+        { label: '全景图', value: 'panorama' },
+        { label: '音频', value: 'mp3' },
+      ],
+    },
+  },
+  {
+    field: 'originalFilename',
+    label: '原文件名称',
+    required: true,
+    component: 'Input',
     componentProps: {},
   },
 ];
