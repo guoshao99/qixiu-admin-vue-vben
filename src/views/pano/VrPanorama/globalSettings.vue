@@ -35,7 +35,7 @@
           <div class="mt-20">
             <button
               @click.stop="rightCloseFormInfoSwitchClick('workInfo', '作品信息')"
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               作品信息
               <div class="flex-direction ml-auto flex">
@@ -80,7 +80,7 @@
           </div>
           <div class="mt-20">
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               页面加载样式<img
                 :src="getImageUrl('vip.png')"
@@ -105,7 +105,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               开场封面<img
                 :src="getImageUrl('vip.png')"
@@ -130,7 +130,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               开场沙盘<img
                 :src="getImageUrl('vip.png')"
@@ -155,7 +155,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               开场动画
               <div class="flex-direction ml-auto flex">
@@ -176,7 +176,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               开场提示
               <div class="flex-direction ml-auto flex">
@@ -223,7 +223,7 @@
           <div class="mt-20">
             <button
               @click.stop="rightCloseFormInfoSwitchClick('customLogo', '自定义LOGO')"
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               自定义LOGO<img
                 :src="getImageUrl('vip.png')"
@@ -248,7 +248,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               场景选择
               <div class="flex-direction ml-auto flex">
@@ -270,7 +270,7 @@
             </button>
             <button
               @click.stop="rightCloseFormInfoSwitchClick('globalSwitch', '全局开关')"
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               全局开关
               <div class="flex-direction ml-auto flex">
@@ -291,7 +291,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               互动功能
               <div class="flex-direction ml-auto flex">
@@ -312,7 +312,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               搜索设置<img
                 :src="getImageUrl('vip.png')"
@@ -337,7 +337,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               界面语言<img
                 :src="getImageUrl('vip.png')"
@@ -362,7 +362,7 @@
               </div>
             </button>
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               界面配色<img
                 :src="getImageUrl('vip.png')"
@@ -412,7 +412,7 @@
           </div>
           <div class="mt-20">
             <button
-              class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               付费观看设置<img
                 :src="getImageUrl('vip.png')"
@@ -472,7 +472,7 @@
           <div class="mt-20">
             <div class="relative">
               <button
-                class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                class="fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                 id="downshift-5-toggle-button"
                 aria-haspopup="listbox"
                 aria-expanded="false"
@@ -637,7 +637,7 @@
                           建议尺寸：256x256</div
                         ><button
                           @click="handleModalMaterial('avatar')"
-                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置头像</button
                         >
                       </div>
@@ -680,7 +680,7 @@
                           建议尺寸：512x512</div
                         ><button
                           @click="handleModalMaterial('cover')"
-                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置封面</button
                         >
                       </div>
@@ -1071,7 +1071,7 @@
                         </div>
                         <button
                           @click.stop="handleModalMaterial('customLogo')"
-                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           添加图片
                         </button>
@@ -1290,7 +1290,12 @@
                           <img
                             class="Image-bQSkvr hyFyhU h-40 w-40"
                             :src="panoramaData.vrPanoramaSetting.introductionLogo"
-                        /></div>
+                          />
+                          <img
+                            class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
+                            :src="getImageUrl('rest.png')"
+                          />
+                        </div>
                       </div>
                       <div
                         v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
@@ -1299,8 +1304,8 @@
                           >建议尺寸：80 X 80
                         </div>
                         <button
-                          @click="handleModalMaterial('cover')"
-                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          @click="handleModalMaterial('jianjieIcon', 'icon')"
+                          class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
                         </button>
@@ -1407,7 +1412,7 @@
                     <div class="mt-20">
                       <div class="relative">
                         <button
-                          class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                          class="fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
                           id="downshift-308-toggle-button"
                           aria-haspopup="listbox"
                           aria-expanded="false"
@@ -1551,11 +1556,11 @@
           <div class="p-10"
             ><button
               @click.stop="savePanoramaInfoClick"
-              class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+              class="fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
               >保存设置</button
             ><button
               @click.stop="rightCloseFormInfoSwitchClick"
-              class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+              class="fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
               >取消设置</button
             >
           </div>
@@ -1766,11 +1771,11 @@
   /**
    * 打开素材库
    */
-  function handleModalMaterial(materialType: string) {
+  function handleModalMaterial(materialType: string, classified: string) {
     selectMaterType.value = materialType;
     openModalMaterialIndex(true, {
       data: {
-        queryClassified: 'image',
+        queryClassified: classified || 'image',
         rowSelectType: 'radio',
       },
     });

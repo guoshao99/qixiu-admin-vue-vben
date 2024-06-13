@@ -129,7 +129,7 @@
     if (url.startsWith('http') || url.startsWith('https')) {
       return url;
     }
-    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
+    const path = new URL(`../../assets/images/pano/design/${url}`, import.meta.url);
     return path.href;
   }
 
