@@ -269,6 +269,7 @@
               </div>
             </button>
             <button
+              @click.stop="rightCloseFormInfoSwitchClick('globalSwitch', '全局开关')"
               class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               全局开关
@@ -1215,6 +1216,339 @@
             </div>
           </div>
 
+          <!--全局开关设置-->
+          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'globalSwitch'">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <div class="p-10">
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>信息展示</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="mt-20 flex items-center justify-between"
+                        >创作者昵称
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.showCreatorNickname ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.showCreatorNickname"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div class="mt-20 flex items-center justify-between"
+                        >作品访问数
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.pageViewSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.pageViewSwitch"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div class="mt-20 flex items-center justify-between"
+                        >作品简介
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.introductionSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.introductionSwitch"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div
+                        v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
+                        class="relative w-full bg-black text-black-gray text-sm border border-dark rounded mt-20 h-70"
+                      >
+                        <div class="absolute inset-3 flex items-center justify-center">
+                          <img
+                            class="Image-bQSkvr hyFyhU h-40 w-40"
+                            src="./720漫游编辑-MrGuo_files/remark.9eea3e8b2e8f15a8402085c0a12e3bda.png"
+                        /></div>
+                      </div>
+                      <div
+                        v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
+                        class="mt-20 flex items-center justify-between">
+                        <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
+                          >建议尺寸：80 X 80
+                        </div>
+                        <button
+                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                        >
+                          编辑图标
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>辅助功能设置</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="mt-20 flex items-center justify-between">
+                        <div
+                          >全屏<span class="Tip-wfKVt cLnSgJ ml-5 text-sm text-black-gray"
+                            >(仅PC和安卓端有效）</span
+                          >
+                        </div>
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.fullScreenSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.fullScreenSwitch"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div class="mt-20 flex items-center justify-between"
+                        >注：VR模式
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.vrModeSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.vrModeSwitch"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div class="mt-20 flex items-center justify-between">
+                        视角切换选择
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.viewpointSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.viewpointSwitch"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                        开启后场景放到最大时会有回弹效果
+                      </div>
+                      <div class="mt-20 flex items-center justify-between">
+                        <div
+                          >手机横屏播放<span class="Tip-wfKVt cLnSgJ ml-5 text-sm text-black-gray"
+                            >(仅手机端有效）</span
+                          >
+                        </div>
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.showLandscapeScreen ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.showLandscapeScreen"
+                          checked-children="开"
+                          un-checked-children="关"
+                        />
+                      </div>
+                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                        开启后手机端打开作品时会引导用户横屏观看作品，非横屏无法观看
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>PC端操作模式设置</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative">
+                        <button
+                          class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                          id="downshift-308-toggle-button"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                          aria-labelledby="downshift-308-label downshift-308-toggle-button"
+                        >
+                          <div class="flex truncate">正向拖拽观看</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
+                          >
+                            <path
+                              d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
+                              fill-rule="evenodd"
+                              fill="#909090"
+                            />
+                          </svg>
+                        </button>
+                        <div
+                          class="absolute z-30 mt-5 w-full select-none overflow-hidden rounded bg-white text-black focus:outline-none top-35"
+                          id="downshift-308-menu"
+                          role="listbox"
+                          aria-labelledby="downshift-308-label"
+                          tabindex="-1"
+                        ></div>
+                      </div>
+                    </div>
+                  </div> -->
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>页面背景</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="mt-20">
+                        <div class="mb-10 flex items-center">
+                          <div>背景颜色：</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
+                          >
+                            <defs>
+                              <path
+                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
+                                id="reset_svg__a"
+                              />
+                            </defs>
+                            <g fill="none" fill-rule="evenodd">
+                              <mask id="reset_svg__b" fill="#fff">
+                                <use xlink:href="#reset_svg__a" />
+                              </mask>
+                              <use fill="#FFF" xlink:href="#reset_svg__a" />
+                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="relative">
+                          <div
+                            class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                          >
+                            <div
+                              class="h-16 w-16"
+                              style="background-color: rgb(204, 154, 154)"
+                            ></div>
+                            <div class="ml-10">#cc9a9a</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="Tip-wfKVt cLnSgJ mt-10 text-orange text-sm text-black-gray">
+                        注：对于高清矩阵场景，通过设置页面背景颜色可以更契合高清矩阵场景的展示，该设置需保存后刷新页面方可查看效果
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 426px;
+                    transform: translateY(354px);
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
           <div class="p-10"
             ><button
               @click.stop="savePanoramaInfoClick"
@@ -1293,6 +1627,7 @@
     Image,
     InputNumber,
     Textarea,
+    Switch,
   } from 'ant-design-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
@@ -1304,8 +1639,6 @@
   const emit = defineEmits(['success']);
   let saveBtnFlag = ref(false);
   const panoramaData = ref({});
-  //副本数据,修改数据不保存时起作用
-  const panoramaDataCopy = ref({});
 
   const vrCategoryIdOptions = ref([]);
   //右侧表单显隐控制状态
@@ -1337,18 +1670,6 @@
       vrCategoryIdOptions.value = result;
     });
     Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
-    customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
-    Object.assign(panoramaDataCopy.value, JSON.parse(JSON.stringify(props.data)));
-  }
-
-  /**
-   * 重新初始化数据
-   */
-  function initCopyData() {
-    //副本数据赋值到原始数据
-    //let copyData = { ...panoramaDataCopy.value };
-    //panoramaData.value = copyData;
-    panoramaData.value = Object.assign({}, panoramaDataCopy.value);
     customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
   }
 
@@ -1419,7 +1740,7 @@
     rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
     rightFormInfoSwitchTitle.value = title;
     rightFormInfoSwitchType.value = type;
-    initCopyData();
+    init();
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
