@@ -132,31 +132,6 @@
             <button
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
-              开场沙盘<img
-                :src="getImageUrl('vip.png')"
-                alt=""
-                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
-              />
-              <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">未设置</div>
-                <svg
-                  width="16"
-                  height="16"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
-                  viewBox="0 0 1024 1024"
-                >
-                  <defs />
-                  <path
-                    fill="#909090"
-                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
-                  />
-                </svg>
-              </div>
-            </button>
-            <button
-              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
-            >
               开场动画
               <div class="flex-direction ml-auto flex">
                 <div class="mr-5 text-black-gray">开启</div>
@@ -248,6 +223,7 @@
               </div>
             </button>
             <button
+              @click.stop="rightCloseFormInfoSwitchClick('sceneSelect', '场景选择')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               场景选择
@@ -297,56 +273,6 @@
               互动功能
               <div class="flex-direction ml-auto flex">
                 <div class="mr-5 text-black-gray">3开0关</div>
-                <svg
-                  width="16"
-                  height="16"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
-                  viewBox="0 0 1024 1024"
-                >
-                  <defs />
-                  <path
-                    fill="#909090"
-                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
-                  />
-                </svg>
-              </div>
-            </button>
-            <button
-              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
-            >
-              搜索设置<img
-                :src="getImageUrl('vip.png')"
-                alt=""
-                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
-              />
-              <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">关闭</div>
-                <svg
-                  width="16"
-                  height="16"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv -rotate-90 transform"
-                  viewBox="0 0 1024 1024"
-                >
-                  <defs />
-                  <path
-                    fill="#909090"
-                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
-                  />
-                </svg>
-              </div>
-            </button>
-            <button
-              class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
-            >
-              界面语言<img
-                :src="getImageUrl('vip.png')"
-                alt=""
-                class="mx-5 h-16 w-16 flex-shrink-0 self-center"
-              />
-              <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">中文</div>
                 <svg
                   width="16"
                   height="16"
@@ -500,7 +426,7 @@
 
         <!-- 基础信息表单 benig-->
         <div
-          v-if="rightFormInfoSwitchStatus"
+          v-show="rightFormInfoSwitchStatus"
           class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
         >
           <div class="flex h-50 items-center px-10">
@@ -573,7 +499,7 @@
             </svg>
           </div>
           <!--基本信息-->
-          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'workInfo'">
+          <div class="flex-grow" v-show="rightFormInfoSwitchType == 'workInfo'">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
               <div
                 style="
@@ -628,16 +554,14 @@
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
-                            
                             :src="panoramaData.vrPanorama.authorAvatar"
-                            
                         /></div>
                       </div>
                       <div class="mt-10 flex items-center justify-between">
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                           建议尺寸：256x256</div
                         ><button
-                          @click="handleModalMaterial('avatar', 'USER')"
+                          @click="handleModalMaterial('avatar', 'ALL')"
                           class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置头像</button
                         >
@@ -672,14 +596,13 @@
                           <img
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
                             :src="panoramaData.vrPanorama.coverImage"
-                            
                         /></div>
                       </div>
                       <div class="mt-10 flex items-center justify-between">
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                           建议尺寸：512x512</div
                         ><button
-                          @click="handleModalMaterial('cover', 'USER')"
+                          @click="handleModalMaterial('cover', 'ALL')"
                           class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置封面</button
                         >
@@ -971,7 +894,7 @@
           </div>
 
           <!--自定义LOGO-->
-          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'customLogo'">
+          <div class="flex-grow" v-show="rightFormInfoSwitchType == 'customLogo'">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
               <div
                 style="
@@ -1070,7 +993,7 @@
                           尺寸不超过：200px
                         </div>
                         <button
-                          @click.stop="handleModalMaterial('customLogo', 'USER')"
+                          @click.stop="handleModalMaterial('customLogo', 'ALL')"
                           class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           添加图片
@@ -1217,7 +1140,7 @@
           </div>
 
           <!--全局开关设置-->
-          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'globalSwitch'">
+          <div class="flex-grow" v-show="rightFormInfoSwitchType == 'globalSwitch'">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
               <div
                 style="
@@ -1302,28 +1225,17 @@
                         </div>
                       </div>
                       <div
-                        v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
+                        v-show="panoramaData.vrPanoramaSetting.introductionSwitch"
                         class="mt-20 flex items-center justify-between"
                       >
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
                           >建议尺寸：80 X 80
                         </div>
-                      </div>
-                      <div
-                        v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
-                        class="mt-20 flex justify-between"
-                      >
                         <button
-                          @click="handleModalMaterial('jianjieIcon', 'SYSTEM')"
-                          class="ml-60 rounded focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          @click="handleModalMaterial('jianjieIcon', 'ALL')"
+                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
-                          系统图标
-                        </button>
-                        <button
-                          @click="handleModalMaterial('jianjieIcon', 'USER')"
-                          class="rounded focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
-                        >
-                          自定义图标
+                          编辑图标
                         </button>
                       </div>
                     </div>
@@ -1366,16 +1278,16 @@
                           :un-checked-children="unCheckedChildren"
                         />
                       </div>
-                      <!-- <div class="mt-20 flex items-center justify-between"
-                        >注：VR模式
+                      <div class="mt-20 flex items-center justify-between"
+                        >VR模式
                         <Switch
                           :class="panoramaData.vrPanoramaSetting.vrModeSwitch ? 'switch-blue' : ''"
                           v-model:checked="panoramaData.vrPanoramaSetting.vrModeSwitch"
                           :checked-children="checkedChildren"
                           :un-checked-children="unCheckedChildren"
                         />
-                      </div> -->
-                      <!-- <div class="mt-20 flex items-center justify-between">
+                      </div>
+                      <div class="mt-20 flex items-center justify-between">
                         视角切换选择
                         <Switch
                           :class="
@@ -1385,7 +1297,7 @@
                           :checked-children="checkedChildren"
                           :un-checked-children="unCheckedChildren"
                         />
-                      </div> -->
+                      </div>
                       <!-- <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
                         开启后场景放到最大时会有回弹效果
                       </div> -->
@@ -1487,26 +1399,6 @@
                       <div class="mt-20">
                         <div class="mb-10 flex items-center">
                           <div>背景颜色：</div>
-                          <!-- <svg
-                            width="16"
-                            height="16"
-                            xmlns:xlink="http://www.w3.org/1999/xlink"
-                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
-                          >
-                            <defs>
-                              <path
-                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
-                                id="reset_svg__a"
-                              />
-                            </defs>
-                            <g fill="none" fill-rule="evenodd">
-                              <mask id="reset_svg__b" fill="#fff">
-                                <use xlink:href="#reset_svg__a" />
-                              </mask>
-                              <use fill="#FFF" xlink:href="#reset_svg__a" />
-                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
-                            </g>
-                          </svg> -->
                         </div>
                         <div class="relative">
                           <div
@@ -1576,7 +1468,7 @@
           </div>
 
           <!--互动功能-->
-          <div class="flex-grow" v-if="rightFormInfoSwitchType == 'interaction'">
+          <div class="flex-grow" v-show="rightFormInfoSwitchType == 'interaction'">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
               <div
                 style="
@@ -1629,6 +1521,7 @@
                             class="Image-bQSkvr hyFyhU h-40 w-40"
                             :src="panoramaData.vrPanoramaSetting.shareLogo"
                           /><img
+                            @click.stop="restDefaultLogoData('SHARE')"
                             :src="getImageUrl('rest.png')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                           />
@@ -1693,10 +1586,11 @@
                             :src="panoramaData.vrPanoramaSetting.likeLogo"
                           />
                           <img
+                            @click.stop="restDefaultLogoData('LIKE')"
                             :src="getImageUrl('rest.png')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                           />
-                      </div>
+                        </div>
                       </div>
                       <div
                         v-show="panoramaData.vrPanoramaSetting.likeSwitch"
@@ -1706,7 +1600,7 @@
                           >建议尺寸：80 X 80
                         </div>
                         <button
-                          @click="handleModalMaterial('likeIcon', 'USER')"
+                          @click="handleModalMaterial('likeLogo', 'ALL')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
@@ -1754,12 +1648,13 @@
                           <img
                             class="Image-bQSkvr hyFyhU h-40 w-40"
                             :src="panoramaData.vrPanoramaSetting.messageLogo"
-                        />
-                        <img
+                          />
+                          <img
+                            @click.stop="restDefaultLogoData('MESSAGE')"
                             :src="getImageUrl('rest.png')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                           />
-                      </div>
+                        </div>
                       </div>
                       <div
                         v-show="panoramaData.vrPanoramaSetting.messageSwitch"
@@ -1769,7 +1664,7 @@
                           >建议尺寸：80 X 80
                         </div>
                         <button
-                          @click="handleModalMaterial('messageIcon', 'USER')"
+                          @click="handleModalMaterial('messageLogo', 'ALL')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
@@ -1847,6 +1742,195 @@
                     border-radius: inherit;
                     background-color: rgba(0, 0, 0, 0.2);
                     height: 675px;
+                    transform: translateY(0px);
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!--场景设置-->
+          <div class="flex-grow" v-show="rightFormInfoSwitchType == 'sceneSelect'">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <div class="p-10">
+                  <div
+                    class="mb-10 flex h-50 items-center justify-between rounded bg-black-#28 px-10"
+                  >
+                    <div>启用功能</div>
+                    <Switch
+                      :class="
+                        panoramaData.vrPanoramaSetting.sceneSelectionSwitch ? 'switch-blue' : ''
+                      "
+                      v-model:checked="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
+                      :checked-children="checkedChildren"
+                      :un-checked-children="unCheckedChildren"
+                    />
+                  </div>
+                  <div
+                    v-show="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
+                    class="mb-10 rounded bg-black-#28 p-15">
+                    <div 
+                    @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>图标设置</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div
+                        class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-70"
+                      >
+                        <div class="absolute inset-3 flex items-center justify-center">
+                          <img
+                            :src="
+                              panoramaData.vrPanoramaSetting.sceneSelectionLogo ||
+                              getImageUrl('scene.png')
+                            "
+                            class="Image-bQSkvr hyFyhU max-h-full max-w-full"
+                          /><img
+                            @click.stop="restDefaultLogoData('SCENE')"
+                            :src="getImageUrl('rest.png')"
+                            class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
+                          />
+                        </div>
+                      </div>
+                      <div class="mt-20 flex items-center justify-between">
+                        <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
+                          >建议尺寸：80 X 80
+                        </div>
+                        <button
+                          @click="handleModalMaterial('sceneSelectionLogo', 'ALL')"
+                          class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                        >
+                          编辑图标
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div 
+                    v-show="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
+                    class="mb-10 rounded bg-black-#28 p-15">
+                    <div 
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>场景设置</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="mt-20">
+                        <div class="flex">
+                          <div>初始场景</div>
+                          <div
+                            class="Tip-wfKVt cLnSgJ ml-5 self-end text-sm text-sm text-black-gray"
+                          >
+                            打开作品时，默认展示的场景
+                          </div>
+                        </div>
+                        <div
+                          class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-70 mt-10"
+                        >
+                          <div class="absolute inset-3 flex items-center justify-center">
+                            <img
+                              class="Image-bQSkvr hyFyhU h-50 w-50"
+                              size="50"
+                              src="./720漫游编辑-MrGuo_files/thumb(2).jpg"
+                              type="1"
+                              draggable="false"
+                            />
+                            <div class="ml-10 flex flex-col items-start">
+                              <div class="w-140 truncate"> 6a744e7e1e860e56d876be9e61e928d2 </div>
+                              <div class="mt-5 flex items-center">
+                                <button
+                                  class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                                >
+                                  选择场景
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div> -->
+                </div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 712px;
                     transform: translateY(0px);
                   "
                 ></div>
@@ -1938,7 +2022,6 @@
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
   import { listAllVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { useMessage } from '@/hooks/web/useMessage';
-  import { ConsoleSqlOutlined } from '@ant-design/icons-vue';
 
   const { createMessage } = useMessage();
   //接受父组件传递的数据
@@ -2135,6 +2218,22 @@
       if (logoType === 'INTRODUCE') {
         panoramaData.value.vrPanoramaSetting.introductionLogo = vrDefaultLogos[dataIndex].logoUrl;
       }
+
+      if (logoType === 'SHARE') {
+        panoramaData.value.vrPanoramaSetting.shareLogo = vrDefaultLogos[dataIndex].logoUrl;
+      }
+
+      if (logoType === 'LIKE') {
+        panoramaData.value.vrPanoramaSetting.likeLogo = vrDefaultLogos[dataIndex].logoUrl;
+      }
+
+      if (logoType === 'MESSAGE') {
+        panoramaData.value.vrPanoramaSetting.messageLogo = vrDefaultLogos[dataIndex].logoUrl;
+      }
+
+      if (logoType === 'SCENE') {
+        panoramaData.value.vrPanoramaSetting.sceneSelectionLogo = vrDefaultLogos[dataIndex].logoUrl;
+      }
     }
   }
 
@@ -2165,6 +2264,14 @@
       customLogoConfig.cusLogo = thumbnail;
     } else if (selectMaterType.value == 'jianjieIcon') {
       panoramaData.value.vrPanoramaSetting.introductionLogo = thumbnail;
+    } else if (selectMaterType.value == 'shareLogo') {
+      panoramaData.value.vrPanoramaSetting.shareLogo = thumbnail;
+    } else if (selectMaterType.value == 'likeLogo') {
+      panoramaData.value.vrPanoramaSetting.likeLogo = thumbnail;
+    } else if (selectMaterType.value == 'messageLogo') {
+      panoramaData.value.vrPanoramaSetting.messageLogo = thumbnail;
+    } else if (selectMaterType.value == 'sceneSelectionLogo') {
+      panoramaData.value.vrPanoramaSetting.sceneSelectionLogo = thumbnail;
     }
   }
 
@@ -2213,6 +2320,7 @@
           createMessage.success('保存成功');
         }
         saveBtnFlag.value = false;
+        rightFormInfoSwitchStatus.value = false;
         emit('success', panoramaData.value);
       })
       .catch(() => {

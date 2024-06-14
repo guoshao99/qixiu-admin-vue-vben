@@ -695,9 +695,14 @@
                     </div>
                   </div>
                   <div class="absolute flex left-10 bottom-0 z-[5000]">
-                    <div class="Theme8CustomButton css-1r5ng6f"
+                    <div 
+                    v-show="panoramaData.vrPanoramaSetting?.sceneSelectionSwitch"
+                    class="Theme8CustomButton css-1r5ng6f"
                       ><img
-                        :src="getImageUrl('scene.png')"
+                        :src="
+                          panoramaData.vrPanoramaSetting?.sceneSelectionLogo ||
+                          getImageUrl('scene.png')
+                        "
                         class="Theme8CustomButtonImgWp"
                         alt=""
                       />
@@ -741,6 +746,7 @@
                   </div>
                   <div class="absolute right-15 top-15 flex flex-col">
                     <div
+                      v-show="panoramaData.vrPanoramaSetting?.fullScreenSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
                       style="
                         background-color: rgba(0, 0, 0, 0.3);
@@ -756,6 +762,7 @@
                       </svg>
                     </div>
                     <div
+                      v-show="panoramaData.vrPanoramaSetting?.vrModeSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
                       style="
                         background-color: rgba(0, 0, 0, 0.3);
@@ -771,6 +778,7 @@
                       </svg>
                     </div>
                     <div
+                      v-show="panoramaData.vrPanoramaSetting?.viewpointSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
                       style="
                         background-color: rgba(0, 0, 0, 0.3);
@@ -800,31 +808,35 @@
                       />
                       <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">简介</div>
                     </div>
-                    <div class="ml-30 flex flex-col items-center"
+                    <div 
+                      v-show="panoramaData.vrPanoramaSetting?.shareSwitch"
+                      class="ml-30 flex flex-col items-center"
                       ><img
-                        :src="getImageUrl('share.png')"
-                        type="3"
-                        draggable="false"
+                        :src="panoramaData.vrPanoramaSetting?.shareLogo || getImageUrl('share.png')"
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
                       <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">分享</div>
                     </div>
-                    <div class="ml-30 flex flex-col items-center"
+                    <div 
+                    v-show="panoramaData.vrPanoramaSetting?.likeSwitch"
+                      class="ml-30 flex flex-col items-center"
                       ><img
-                        :src="getImageUrl('dianzan.png')"
-                        type="3"
-                        draggable="false"
+                        :src="
+                          panoramaData.vrPanoramaSetting?.likeLogo || getImageUrl('dianzan.png')
+                        "
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
                       <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">赞</div>
                     </div>
-                    <div class="ml-30 flex flex-col items-center"
+                    <div 
+                    v-show="panoramaData.vrPanoramaSetting?.messageSwitch"
+                    class="ml-30 flex flex-col items-center"
                       ><img
-                        :src="getImageUrl('liuyan.png')"
-                        type="3"
-                        draggable="false"
+                        :src="
+                          panoramaData.vrPanoramaSetting?.messageLogo || getImageUrl('liuyan.png')
+                        "
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
