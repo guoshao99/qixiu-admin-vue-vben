@@ -636,7 +636,7 @@
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                           建议尺寸：256x256</div
                         ><button
-                          @click="handleModalMaterial('avatar')"
+                          @click="handleModalMaterial('avatar', 'USER')"
                           class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置头像</button
                         >
@@ -679,7 +679,7 @@
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                           建议尺寸：512x512</div
                         ><button
-                          @click="handleModalMaterial('cover')"
+                          @click="handleModalMaterial('cover', 'USER')"
                           class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                           >设置封面</button
                         >
@@ -1060,7 +1060,7 @@
                           <img
                             v-if="customLogoConfig.cusLogo"
                             @click.stop="handleRemoveCustomLogo"
-                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgAQMAAABJtOi3AAAABlBMVEUAAAD///+l2Z/dAAAAAXRSTlMAQObYZgAAACFJREFUCNdjYMAG+D9gEPz//39AJxg+n2cgm/j/H5PABADXoy0B+IC4TAAAAABJRU5ErkJggg=="
+                            :src="getImageUrl('remove.png')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                           />
                         </div>
@@ -1070,7 +1070,7 @@
                           尺寸不超过：200px
                         </div>
                         <button
-                          @click.stop="handleModalMaterial('customLogo')"
+                          @click.stop="handleModalMaterial('customLogo', 'USER')"
                           class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           添加图片
@@ -1303,11 +1303,21 @@
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
                           >建议尺寸：80 X 80
                         </div>
+                      </div>
+                      <div
+                        v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
+                        class="mt-20 flex justify-between">
                         <button
-                          @click="handleModalMaterial('jianjieIcon', 'icon')"
-                          class="fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                          @click="handleModalMaterial('jianjieIcon', 'SYSTEM', 'icon')"
+                          class="ml-60 rounded focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
-                          编辑图标
+                          系统图标
+                        </button>
+                        <button
+                          @click="handleModalMaterial('jianjieIcon', 'USER')"
+                          class=" rounded focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                        >
+                          自定义图标
                         </button>
                       </div>
                     </div>
@@ -1771,12 +1781,13 @@
   /**
    * 打开素材库
    */
-  function handleModalMaterial(materialType: string, classified: string) {
+  function handleModalMaterial(materialType: string, categoryType:string, classified: string) {
     selectMaterType.value = materialType;
     openModalMaterialIndex(true, {
       data: {
         queryClassified: classified || 'image',
         rowSelectType: 'radio',
+        categoryType: categoryType || 'USER',
       },
     });
   }
@@ -1793,6 +1804,8 @@
       panoramaData.value.vrPanorama.coverImage = thumbnail;
     } else if (selectMaterType.value == 'customLogo') {
       customLogoConfig.cusLogo = thumbnail;
+    } else if (selectMaterType.value == 'jianjieIcon') {
+      panoramaData.value.vrPanoramaSetting.introductionLogo = thumbnail;
     }
   }
 
