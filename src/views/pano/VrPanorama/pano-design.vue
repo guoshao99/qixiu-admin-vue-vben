@@ -706,12 +706,12 @@
                   </div>
                   <div class="absolute top-20 left-20">
                     <div class="mb-15 flex items-center" style="color: rgb(255, 255, 255)">
-                      <div class="mr-20"
+                      <div v-if="panoramaData.vrPanoramaSetting?.showCreatorNickname" class="mr-20"
                         >创作者：{{
                           panoramaData.vrPanorama ? panoramaData.vrPanorama.author : ''
                         }}</div
                       >
-                      <div
+                      <div v-if="panoramaData.vrPanoramaSetting?.pageViewSwitch"
                         >{{
                           panoramaData.vrPanorama ? panoramaData.vrPanorama.pageView : ''
                         }}人来过</div
@@ -787,11 +787,14 @@
                     </div>
                   </div>
                   <div style="display: flex; position: absolute; right: 20px; bottom: 5px">
-                    <div class="ml-30 flex flex-col items-center"
+                    <div
+                      v-show="panoramaData.vrPanoramaSetting?.introductionSwitch"
+                      class="ml-30 flex flex-col items-center"
                       ><img
-                        :src="getImageUrl('jianjie.png')"
-                        type="3"
-                        draggable="false"
+                        :src="
+                          panoramaData.vrPanoramaSetting?.introductionLogo ||
+                          getImageUrl('jianjie.png')
+                        "
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />

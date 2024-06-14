@@ -8,7 +8,7 @@ import { uploadApi } from '@/api/sys/upload';
 export const columns: BasicColumn[] = [
   {
     title: '类型',
-    dataIndex: 'logoTypy',
+    dataIndex: 'logoType',
     width: 80,
   },
   {
@@ -58,7 +58,7 @@ export const queryFormSchema: FormSchema[] = [
  */
 export const retrieveDetailFormSchema: DescItem[] = [
   {
-    field: 'logoTypy',
+    field: 'logoType',
     label: '类型',
   },
   {
@@ -91,7 +91,7 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     ifShow: false,
   },
   {
-    field: 'logoTypy',
+    field: 'logoType',
     label: '类型',
     required: true,
     component: 'Input',

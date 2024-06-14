@@ -246,7 +246,6 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     component: 'Select',
     componentProps: {
       options: [
-        { label: '图标', value: 'icon' },
         { label: '图片', value: 'image' },
         { label: '全景图', value: 'panorama' },
         { label: '音频', value: 'mp3' },

@@ -1230,7 +1230,9 @@
               >
                 <div class="p-10">
                   <div class="mb-10 rounded bg-black-#28 p-15">
-                    <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between">
                       <div class="flex-direction flex">
                         <div>信息展示</div>
                       </div>
@@ -1292,6 +1294,7 @@
                             :src="panoramaData.vrPanoramaSetting.introductionLogo"
                           />
                           <img
+                            @click.stop="restDefaultLogoData('INTRODUCE')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                             :src="getImageUrl('rest.png')"
                           />
@@ -1308,7 +1311,7 @@
                         v-if="panoramaData.vrPanoramaSetting.introductionSwitch"
                         class="mt-20 flex justify-between">
                         <button
-                          @click="handleModalMaterial('jianjieIcon', 'SYSTEM', 'icon')"
+                          @click="handleModalMaterial('jianjieIcon', 'SYSTEM')"
                           class="ml-60 rounded focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           系统图标
@@ -1323,7 +1326,9 @@
                     </div>
                   </div>
                   <div class="mb-10 rounded bg-black-#28 p-15">
-                    <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between">
                       <div class="flex-direction flex">
                         <div>辅助功能设置</div>
                       </div>
@@ -1453,7 +1458,9 @@
                     </div>
                   </div> -->
                   <div class="mb-10 rounded bg-black-#28 p-15">
-                    <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between">
                       <div class="flex-direction flex">
                         <div>页面背景</div>
                       </div>
@@ -1475,7 +1482,7 @@
                       <div class="mt-20">
                         <div class="mb-10 flex items-center">
                           <div>背景颜色：</div>
-                          <svg
+                          <!-- <svg
                             width="16"
                             height="16"
                             xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1494,7 +1501,7 @@
                               <use fill="#FFF" xlink:href="#reset_svg__a" />
                               <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
                             </g>
-                          </svg>
+                          </svg> -->
                         </div>
                         <div class="relative">
                           <div
@@ -1509,7 +1516,7 @@
                         </div>
                       </div>
                       <div class="Tip-wfKVt cLnSgJ mt-10 text-orange text-sm text-black-gray">
-                        注：对于高清矩阵场景，通过设置页面背景颜色可以更契合高清矩阵场景的展示，该设置需保存后刷新页面方可查看效果
+                        注：提示信息
                       </div>
                     </div>
                   </div>
@@ -1645,7 +1652,9 @@
   } from 'ant-design-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
+  import { listAllVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { useMessage } from '@/hooks/web/useMessage';
+import { ConsoleSqlOutlined } from '@ant-design/icons-vue';
 
   const { createMessage } = useMessage();
   //接受父组件传递的数据
@@ -1663,6 +1672,9 @@
   //自定义logo对象
   let customLogoConfig = reactive({});
   let linkLength = ref(0);
+  //默认图标列表
+  let vrDefaultLogos = reactive([]);
+
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
 
@@ -1683,8 +1695,13 @@
     retrieveVrCategoryAllApi().then((result) => {
       vrCategoryIdOptions.value = result;
     });
+    listAllVrDefaultLogoApi().then((result) => {
+      vrDefaultLogos = result;
+    });
+
     Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
     customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
+    initDefaultLogoData();
   }
 
   //获取本地图片
@@ -1779,13 +1796,38 @@
   }
 
   /**
+   * 初始化数据默认图标
+   */
+  function initDefaultLogoData() {
+    if (!panoramaData.value.vrPanoramaSetting.introductionLogo) {
+      const dataIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'INTRODUCE');
+      if (dataIndex >= 0) {
+        panoramaData.value.vrPanoramaSetting.introductionLogo = vrDefaultLogos[dataIndex].logoUrl;
+      }
+    }
+  }
+
+  /**
+   * 重置图标
+   */
+  function restDefaultLogoData(logoType: string) {
+    const dataIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
+    if (dataIndex >= 0) {
+      //简介logo
+      if (logoType === 'INTRODUCE') {
+        panoramaData.value.vrPanoramaSetting.introductionLogo = vrDefaultLogos[dataIndex].logoUrl;
+      }
+    }
+  }
+
+  /**
    * 打开素材库
    */
-  function handleModalMaterial(materialType: string, categoryType: string, classified: string) {
+  function handleModalMaterial(materialType: string, categoryType: string) {
     selectMaterType.value = materialType;
     openModalMaterialIndex(true, {
       data: {
-        queryClassified: classified || 'image',
+        queryClassified: 'image',
         rowSelectType: 'radio',
         categoryType: categoryType || 'USER',
       },

@@ -18,7 +18,7 @@ export interface VrDefaultLogoInsertOrUpdateForm {
   /**
    * 类型
    */
-  logoTypy: string;
+  logoType: string;
 
   /**
    * 地址

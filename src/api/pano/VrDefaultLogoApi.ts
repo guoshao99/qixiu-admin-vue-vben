@@ -1,5 +1,8 @@
 import { defHttp } from '@/utils/http/axios';
-import { VrDefaultLogoApiResult, VrDefaultLogoInsertOrUpdateForm } from './model/VrDefaultLogoModel';
+import {
+  VrDefaultLogoApiResult,
+  VrDefaultLogoInsertOrUpdateForm,
+} from './model/VrDefaultLogoModel';
 
 enum Api {
   REST = '/api/v1/vr-default-logos',
@@ -62,5 +65,14 @@ export const deleteVrDefaultLogoApi = (ids: string[]) => {
     params: {
       ids: ids,
     },
+  });
+};
+
+/**
+ * 默认logo-全部数据
+ */
+export const listAllVrDefaultLogoApi = () => {
+  return defHttp.get<VrDefaultLogoApiResult>({
+    url: `${Api.REST}/listAll`,
   });
 };
