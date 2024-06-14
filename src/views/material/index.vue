@@ -26,7 +26,7 @@
               @click.stop="handleCategoryClick(-1)"
               :class="categoryIndex == -1 ? 'bg-blue text-white' : ''"
               class="flex h-40 cursor-pointer items-center rounded px-10"
-              >全部<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
+              >全部 <img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
             /></div>
             <div
               @click.stop="handleCategoryClick(index)"
@@ -34,9 +34,20 @@
               :key="index"
               :class="categoryIndex == index ? 'bg-blue text-white' : ''"
               class="flex h-40 cursor-pointer items-center rounded px-10"
-              >{{ item.categoryName
-              }}<img :src="getImageUrl('right_arrow.png')" class="Icon-dCXBMr bFdKfA ml-auto"
-            /></div>
+              >{{ item.categoryName }}
+              <img
+                v-if="
+                  categoryType === 'ALL' && item.categoryType === 'SYSTEM' && categoryIndex == index
+                "
+                :src="getImageUrl('right_arrow_green.png')"
+                class="Icon-dCXBMr bFdKfA ml-auto"
+              />
+              <img
+                v-else
+                :src="getImageUrl('right_arrow.png')"
+                class="Icon-dCXBMr bFdKfA ml-auto"
+              />
+            </div>
           </div>
         </div>
       </div>

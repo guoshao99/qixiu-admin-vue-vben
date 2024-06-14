@@ -628,9 +628,9 @@
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
-                            type="1"
+                            
                             :src="panoramaData.vrPanorama.authorAvatar"
-                            draggable="false"
+                            
                         /></div>
                       </div>
                       <div class="mt-10 flex items-center justify-between">
@@ -671,9 +671,8 @@
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
-                            type="1"
                             :src="panoramaData.vrPanorama.coverImage"
-                            draggable="false"
+                            
                         /></div>
                       </div>
                       <div class="mt-10 flex items-center justify-between">
@@ -1592,7 +1591,8 @@
                   <div class="mb-10 rounded bg-black-#28 p-15">
                     <div
                       @click.stop="rightOpenOrShrink($event)"
-                      class="flex cursor-pointer select-none items-center justify-between">
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
                       <div class="flex-direction flex">
                         <div>分享设置</div>
                       </div>
@@ -1612,30 +1612,37 @@
                     </div>
                     <div class="mt-20">
                       <div class="mt-20 flex items-center justify-between"
-                        >启用功能<img
-                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                          class="ToggleButton-kowEnY eQmkvG"
-                      /></div>
+                        >启用功能
+                        <Switch
+                          :class="panoramaData.vrPanoramaSetting.shareSwitch ? 'switch-blue' : ''"
+                          v-model:checked="panoramaData.vrPanoramaSetting.shareSwitch"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
                       <div
+                        v-show="panoramaData.vrPanoramaSetting.shareSwitch"
                         class="relative w-full bg-black text-black-gray text-sm border border-dark rounded mt-20 h-70"
                       >
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU h-40 w-40"
-                            src="./720漫游编辑-MrGuo_files/prev.210693fd89fedc0a0783fbe79a7b1092.png"
-                            type="3"
-                            draggable="false"
+                            :src="panoramaData.vrPanoramaSetting.shareLogo"
                           /><img
-                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAgRJREFUWEflV9FVAkEMnKlArQCtQK1ArUCtQKhAqUCpQK1ArECtQKlA7QA7wAriG1+Odyx7t7u8Qz7Me/fFbjKbZCaB2LBxw/HxPwCYWR/AEYB7kh/1rBdlwMwOAFwAOAOwG5RvCuAZwGM9iJnp7JOfnZLcKwbggW8BHGf2zBuAoYCY2Q2A6+oeyYVHJzPg6XvIDBweG3imVgMQoq95/wSgWlb1VGn07UeAzgBsr5QBM7PA4QRAn6TqvWRmpr4Ye8NFk1ZUAjNToJ57GpFUPZPWkjmUAtCLRKFx06ub0DSBKAKQfGrigJmpRxb64q8BqDHfF3hfSsMOslDvo3QPuHJdimIkhx0AkDqeZtPQzMTbLb9wTlIOVrZiJQy4n029FjZIvl/99y+SCzNkSYoDABOSufrfmCWX81+RCumcAjAjubNy/jMupgDIxQlJTbe1WA4A0eiQpJqzc8sBoKDaZK5KovsO0SP50nYvF4B8iI6DVCbMTKNX+4M2IZk2JM2TqJUAkAOVQSCi2uAipuDz+Q+glUkpAFo8YkuGwMQWktgrW8UsBWDkqRcLKnXMbYVv7ZDhFhxeTgLQEuJ1VRPOd7sWFAp8py/VL/IRA1Cf4aLffI93IGouqaOUraq1ekN0VaaecwJXD4gBkFN1rabh2gSoEUBugbs6l/xf0FWgbB1Yd8DQ/w+sDdMhDFU4TgAAAABJRU5ErkJggg=="
+                            :src="getImageUrl('rest.png')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
                           />
                         </div>
                       </div>
-                      <div class="mt-20 flex items-center justify-between">
+                      <div
+                        v-show="panoramaData.vrPanoramaSetting.shareSwitch"
+                        class="mt-20 flex items-center justify-between"
+                      >
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
                           >建议尺寸：80 X 80
                         </div>
                         <button
+                          @click="handleModalMaterial('shareLogo', 'ALL')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
@@ -1646,7 +1653,8 @@
                   <div class="mb-10 rounded bg-black-#28 p-15">
                     <div
                       @click.stop="rightOpenOrShrink($event)"
-                      class="flex cursor-pointer select-none items-center justify-between">
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
                       <div class="flex-direction flex">
                         <div>点赞设置</div>
                       </div>
@@ -1666,40 +1674,39 @@
                     </div>
                     <div class="mt-20">
                       <div class="mt-20 flex items-center justify-between"
-                        >启用功能<img
-                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                          class="ToggleButton-kowEnY eQmkvG"
-                      /></div>
-                      <div
-                        class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2 mt-20"
-                      >
-                        <div
-                          class="flex h-full flex-1 cursor-pointer items-center justify-center rounded bg-blue text-white hover:bg-blue-active"
-                        >
-                          未点赞状态
-                        </div>
-                        <div
-                          class="flex h-full flex-1 cursor-pointer items-center justify-center rounded text-black-gray hover:text-white"
-                        >
-                          已点赞状态
-                        </div>
+                        >启用功能
+                        <Switch
+                          :class="panoramaData.vrPanoramaSetting.likeSwitch ? 'switch-blue' : ''"
+                          v-model:checked="panoramaData.vrPanoramaSetting.likeSwitch"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
                       </div>
+
                       <div
+                        v-show="panoramaData.vrPanoramaSetting.likeSwitch"
                         class="relative w-full bg-black text-black-gray text-sm border border-dark rounded mt-20 h-70"
                       >
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU h-40 w-40"
-                            src="./720漫游编辑-MrGuo_files/like.a062dd954f8a772a798d4c53d676c9fe.png"
-                            type="3"
-                            draggable="false"
-                        /></div>
+                            :src="panoramaData.vrPanoramaSetting.likeLogo"
+                          />
+                          <img
+                            :src="getImageUrl('rest.png')"
+                            class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
+                          />
                       </div>
-                      <div class="mt-20 flex items-center justify-between">
+                      </div>
+                      <div
+                        v-show="panoramaData.vrPanoramaSetting.likeSwitch"
+                        class="mt-20 flex items-center justify-between"
+                      >
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
                           >建议尺寸：80 X 80
                         </div>
                         <button
+                          @click="handleModalMaterial('likeIcon', 'USER')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
@@ -1710,7 +1717,8 @@
                   <div class="mb-10 rounded bg-black-#28 p-15">
                     <div
                       @click.stop="rightOpenOrShrink($event)"
-                      class="flex cursor-pointer select-none items-center justify-between">
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
                       <div class="flex-direction flex">
                         <div>留言设置</div>
                       </div>
@@ -1730,41 +1738,67 @@
                     </div>
                     <div class="mt-20">
                       <div class="mt-20 flex items-center justify-between"
-                        >启用功能<img
-                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                          class="ToggleButton-kowEnY eQmkvG"
-                      /></div>
+                        >启用功能
+                        <Switch
+                          :class="panoramaData.vrPanoramaSetting.messageSwitch ? 'switch-blue' : ''"
+                          v-model:checked="panoramaData.vrPanoramaSetting.messageSwitch"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
                       <div
+                        v-show="panoramaData.vrPanoramaSetting.messageSwitch"
                         class="relative w-full bg-black text-black-gray text-sm border border-dark rounded mt-20 h-70"
                       >
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
                             class="Image-bQSkvr hyFyhU h-40 w-40"
-                            src="./720漫游编辑-MrGuo_files/comment.11cf0c7b2bc225875a2ed4a96004937b.png"
-                            type="3"
-                            draggable="false"
-                        /></div>
+                            :src="panoramaData.vrPanoramaSetting.messageLogo"
+                        />
+                        <img
+                            :src="getImageUrl('rest.png')"
+                            class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
+                          />
                       </div>
-                      <div class="mt-20 flex items-center justify-between">
+                      </div>
+                      <div
+                        v-show="panoramaData.vrPanoramaSetting.messageSwitch"
+                        class="mt-20 flex items-center justify-between"
+                      >
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"
                           >建议尺寸：80 X 80
                         </div>
                         <button
+                          @click="handleModalMaterial('messageIcon', 'USER')"
                           class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                         >
                           编辑图标
                         </button>
                       </div>
-                      <div class="mt-20 flex items-center justify-between"
-                        >场景中默认显示留言内容<img
-                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                          class="ToggleButton-kowEnY eQmkvG"
-                      /></div>
-                      <div class="mt-20 flex items-center justify-between"
-                        >留言审核<img
-                          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                          class="ToggleButton-kowEnY eQmkvG"
-                      /></div>
+                      <div
+                        v-show="panoramaData.vrPanoramaSetting.messageSwitch"
+                        class="mt-20 flex items-center justify-between"
+                        >场景中默认显示留言内容
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.displayMessageSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.displayMessageSwitch"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
+                      <div
+                        v-show="panoramaData.vrPanoramaSetting.messageSwitch"
+                        class="mt-20 flex items-center justify-between"
+                        >留言审核
+                        <Switch
+                          :class="panoramaData.vrPanoramaSetting.messageReview ? 'switch-blue' : ''"
+                          v-model:checked="panoramaData.vrPanoramaSetting.messageReview"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
                       <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
                         系统已进行自动审核，开启后需要创作者二次手动审核后方可显示。
                       </div>
@@ -1942,7 +1976,6 @@
   const checkedChildren = ref('开');
   const unCheckedChildren = ref('关');
 
-
   init();
   async function init() {
     console.log('收到数据', props);
@@ -2055,9 +2088,39 @@
    */
   function initDefaultLogoData() {
     if (!panoramaData.value.vrPanoramaSetting.introductionLogo) {
-      const dataIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'INTRODUCE');
-      if (dataIndex >= 0) {
-        panoramaData.value.vrPanoramaSetting.introductionLogo = vrDefaultLogos[dataIndex].logoUrl;
+      const introductionIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'INTRODUCE');
+      if (introductionIndex >= 0) {
+        panoramaData.value.vrPanoramaSetting.introductionLogo =
+          vrDefaultLogos[introductionIndex].logoUrl;
+      }
+    }
+
+    if (!panoramaData.value.vrPanoramaSetting.shareLogo) {
+      const shareIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SHARE');
+      if (shareIndex >= 0) {
+        panoramaData.value.vrPanoramaSetting.shareLogo = vrDefaultLogos[shareIndex].logoUrl;
+      }
+    }
+
+    if (!panoramaData.value.vrPanoramaSetting.messageLogo) {
+      const messageIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'MESSAGE');
+      if (messageIndex >= 0) {
+        panoramaData.value.vrPanoramaSetting.messageLogo = vrDefaultLogos[messageIndex].logoUrl;
+      }
+    }
+
+    if (!panoramaData.value.vrPanoramaSetting.likeLogo) {
+      const likeIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'LIKE');
+      if (likeIndex >= 0) {
+        panoramaData.value.vrPanoramaSetting.likeLogo = vrDefaultLogos[likeIndex].logoUrl;
+      }
+    }
+
+    if (!panoramaData.value.vrPanoramaSetting.sceneSelectionLogo) {
+      const sceneSelectionIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE');
+      if (sceneSelectionIndex >= 0) {
+        panoramaData.value.vrPanoramaSetting.sceneSelectionLogo =
+          vrDefaultLogos[sceneSelectionIndex].logoUrl;
       }
     }
   }
