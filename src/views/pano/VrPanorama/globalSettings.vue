@@ -1781,7 +1781,7 @@
   /**
    * 打开素材库
    */
-  function handleModalMaterial(materialType: string, categoryType:string, classified: string) {
+  function handleModalMaterial(materialType: string, categoryType: string, classified: string) {
     selectMaterType.value = materialType;
     openModalMaterialIndex(true, {
       data: {
@@ -1796,7 +1796,6 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    console.log('选择的数据', rowsData);
     let thumbnail = rowsData[0].thumbnail;
     if (selectMaterType.value == 'avatar') {
       panoramaData.value.vrPanorama.authorAvatar = thumbnail;
