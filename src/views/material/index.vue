@@ -22,6 +22,7 @@
         <div class="pl-20 category-div" style="width: 220px">
           <div class="pt-20 pb-20 pr-20">
             <div
+              v-if="categoryType == 'USER'"
               @click.stop="handleCategoryClick(-1)"
               :class="categoryIndex == -1 ? 'bg-blue text-white' : ''"
               class="flex h-40 cursor-pointer items-center rounded px-10"
@@ -189,6 +190,7 @@
     //文件分类搜索参数
     categoryType.value = data.data.categoryType || categoryType.value;
     uploadParams.classified = data.data.queryClassified;
+    categoryIndex.value = categoryType.value == 'USER' ? -1 : 0;
     // 主键ID
     await initData();
     updateFileAccept();
