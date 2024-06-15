@@ -1989,5 +1989,5 @@
   }
 </script>
 <style scoped>
-  @import './pano-design.scss';
+  @import './pano-design.less';
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-250 flex-shrink-0 bg-black">
+  <div class="relative w-280 flex-shrink-0 bg-black">
     <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
       <div
         style="
@@ -1401,14 +1401,30 @@
                           <div>背景颜色：</div>
                         </div>
                         <div class="relative">
+                          <div class="color-picker">
+                            <Sketch
+                              v-show="showColorPicker"
+                              :color="panoramaData.vrPanoramaSetting.backgroundColor"
+                              :alpha="true"
+                              :predefine="predefineColors"
+                              @close="colorPickerClose"
+                              @update:color="handleColorConfirm"
+                            />
+                          </div>
                           <div
+                            @click.stop="openColorPicker"
                             class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
                           >
                             <div
                               class="h-16 w-16"
-                              style="background-color: rgb(204, 154, 154)"
+                              :style="
+                                'background-color: ' +
+                                panoramaData.vrPanoramaSetting.backgroundColor
+                              "
                             ></div>
-                            <div class="ml-10">#cc9a9a</div>
+                            <div class="ml-10">{{
+                              panoramaData.vrPanoramaSetting.backgroundColor
+                            }}</div>
                           </div>
                         </div>
                       </div>
@@ -1777,10 +1793,12 @@
                   </div>
                   <div
                     v-show="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
-                    class="mb-10 rounded bg-black-#28 p-15">
-                    <div 
-                    @click.stop="rightOpenOrShrink($event)"
-                      class="flex cursor-pointer select-none items-center justify-between">
+                    class="mb-10 rounded bg-black-#28 p-15"
+                  >
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
                       <div class="flex-direction flex">
                         <div>图标设置</div>
                       </div>
@@ -2007,6 +2025,7 @@
   import { ref, nextTick, h, reactive, defineProps } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
   import { useModal } from '/@/components/Modal';
+  import { Sketch } from '/@/components/ColorPicker';
   import {
     Tooltip,
     Select,
@@ -2027,6 +2046,26 @@
   //接受父组件传递的数据
   const props = defineProps(['data']);
   const emit = defineEmits(['success']);
+  const predefineColors = ref([
+    '#FF0000',
+    '#00FF00',
+    '#0000FF',
+    '#FFFF00',
+    '#00FFFF',
+    '#FF00FF',
+    '#FFFFFF',
+    '#000000',
+    '#808080',
+    '#A52A2A',
+    '#FFA500',
+    '#FFC0CB',
+    '#FFD700',
+    '#C0C0C0',
+    '#000080',
+    '#006400',
+  ]);
+  const showColorPicker = ref(false);
+
   let saveBtnFlag = ref(false);
   const panoramaData = ref({});
 
@@ -2303,6 +2342,22 @@
   }
   //自定义logo end
 
+  //全局设置 begin
+  function openColorPicker() {
+    showColorPicker.value = true;
+  }
+  function colorPickerClose() {
+    showColorPicker.value = false;
+  }
+
+  function handleColorConfirm(val) {
+    console.log('收到值：', val);
+    showColorPicker.value = false;
+    panoramaData.value.vrPanoramaSetting.backgroundColor = val;
+  }
+
+  //全局设置 end
+
   /**
    * 全景-保存编辑
    */
@@ -2332,5 +2387,5 @@
   }
 </script>
 <style scoped>
-  @import './pano-design.scss';
+  @import './pano-design.less';
 </style>
