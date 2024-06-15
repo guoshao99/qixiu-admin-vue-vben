@@ -56,7 +56,7 @@
             </button>
           </div>
         </div>
-        <div class="mb-10 rounded bg-black-#28 p-15">
+        <div class="mb-10 rounded bg-black-#28 p-15" v-if="false">
           <div
             class="flex cursor-pointer select-none items-center justify-between"
             @click="rightOpenOrShrink($event)"
@@ -289,6 +289,7 @@
               </div>
             </button>
             <button
+              @click.stop="rightCloseFormInfoSwitchClick('pageColor', '界面配色')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               界面配色<img
@@ -1401,31 +1402,33 @@
                           <div>背景颜色：</div>
                         </div>
                         <div class="relative">
-                          <div class="color-picker">
-                            <Sketch
-                              v-show="showColorPicker"
-                              :color="panoramaData.vrPanoramaSetting.backgroundColor"
-                              :alpha="true"
-                              :predefine="predefineColors"
-                              @close="colorPickerClose"
-                              @update:color="handleColorConfirm"
-                            />
-                          </div>
-                          <div
-                            @click.stop="openColorPicker"
-                            class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
-                          >
+                          <Popover trigger="click" v-model:open="colorPickerPopover.bgColor">
+                            <template #content>
+                              <Sketch
+                                :color="panoramaData.vrPanoramaSetting.backgroundColor"
+                                :alpha="true"
+                                :predefine="predefineColors"
+                                @close="colorPickerClose"
+                                @update:color="handleColorConfirm"
+                              />
+                            </template>
+
                             <div
-                              class="h-16 w-16"
-                              :style="
-                                'background-color: ' +
+                              @click.stop="openColorPicker('bgColor')"
+                              class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                            >
+                              <div
+                                class="h-16 w-16"
+                                :style="
+                                  'background-color: ' +
+                                  panoramaData.vrPanoramaSetting.backgroundColor
+                                "
+                              ></div>
+                              <div class="ml-10">{{
                                 panoramaData.vrPanoramaSetting.backgroundColor
-                              "
-                            ></div>
-                            <div class="ml-10">{{
-                              panoramaData.vrPanoramaSetting.backgroundColor
-                            }}</div>
-                          </div>
+                              }}</div>
+                            </div>
+                          </Popover>
                         </div>
                       </div>
                       <div class="Tip-wfKVt cLnSgJ mt-10 text-orange text-sm text-black-gray">
@@ -1955,6 +1958,357 @@
               </div>
             </div>
           </div>
+          <!-- 界面配色-->
+          <div class="flex-grow" v-show="rightFormInfoSwitchType == 'pageColor'">
+            <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+              <div
+                style="
+                  position: absolute;
+                  inset: 0px;
+                  overflow: scroll;
+                  margin-right: -17px;
+                  margin-bottom: -17px;
+                "
+              >
+                <div class="p-10">
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
+                      <div class="flex-direction flex">
+                        <div>整体界面配色</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="mb-20">
+                        <div class="mb-10 flex items-center">
+                          <div>字体/图标默认颜色</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
+                          >
+                            <defs>
+                              <path
+                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
+                                id="reset_svg__a"
+                              />
+                            </defs>
+                            <g fill="none" fill-rule="evenodd">
+                              <mask id="reset_svg__b" fill="#fff">
+                                <use xlink:href="#reset_svg__a" />
+                              </mask>
+                              <use fill="#FFF" xlink:href="#reset_svg__a" />
+                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="relative">
+                          <Popover
+                            trigger="click"
+                            v-model:open="colorPickerPopover.fontIconDefaultColor"
+                          >
+                            <template #content>
+                              <Sketch
+                                :color="panoramaData.vrPanoramaSetting.pageColorConfig?.fontIconDefaultColor"
+                                :alpha="true"
+                                :predefine="predefineColors"
+                                @close="colorPickerClose"
+                                @update:color="handleColorConfirm"
+                              />
+                            </template>
+
+                            <div
+                              @click.stop="openColorPicker('fontIconDefaultColor')"
+                              class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                            >
+                              <div
+                                class="h-16 w-16"
+                                :style="'background-color:' + panoramaData.vrPanoramaSetting.pageColorConfig?.fontIconDefaultColor"
+                              ></div>
+                              <div class="ml-10">
+                                {{ panoramaData.vrPanoramaSetting.pageColorConfig?.fontIconDefaultColor }}
+                              </div>
+                            </div>
+                          </Popover>
+                        </div>
+                      </div>
+                      <div class="mb-20">
+                        <div class="mb-10 flex items-center">
+                          <div>字体/图标选中颜色</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
+                          >
+                            <defs>
+                              <path
+                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
+                                id="reset_svg__a"
+                              />
+                            </defs>
+                            <g fill="none" fill-rule="evenodd">
+                              <mask id="reset_svg__b" fill="#fff">
+                                <use xlink:href="#reset_svg__a" />
+                              </mask>
+                              <use fill="#FFF" xlink:href="#reset_svg__a" />
+                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="relative">
+                          <Popover
+                            trigger="click"
+                            v-model:open="colorPickerPopover.fontIconSelectColor"
+                          >
+                            <template #content>
+                              <Sketch
+                                :color="panoramaData.vrPanoramaSetting.pageColorConfig?.fontIconSelectColor"
+                                :alpha="true"
+                                :predefine="predefineColors"
+                                @close="colorPickerClose"
+                                @update:color="handleColorConfirm"
+                              />
+                            </template>
+
+                            <div
+                              @click.stop="openColorPicker('fontIconSelectColor')"
+                              class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                            >
+                              <div
+                                class="h-16 w-16"
+                                :style="'background-color: ' + panoramaData.vrPanoramaSetting.pageColorConfig?.fontIconSelectColor"
+                              ></div>
+                              <div class="ml-10">
+                                {{ panoramaData.vrPanoramaSetting.pageColorConfig?.fontIconSelectColor }}
+                              </div>
+                            </div>
+                          </Popover>
+                        </div>
+                      </div>
+                      <div class="mb-20">
+                        <div class="mb-10 flex items-center">
+                          <div>按钮默认颜色</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
+                          >
+                            <defs>
+                              <path
+                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
+                                id="reset_svg__a"
+                              />
+                            </defs>
+                            <g fill="none" fill-rule="evenodd">
+                              <mask id="reset_svg__b" fill="#fff">
+                                <use xlink:href="#reset_svg__a" />
+                              </mask>
+                              <use fill="#FFF" xlink:href="#reset_svg__a" />
+                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="relative">
+                          <Popover
+                            trigger="click"
+                            v-model:open="colorPickerPopover.buttonDefaultColor"
+                          >
+                            <template #content>
+                              <Sketch
+                                :color="panoramaData.vrPanoramaSetting.pageColorConfig?.buttonDefaultColor"
+                                :alpha="true"
+                                :predefine="predefineColors"
+                                @close="colorPickerClose"
+                                @update:color="handleColorConfirm"
+                              />
+                            </template>
+
+                            <div
+                              @click.stop="openColorPicker('buttonDefaultColor')"
+                              class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                            >
+                              <div
+                                class="h-16 w-16"
+                                :style="'background-color: ' + panoramaData.vrPanoramaSetting.pageColorConfig?.buttonDefaultColor"
+                              ></div>
+                              <div class="ml-10">
+                                {{ panoramaData.vrPanoramaSetting.pageColorConfig?.buttonDefaultColor }}
+                              </div>
+                            </div>
+                          </Popover>
+                        </div>
+                      </div>
+                      <div class="mb-20">
+                        <div class="mb-10 flex items-center">
+                          <div>按钮选中颜色</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
+                          >
+                            <defs>
+                              <path
+                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
+                                id="reset_svg__a"
+                              />
+                            </defs>
+                            <g fill="none" fill-rule="evenodd">
+                              <mask id="reset_svg__b" fill="#fff">
+                                <use xlink:href="#reset_svg__a" />
+                              </mask>
+                              <use fill="#FFF" xlink:href="#reset_svg__a" />
+                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="relative">
+                          <Popover
+                            trigger="click"
+                            v-model:open="colorPickerPopover.buttonSelectColor"
+                          >
+                            <template #content>
+                              <Sketch
+                                :color="panoramaData.vrPanoramaSetting.pageColorConfig?.buttonSelectColor"
+                                :alpha="true"
+                                :predefine="predefineColors"
+                                @close="colorPickerClose"
+                                @update:color="handleColorConfirm"
+                              />
+                            </template>
+                            <div
+                              @click.stop="openColorPicker('buttonSelectColor')"
+                              class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                            >
+                              <div
+                                class="h-16 w-16"
+                                :style="'background-color:' + panoramaData.vrPanoramaSetting.pageColorConfig?.buttonSelectColor"
+                              ></div>
+                              <div class="ml-10">
+                                {{ panoramaData.vrPanoramaSetting.pageColorConfig?.buttonSelectColor }}
+                              </div>
+                            </div>
+                          </Popover>
+                        </div>
+                      </div>
+                      <div class="mb-20">
+                        <div class="mb-10 flex items-center">
+                          <div>场景背景颜色</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconReset-bflkAe eYNwEF ml-auto"
+                          >
+                            <defs>
+                              <path
+                                d="M16 8a8 8 0 01-15 3.875V14H0V9h5v1H2.342A6 6 0 0014 8zm-1-8v5h-5V4h4v-.001L12.472 4A6.002 6.002 0 002.341 6H.251A8.003 8.003 0 0114 2.709V0h1z"
+                                id="reset_svg__a"
+                              />
+                            </defs>
+                            <g fill="none" fill-rule="evenodd">
+                              <mask id="reset_svg__b" fill="#fff">
+                                <use xlink:href="#reset_svg__a" />
+                              </mask>
+                              <use fill="#FFF" xlink:href="#reset_svg__a" />
+                              <path fill="#909090" mask="url(#reset_svg__b)" d="M-5-4h25v25H-5z" />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="relative">
+                          <Popover trigger="click" v-model:open="colorPickerPopover.sceneChoiceBgColor">
+                            <template #content>
+                              <Sketch
+                                :color="panoramaData.vrPanoramaSetting.pageColorConfig?.backgroundColor"
+                                :alpha="true"
+                                :predefine="predefineColors"
+                                @close="colorPickerClose"
+                                @update:color="handleColorConfirm"
+                              />
+                            </template>
+                            <div
+                              @click.stop="openColorPicker('sceneChoiceBgColor')"
+                              class="flex h-30 w-full cursor-pointer items-center rounded border border-dark bg-black px-10"
+                            >
+                              <div
+                                class="h-16 w-16"
+                                :style="'background-color: ' + panoramaData.vrPanoramaSetting.pageColorConfig?.sceneChoiceBgColor"
+                              ></div>
+                              <div class="ml-10">
+                                {{ panoramaData.vrPanoramaSetting.pageColorConfig?.sceneChoiceBgColor }}
+                              </div>
+                            </div>
+                          </Popover>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  height: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  left: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    height: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    width: 0px;
+                  "
+                ></div>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  width: 6px;
+                  right: 2px;
+                  bottom: 2px;
+                  top: 2px;
+                  border-radius: 3px;
+                "
+              >
+                <div
+                  style="
+                    position: relative;
+                    display: block;
+                    width: 100%;
+                    cursor: pointer;
+                    border-radius: inherit;
+                    background-color: rgba(0, 0, 0, 0.2);
+                    height: 0px;
+                  "
+                ></div>
+              </div>
+            </div>
+          </div>
 
           <div class="p-10"
             ><button
@@ -2064,7 +2418,6 @@
     '#000080',
     '#006400',
   ]);
-  const showColorPicker = ref(false);
 
   let saveBtnFlag = ref(false);
   const panoramaData = ref({});
@@ -2084,6 +2437,17 @@
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
 
+  //颜色组件气泡卡片对象
+  let colorPickerPopover = reactive({
+    bgColor: false,
+    fontIconDefaultColor: false,
+    fontIconSelectColor: false,
+    buttonDefaultColor: false,
+    buttonSelectColor: false,
+    sceneChoiceBgColor: false,
+  });
+  const showColorPickerBusType = ref('');
+
   //所有需要显示高亮色的元素class
   const iconClasss = [
     '.IconMore-iIkDoK',
@@ -2092,6 +2456,7 @@
     '.IconOff-gOYnoh',
     '.IconOn-hohULD',
     '.IconClose-cPStkx',
+    '.IconReset-bflkAe',
   ];
 
   //开关显示文本
@@ -2343,17 +2708,63 @@
   //自定义logo end
 
   //全局设置 begin
-  function openColorPicker() {
-    showColorPicker.value = true;
+  function openColorPicker(busType: string) {
+    // fontIconDefaultColor: false,
+    // fontIconSelectColor: false,
+    // buttonDefaultColor: false,
+    // buttonSelectColor: false,
+    // sceneChoiceBgColor: false,
+    switch (busType) {
+      case 'bgColor':
+        colorPickerPopover.bgColor = true;
+        break;
+      case 'fontIconDefaultColor':
+        colorPickerPopover.fontIconDefaultColor = true;
+        break;
+      case 'fontIconSelectColor':
+        colorPickerPopover.fontIconSelectColor = true;
+        break;
+      case 'buttonDefaultColor':
+        colorPickerPopover.buttonDefaultColor = true;
+        break;
+      case 'buttonSelectColor':
+        colorPickerPopover.buttonSelectColor = true;
+        break;
+      case 'sceneChoiceBgColor':
+        colorPickerPopover.sceneChoiceBgColor = true;
+        break;
+      default:
+    }
+    showColorPickerBusType.value = busType;
   }
+
   function colorPickerClose() {
-    showColorPicker.value = false;
+    for (let key in colorPickerPopover) {
+      if (typeof colorPickerPopover[key] === 'boolean' && colorPickerPopover[key] == true) {
+        colorPickerPopover[key] = false;
+      }
+    }
   }
 
   function handleColorConfirm(val) {
     console.log('收到值：', val);
-    showColorPicker.value = false;
-    panoramaData.value.vrPanoramaSetting.backgroundColor = val;
+    colorPickerClose();
+    switch (showColorPickerBusType.value) {
+      case 'bgColor':
+        panoramaData.value.vrPanoramaSetting.backgroundColor = val;
+        break;
+      case 'fontIconDefaultColor':
+        break;
+      case 'fontIconSelectColor':
+        break;
+      case 'buttonDefaultColor':
+        break;
+      case 'buttonSelectColor':
+        break;
+      case 'sceneChoiceBgColor':
+        break;
+      default:
+    }
   }
 
   //全局设置 end
@@ -2388,4 +2799,5 @@
 </script>
 <style scoped>
   @import './pano-design.less';
+  @import './globalSetting.less';
 </style>
