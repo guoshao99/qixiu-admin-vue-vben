@@ -300,6 +300,7 @@
                   style="position: absolute; inset: 0px"
                 >
                   <div class="absolute inset-0" id="krp">
+                    <!--展示场景图-->
                     <div
                       id="player_krp"
                       tabindex="-1"
@@ -316,388 +317,12 @@
                         width: 100%;
                       "
                     >
-                      <div
-                        style="
-                          position: absolute;
-                          left: 0px;
-                          top: 0px;
-                          width: 873px;
-                          height: 679px;
-                          overflow: hidden;
-                          user-select: none;
-                          touch-action: none;
-                          -webkit-tap-highlight-color: transparent;
-                          cursor: default;
-                        "
-                      >
-                        <div
-                          style="
-                            position: absolute;
-                            left: 0px;
-                            top: 0px;
-                            width: 100%;
-                            height: 100%;
-                            overflow: hidden;
-                            pointer-events: none;
-                          "
-                        >
-                          <canvas
-                            width="873"
-                            height="679"
-                            style="
-                              position: absolute;
-                              left: 0px;
-                              top: 0px;
-                              width: 873px;
-                              height: 679px;
-                            "
-                          ></canvas>
-                        </div>
-                        <div
-                          style="
-                            position: absolute;
-                            left: 0px;
-                            top: 0px;
-                            width: 100%;
-                            height: 100%;
-                            overflow: hidden;
-                            user-select: none;
-                            transform-style: preserve-3d;
-                          "
-                        >
-                          <div
-                            style="
-                              position: absolute;
-                              left: 0px;
-                              top: 0px;
-                              width: 100%;
-                              height: 100%;
-                              overflow: hidden;
-                              user-select: none;
-                              transform-style: preserve-3d;
-                            "
-                          ></div>
-                          <div
-                            style="
-                              display: none;
-                              position: absolute;
-                              z-index: 3001;
-                              overflow: visible;
-                              opacity: 1;
-                              cursor: pointer;
-                              pointer-events: auto;
-                            "
-                          ></div>
-                          <div
-                            style="
-                              position: absolute;
-                              z-index: 3001;
-                              overflow: visible;
-                              opacity: 1;
-                              cursor: default;
-                              pointer-events: none;
-                              background: none;
-                              width: 0px;
-                              height: 0px;
-                              transform: translateZ(1e12px) translate(0px, 0px) translate(0px, 0px)
-                                rotate(0deg) translate(0px, 0px);
-                            "
-                          ></div>
-                          <div
-                            style="
-                              position: absolute;
-                              z-index: 3001;
-                              overflow: visible;
-                              opacity: 1;
-                              cursor: pointer;
-                              pointer-events: auto;
-                              background: none;
-                              width: 0px;
-                              height: 0px;
-                              transform: translateZ(1e12px) translate(0px, 0px) translate(0px, 0px)
-                                rotate(0deg) translate(0px, 0px);
-                            "
-                          ></div>
-                          <div
-                            style="
-                              display: none;
-                              position: absolute;
-                              z-index: 3001;
-                              overflow: visible;
-                              opacity: 0;
-                              color: rgb(0, 0, 0);
-                              text-size-adjust: none;
-                              pointer-events: auto;
-                              background: none;
-                              cursor: pointer;
-                              width: 87px;
-                              height: 35px;
-                              transform: translateZ(1e12px) translate(393px, 24px)
-                                translate(0px, -17.5px) rotate(0deg) translate(0px, 17.5px);
-                            "
-                          >
-                            <div
-                              style="
-                                position: absolute;
-                                top: 0px;
-                                left: 0px;
-                                transform-origin: 0px 0px;
-                                transform: scale(1);
-                                width: 100%;
-                                height: 100%;
-                                font-size: 12px;
-                                font-family: Arial;
-                                line-height: normal;
-                                color: rgb(0, 0, 0);
-                                pointer-events: none;
-                                visibility: visible;
-                              "
-                            >
-                              <div
-                                style="
-                                  position: absolute;
-                                  white-space: nowrap;
-                                  background-color: rgba(0, 0, 0, 0.5);
-                                "
-                              >
-                                <div
-                                  style="margin: 6px 10px 6px 10px; color: #ffffff; font-size: 20px"
-                                >
-                                  Exit VR
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            style="
-                              display: none;
-                              position: absolute;
-                              z-index: 3001;
-                              overflow: visible;
-                              opacity: 0;
-                              color: rgb(0, 0, 0);
-                              text-size-adjust: none;
-                              pointer-events: auto;
-                              background: none;
-                              cursor: pointer;
-                              width: 106px;
-                              height: 35px;
-                              transform: translateZ(1e12px) translate(384px, 620px)
-                                translate(0px, 17.5px) rotate(0deg) translate(0px, -17.5px);
-                            "
-                          >
-                            <div
-                              style="
-                                position: absolute;
-                                top: 0px;
-                                left: 0px;
-                                transform-origin: 0px 0px;
-                                transform: scale(1);
-                                width: 100%;
-                                height: 100%;
-                                font-size: 12px;
-                                font-family: Arial;
-                                line-height: normal;
-                                color: rgb(0, 0, 0);
-                                pointer-events: none;
-                                visibility: visible;
-                              "
-                            >
-                              <div
-                                style="
-                                  position: absolute;
-                                  white-space: nowrap;
-                                  background-color: rgba(0, 0, 0, 0.5);
-                                "
-                              >
-                                <div
-                                  style="margin: 6px 10px 6px 10px; color: #ffffff; font-size: 20px"
-                                >
-                                  VR Setup
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            style="
-                              position: absolute;
-                              z-index: 3001;
-                              overflow: visible;
-                              opacity: 1;
-                              cursor: default;
-                              pointer-events: none;
-                              background: none;
-                              width: 0px;
-                              height: 0px;
-                              transform: translateZ(1e12px) translate(0px, 0px) translate(0px, 0px)
-                                rotate(0deg) translate(0px, 0px);
-                            "
-                          >
-                            <video
-                              style="
-                                pointer-events: none;
-                                position: absolute;
-                                width: 100%;
-                                height: 100%;
-                                left: 0px;
-                                top: 0px;
-                                opacity: 1;
-                                background-color: transparent;
-                                transform: translateZ(0px);
-                                transform-origin: 0px 0px;
-                              "
-                            ></video>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        style="
-                          position: absolute;
-                          left: 0px;
-                          bottom: -1px;
-                          width: 100%;
-                          height: 156px;
-                          overflow: hidden;
-                          display: none;
-                          transform: translateZ(2e12px);
-                          z-index: 999999999;
-                        "
-                      >
-                        <div
-                          style="
-                            position: absolute;
-                            left: 0px;
-                            top: 0px;
-                            width: 100%;
-                            height: 100%;
-                            overflow: hidden;
-                            background-color: rgb(0, 0, 0);
-                            box-sizing: border-box;
-                            border-top: 1px solid rgba(255, 255, 255, 0.8);
-                            border-bottom: 1px solid rgba(255, 255, 255, 0.8);
-                            opacity: 0.6;
-                          "
-                        ></div>
-                        <pre
-                          style="
-                            position: absolute;
-                            left: 5px;
-                            top: 0px;
-                            margin: 6px 0px;
-                            padding: 0px 16px 0px 0px;
-                            border: 0px;
-                            border-radius: 0px;
-                            width: 100%;
-                            height: 146px;
-                            overflow: hidden auto;
-                            text-align: left;
-                            white-space: pre-line;
-                            text-size-adjust: none;
-                            cursor: text;
-                            display: block !important;
-                            background: none !important;
-                            font-family: 'Courier New' !important;
-                            font-size: 11px !important;
-                            line-height: 1.2 !important;
-                            color: rgb(255, 255, 255) !important;
-                          "
-                        ><div>INFO: krpano 1.20.11 (build 2022-03-07)</div><div>INFO: HTML5/Desktop - Chrome 125.0 - WebGL<span
-                                                id="player_krp_log_extrainfo"></span></div><div>INFO: Registered to: OTHINK Technology Co.,Ltd.</div><div>INFO: Lensflare plugin 4.5 :: (build: 2018-10-03)</div></pre>
-                        <div
-                          style="
-                            position: absolute;
-                            right: 0px;
-                            top: 6px;
-                            padding: 0px 4px;
-                            height: 30px;
-                            user-select: none;
-                            cursor: pointer;
-                            -webkit-tap-highlight-color: transparent;
-                            font-family: 'Courier New';
-                            font-size: 10px;
-                            color: rgb(255, 255, 255);
-                          "
-                        >
-                          CLOSE
-                        </div>
-                        <div
-                          style="
-                            position: absolute;
-                            right: 2px;
-                            bottom: 4px;
-                            padding: 0px 4px 4px;
-                            height: 14px;
-                            user-select: none;
-                            cursor: pointer;
-                            -webkit-tap-highlight-color: transparent;
-                            font-family: 'Courier New';
-                            font-size: 14px;
-                            color: rgb(170, 170, 170);
-                          "
-                        >
-                          ⇵
-                        </div>
-                        <div
-                          style="
-                            position: absolute;
-                            right: 0px;
-                            bottom: 18px;
-                            padding: 0px 4px 4px;
-                            height: 12px;
-                            user-select: none;
-                            cursor: pointer;
-                            -webkit-tap-highlight-color: transparent;
-                            font-family: 'Courier New';
-                            font-size: 10px;
-                            color: rgb(15, 255, 0);
-                            display: none;
-                          "
-                        >
-                          LAYERS
-                        </div>
-                        <div
-                          style="
-                            position: absolute;
-                            right: 0px;
-                            bottom: 36px;
-                            padding: 4px 4px 0px;
-                            height: 12px;
-                            user-select: none;
-                            cursor: pointer;
-                            -webkit-tap-highlight-color: transparent;
-                            font-family: 'Courier New';
-                            font-size: 10px;
-                            color: rgb(15, 255, 0);
-                            display: none;
-                          "
-                        >
-                          HOTSPOTS
-                        </div>
-                        <div
-                          style="
-                            position: absolute;
-                            right: 0px;
-                            bottom: 50px;
-                            padding: 4px 4px 0px;
-                            height: 12px;
-                            user-select: none;
-                            cursor: pointer;
-                            -webkit-tap-highlight-color: transparent;
-                            font-family: 'Courier New';
-                            font-size: 10px;
-                            color: rgb(15, 255, 0);
-                            display: none;
-                          "
-                        >
-                          PANO
-                        </div>
-                      </div>
                     </div>
                   </div>
                   <div class="absolute flex left-10 bottom-0 z-[5000]">
-                    <div 
-                    v-show="panoramaData.vrPanoramaSetting?.sceneSelectionSwitch"
-                    class="Theme8CustomButton css-1r5ng6f"
+                    <div
+                      v-show="panoramaData.vrPanoramaSetting?.sceneSelectionSwitch"
+                      class="Theme8CustomButton css-1r5ng6f"
                       ><img
                         :src="
                           panoramaData.vrPanoramaSetting?.sceneSelectionLogo ||
@@ -808,7 +433,7 @@
                       />
                       <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">简介</div>
                     </div>
-                    <div 
+                    <div
                       v-show="panoramaData.vrPanoramaSetting?.shareSwitch"
                       class="ml-30 flex flex-col items-center"
                       ><img
@@ -818,8 +443,8 @@
                       />
                       <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">分享</div>
                     </div>
-                    <div 
-                    v-show="panoramaData.vrPanoramaSetting?.likeSwitch"
+                    <div
+                      v-show="panoramaData.vrPanoramaSetting?.likeSwitch"
                       class="ml-30 flex flex-col items-center"
                       ><img
                         :src="
@@ -830,9 +455,9 @@
                       />
                       <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">赞</div>
                     </div>
-                    <div 
-                    v-show="panoramaData.vrPanoramaSetting?.messageSwitch"
-                    class="ml-30 flex flex-col items-center"
+                    <div
+                      v-show="panoramaData.vrPanoramaSetting?.messageSwitch"
+                      class="ml-30 flex flex-col items-center"
                       ><img
                         :src="
                           panoramaData.vrPanoramaSetting?.messageLogo || getImageUrl('liuyan.png')
@@ -1393,9 +1018,6 @@
     </div>
     <div
       id="a11y-status-message"
-      role="status"
-      aria-live="polite"
-      aria-relevant="additions text"
       style="
         border: 0px;
         clip: rect(0px, 0px, 0px, 0px);
@@ -1556,6 +1178,7 @@
     panoIdData.value = await idListApi();
 
     childrenGroups.value = [];
+    panoSceneData.value = [];
     if (recordId) {
       panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
       let data = panoramaData.value;
