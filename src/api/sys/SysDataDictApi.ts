@@ -55,3 +55,15 @@ export const deleteSysDataDictApi = (ids: string[]) => {
     },
   });
 };
+
+/**
+ * 数据字典-根据下划线key获取数据
+ */
+export const listByUnderCaseKeySysDataDictApi = (underCaseKeys: string[]) => {
+  return defHttp.get<SysDataDictApiResult[]>({
+    url: Api.REST + '/getListByUnderCaseKey',
+    params: {
+      keys: underCaseKeys,
+    },
+  });
+};

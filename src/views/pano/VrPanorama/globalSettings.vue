@@ -554,9 +554,12 @@
                       >
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
+                            v-if="panoramaData.vrPanorama.authorAvatar"
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
                             :src="panoramaData.vrPanorama.authorAvatar"
-                        /></div>
+                          />
+                        <span v-else>先添加一张图片</span>
+                      </div>
                       </div>
                       <div class="mt-10 flex items-center justify-between">
                         <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
@@ -1402,7 +1405,7 @@
                           <div>背景颜色：</div>
                         </div>
                         <div class="relative">
-                          <Popover trigger="click" v-model:open="colorPickerPopover.bgColor">
+                          <Popover trigger="click" v-model:open="colorPickerPopover.bgColor" @openChange="popoverOpenChange">
                             <template #content>
                               <Sketch
                                 :color="panoramaData.vrPanoramaSetting.backgroundColor"
@@ -2022,6 +2025,7 @@
                           <Popover
                             trigger="click"
                             v-model:open="colorPickerPopover.fontIconDefaultColor"
+                            @openChange="popoverOpenChange"
                           >
                             <template #content>
                               <Sketch
@@ -2076,6 +2080,7 @@
                           <Popover
                             trigger="click"
                             v-model:open="colorPickerPopover.fontIconSelectColor"
+                            @openChange="popoverOpenChange"
                           >
                             <template #content>
                               <Sketch
@@ -2130,6 +2135,7 @@
                           <Popover
                             trigger="click"
                             v-model:open="colorPickerPopover.buttonDefaultColor"
+                            @openChange="popoverOpenChange"
                           >
                             <template #content>
                               <Sketch
@@ -2184,6 +2190,7 @@
                           <Popover
                             trigger="click"
                             v-model:open="colorPickerPopover.buttonSelectColor"
+                            @openChange="popoverOpenChange"
                           >
                             <template #content>
                               <Sketch
@@ -2234,7 +2241,7 @@
                           </svg>
                         </div>
                         <div class="relative">
-                          <Popover trigger="click" v-model:open="colorPickerPopover.sceneChoiceBgColor">
+                          <Popover trigger="click" v-model:open="colorPickerPopover.sceneChoiceBgColor" @openChange="popoverOpenChange">
                             <template #content>
                               <Sketch
                                 :color="panoramaData.vrPanoramaSetting.pageColorConfig?.backgroundColor"
@@ -2394,6 +2401,7 @@
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
   import { listAllVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
+  import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
@@ -2447,6 +2455,8 @@
     sceneChoiceBgColor: false,
   });
   const showColorPickerBusType = ref('');
+  let underCaseKeys = ['bg_color','font_icon_default_color', 'font_icon_select_color', 'button_default_color', 'button_select_color', 'scene_choice_bg_color',];
+  let pageDefaultColors = reactive([]);
 
   //所有需要显示高亮色的元素class
   const iconClasss = [
@@ -2474,9 +2484,13 @@
       vrDefaultLogos = result;
     });
 
+    listByUnderCaseKeySysDataDictApi(underCaseKeys).then((result) => {
+      pageDefaultColors = result;
+    });
     Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
     customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
     initDefaultLogoData();
+    initDefaultPageColorData();
   }
 
   //获取本地图片
@@ -2642,6 +2656,42 @@
   }
 
   /**
+   * 初始化数据默认页面颜色
+   */
+  function initDefaultPageColorData() {
+    let panoramaSetting = panoramaData.value.vrPanoramaSetting;
+    if (!panoramaSetting.pageColorConfig) {
+      panoramaSetting.pageColorConfig = {
+        fontIconDefaultColor: '',
+        fontIconSelectColor: '',
+        buttonDefaultColor: '',
+        buttonSelectColor: '',
+        sceneChoiceBgColor: '',
+      };
+      //设置默认颜色
+      let colorConfig = panoramaData.value.vrPanoramaSetting.pageColorConfig;
+      for (let key in colorConfig) {
+        for (let obj of pageDefaultColors) {
+          if (key == obj.camelCaseKey) {
+            colorConfig[key] = obj.value;
+            continue;
+          }
+        }
+      }
+    }
+
+    //设置页面背景颜色
+    if (!panoramaData.value.vrPanoramaSetting.backgroundColor) {
+      for (let obj of pageDefaultColors) {
+        if ('bgColor' == obj.camelCaseKey) {
+          panoramaData.value.vrPanoramaSetting.backgroundColor = obj.value;
+          break;
+        }
+      }
+    }
+  }
+
+  /**
    * 打开素材库
    */
   function handleModalMaterial(materialType: string, categoryType: string) {
@@ -2709,35 +2759,15 @@
 
   //全局设置 begin
   function openColorPicker(busType: string) {
-    // fontIconDefaultColor: false,
-    // fontIconSelectColor: false,
-    // buttonDefaultColor: false,
-    // buttonSelectColor: false,
-    // sceneChoiceBgColor: false,
-    switch (busType) {
-      case 'bgColor':
-        colorPickerPopover.bgColor = true;
-        break;
-      case 'fontIconDefaultColor':
-        colorPickerPopover.fontIconDefaultColor = true;
-        break;
-      case 'fontIconSelectColor':
-        colorPickerPopover.fontIconSelectColor = true;
-        break;
-      case 'buttonDefaultColor':
-        colorPickerPopover.buttonDefaultColor = true;
-        break;
-      case 'buttonSelectColor':
-        colorPickerPopover.buttonSelectColor = true;
-        break;
-      case 'sceneChoiceBgColor':
-        colorPickerPopover.sceneChoiceBgColor = true;
-        break;
-      default:
-    }
     showColorPickerBusType.value = busType;
+    for (let key in colorPickerPopover) {
+      if (key == showColorPickerBusType.value) {
+        colorPickerPopover[key] = true;
+      }
+    }
   }
 
+  //关闭选择颜色
   function colorPickerClose() {
     for (let key in colorPickerPopover) {
       if (typeof colorPickerPopover[key] === 'boolean' && colorPickerPopover[key] == true) {
@@ -2746,27 +2776,30 @@
     }
   }
 
+  //选择颜色确定
   function handleColorConfirm(val) {
-    console.log('收到值：', val);
     colorPickerClose();
-    switch (showColorPickerBusType.value) {
-      case 'bgColor':
-        panoramaData.value.vrPanoramaSetting.backgroundColor = val;
-        break;
-      case 'fontIconDefaultColor':
-        break;
-      case 'fontIconSelectColor':
-        break;
-      case 'buttonDefaultColor':
-        break;
-      case 'buttonSelectColor':
-        break;
-      case 'sceneChoiceBgColor':
-        break;
-      default:
+
+    if (showColorPickerBusType.value == 'bgColor') {
+      panoramaData.value.vrPanoramaSetting.backgroundColor = val;
+    } else {
+      let colorConfig = panoramaData.value.vrPanoramaSetting.pageColorConfig;
+      for (let key in colorConfig) {
+        if (key == showColorPickerBusType.value) {
+          colorConfig[key] = val;
+        }
+      }
     }
   }
 
+  /**
+   * 颜色选择popover 组件显示隐藏的回调
+   */
+  function popoverOpenChange (visible){
+    if (!visible) {
+      colorPickerClose();
+    }
+  }
   //全局设置 end
 
   /**

@@ -1455,7 +1455,6 @@
     savePanoramaInfoApi,
     idListApi,
   } from '@/api/pano/VrPanoramaApi';
-  import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
@@ -1553,9 +1552,10 @@
 
   //初始化数据
   async function initData() {
-    vrCategoryIdOptions.value = await retrieveVrCategoryAllApi();
     panoFunMenu.value = await listAllVrFunMenuApi();
     panoIdData.value = await idListApi();
+
+    childrenGroups.value = [];
     if (recordId) {
       panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
       let data = panoramaData.value;
