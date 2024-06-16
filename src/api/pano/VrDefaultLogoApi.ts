@@ -76,3 +76,12 @@ export const listAllVrDefaultLogoApi = () => {
     url: `${Api.REST}/listAll`,
   });
 };
+
+/**
+ * 默认logo-获取单个
+ */
+export const getOneByTypeVrDefaultLogoApi = (type: string) => {
+  return defHttp.get<VrDefaultLogoApiResult>({
+    url: `${Api.REST}/getOneByType/${type}`,
+  });
+};

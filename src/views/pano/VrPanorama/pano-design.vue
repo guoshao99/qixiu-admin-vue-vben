@@ -728,7 +728,7 @@
                       "
                       width="60px"
                       height="60px"
-                      :src="getImageUrl('logo.jpg')"
+                      :src="systemDefaultLogo || getImageUrl('logo.jpg')"
                       class="Image-bQSkvr hyFyhU max-h-[100px] max-w-[100px]"
                     />
                     <img
@@ -1452,6 +1452,7 @@
     savePanoramaInfoApi,
     idListApi,
   } from '@/api/pano/VrPanoramaApi';
+  import { getOneByTypeVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
@@ -1467,6 +1468,7 @@
 
   const emit = defineEmits(['success', 'close']);
   let recordId: string;
+  let systemDefaultLogo = ref(null);
   let saveBtnFlag = ref(false);
   //页面所有表单数据
   // 1、全景基本信息（所属当前全景）
@@ -1580,6 +1582,10 @@
         panoSceneData.value = data.vrPanoramaScene.filter((item) => item.groupId == groupId);
       }
     }
+    //系统默认logo
+    getOneByTypeVrDefaultLogoApi('DEFAULT_LOGO').then((result) => {
+      systemDefaultLogo.value = result?.logoUrl;
+    });
   }
 
   /**
