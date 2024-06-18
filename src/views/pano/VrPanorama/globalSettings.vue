@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-280 flex-shrink-0 bg-black">
+  <div class="relative w-250 flex-shrink-0 bg-black">
     <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
       <div
         style="
