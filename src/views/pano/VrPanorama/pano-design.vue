@@ -302,6 +302,28 @@
                   <div class="absolute inset-0 viewer-container" id="krp">
                     <div id="panoramaViewer" class="canvas-box" v-show="currentSceneImage"> </div>
                   </div>
+                  <!---字幕-->
+                  <!-- <div class="absolute top-0 left-0 right-0">
+                    <div class="height: 30px; overflow: hidden;">
+                      <div
+                        class="pointer-events: auto; transform: translateY(0px); transition: transform 0.3s linear 0s;"
+                      >
+                        <div
+                          class="pano-notice-bar block-horizontal-layout block-align-center subtitles-text"
+                          style="
+                            background: rgba(0, 0, 0, 0.5);
+                            height: 30px;
+                            font-size: 16px;
+                            letter-spacing: 0px;
+                          "
+                        >
+                          <a class="pano-notice-bar-content">
+                            字幕字幕字幕字幕字幕字幕字幕字幕字幕字幕字幕字幕
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div> -->
                   <div class="absolute flex left-10 bottom-0">
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.sceneSelectionSwitch"
@@ -317,7 +339,7 @@
                       <div class="Theme8CustomText">场景选择</div>
                     </div>
                   </div>
-                  <div class="absolute top-20 left-20">
+                  <div class="absolute top-35 left-20">
                     <div class="mb-15 flex items-center" style="color: rgb(255, 255, 255)">
                       <div v-if="panoramaData.vrPanoramaSetting?.showCreatorNickname" class="mr-20"
                         >创作者：{{
@@ -352,7 +374,7 @@
                       class="Image-bQSkvr hyFyhU max-h-[100px] max-w-[100px]"
                     />
                   </div>
-                  <div class="absolute right-15 top-15 flex flex-col">
+                  <div class="absolute right-15 top-35 flex flex-col">
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.fullScreenSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
@@ -1388,11 +1410,23 @@
         });
       }
       groups.splice(index, 1);
-      panoFirstGroupSelectIndex.value = 0;
+      //是否选中分组
+      if (index < panoFirstGroupSelectIndex.value) {
+        panoFirstGroupSelectIndex.value = panoFirstGroupSelectIndex.value - 1;
+      } else if (index == panoFirstGroupSelectIndex.value) {
+        panoFirstGroupSelectIndex.value = 0;
+        panoSceneSelectIndex.value = 0;
+      }
+      panoTwoGroupSelectIndex.value = 0;
     } else {
       deletedGroupIds.value.push(childrenGroups.value[index].id);
       groups[panoFirstGroupSelectIndex.value].children.splice(index, 1);
-      panoTwoGroupSelectIndex.value = 0;
+      if (index < panoTwoGroupSelectIndex.value) {
+        panoTwoGroupSelectIndex.value = panoTwoGroupSelectIndex.value - 1;
+      } else if (index == panoTwoGroupSelectIndex.value) {
+        panoTwoGroupSelectIndex.value = 0;
+        panoSceneSelectIndex.value = 0;
+      }
     }
     childrenGroups.value = groups[panoFirstGroupSelectIndex.value].children;
     handleSceneDeleteByGroupId();
@@ -1453,7 +1487,9 @@
         //删除场景业务代码
         let scenes = panoramaData.value.vrPanoramaScene;
         deletedSceneIds.value.push(item.id);
-
+        let currIndex = panoSceneSelectIndex.value;
+        let delSceneId = item.id;
+        let currSceneId = panoSceneData.value[panoSceneSelectIndex.value].id;
         let delIndex = -1;
         for (let i = 0; i < scenes.length; i++) {
           if (scenes[i].id === item.id) {
@@ -1461,10 +1497,23 @@
             break;
           }
         }
+        //删除数据的下标
+        let delSceneDataIndex = panoSceneData.value.findIndex((item) => item.id == delSceneId);
         panoramaData.value.vrPanoramaScene.splice(delIndex, 1);
-
         let groupId = getSelectGroupId();
         panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+
+        //当前场景是否选中的情况
+        if (currSceneId == item.id) {
+          panoSceneSelectIndex.value = 0;
+          let firstSceneObj = panoSceneData.value.length > 0 ? panoSceneData.value[0] : null;
+          currentSceneImage.value = firstSceneObj?.sceneImage;
+          restViewer();
+        } else {
+          if (delSceneDataIndex < currIndex) {
+            panoSceneSelectIndex.value = panoSceneSelectIndex.value - 1;
+          }
+        }
       },
       onCancel() {},
     });
@@ -1490,6 +1539,9 @@
     );
     let groupId = getSelectGroupId();
     panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+    let sceneObj = panoSceneData.value[panoSceneSelectIndex.value];
+    currentSceneImage.value = sceneObj?.sceneImage;
+    restViewer();
   }
 
   /**
@@ -1515,6 +1567,12 @@
     panoramaData.value.vrPanoramaScene[index] = callbackData;
     const showIndex = panoSceneData.value.findIndex((item) => item.id == callbackData.id);
     panoSceneData.value[showIndex] = callbackData;
+    //判断当前场景是否选中的情况，选择则更新场景
+    let updateSceneObj = panoSceneData.value[panoSceneSelectIndex.value];
+    if (updateSceneObj.id == callbackData.id) {
+      currentSceneImage.value = updateSceneObj.sceneImage;
+      restViewer();
+    }
   }
 
   //底部-场景图点击事件
@@ -1587,6 +1645,13 @@
     if (viewerInstance) {
       viewerInstance.destroy();
     }
+  }
+  /**
+   * 重置全景
+   */
+  function restViewer() {
+    viewerDestroy();
+    initPanoramaViewer();
   }
   // 全景图展示 end
 
