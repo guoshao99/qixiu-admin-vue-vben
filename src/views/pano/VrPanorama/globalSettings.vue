@@ -2831,6 +2831,6 @@
   }
 </script>
 <style scoped>
-  @import './pano-design.less';
-  @import './globalSetting.less';
+  @import './pano-design.scss';
+  @import './globalSetting.scss';
 </style>

@@ -1738,5 +1738,5 @@
   }
 </script>
 <style scoped>
-  @import './pano-design.less';
+  @import './pano-design.scss';
 </style>
