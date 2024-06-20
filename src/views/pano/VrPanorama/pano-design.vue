@@ -1091,6 +1091,7 @@
   import { getOneByTypeVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { useMessage } from '@/hooks/web/useMessage';
   import { Viewer } from '@photo-sphere-viewer/core';
+  import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
   import '@photo-sphere-viewer/core/index.css';
 
   const { createMessage } = useMessage();
@@ -1627,6 +1628,15 @@
         loadError: '无法加载全景图',
         webglError: '您的浏览器似乎不支持WebGL',
       },
+      plugins: [
+        [
+          AutorotatePlugin,
+          {
+            autostartDelay: 1000,
+            autorotatePitch: '3deg',
+          },
+        ],
+      ],
     });
     panoramaEventListener();
   }
