@@ -1402,7 +1402,7 @@
                     <div class="mt-20">
                       <div class="mt-20">
                         <div class="mb-10 flex items-center">
-                          <div>背景颜色：</div>
+                          <div>画布背景颜色：</div>
                         </div>
                         <div class="relative">
                           <Popover trigger="click" v-model:open="colorPickerPopover.bgColor" @openChange="popoverOpenChange">

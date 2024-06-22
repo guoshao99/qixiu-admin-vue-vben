@@ -1632,8 +1632,8 @@
         [
           AutorotatePlugin,
           {
-            autostartDelay: 1000,
-            autorotatePitch: '3deg',
+            autostartDelay: 2000,
+            autorotatePitch: '1deg',
           },
         ],
       ],
