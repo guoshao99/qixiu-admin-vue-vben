@@ -336,11 +336,11 @@
                         class="Theme8CustomButtonImgWp"
                         alt=""
                       />
-                      <div class="Theme8CustomText">场景选择</div>
+                      <div class="Theme8CustomText" :style="'color:' + panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor">场景选择</div>
                     </div>
                   </div>
                   <div class="absolute top-35 left-20">
-                    <div class="mb-15 flex items-center" style="color: rgb(255, 255, 255)">
+                    <div class="mb-15 flex items-center" :style="'color:' + panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor">
                       <div v-if="panoramaData.vrPanoramaSetting?.showCreatorNickname" class="mr-20"
                         >创作者：{{
                           panoramaData.vrPanorama ? panoramaData.vrPanorama.author : ''
@@ -378,30 +378,66 @@
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.fullScreenSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
-                      style="
-                        background-color: rgba(0, 0, 0, 0.3);
-                        border: 1px solid rgba(0, 0, 0, 0.6);
+                      :style="
+                        'background-color: ' + panoramaData.vrPanoramaSetting?.pageColorConfig.buttonDefaultColor
                       "
                     >
-                      <svg width="20" height="20" xmlns:xlink="http://www.w3.org/1999/xlink">
+                      <svg
+                        t="1718957699198"
+                        class="icon"
+                        viewBox="0 0 1024 1024"
+                        version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        p-id="2543"
+                        width="20"
+                        height="20"
+                      >
                         <path
-                          fill="rgba(255,255,255,1)"
-                          fill-rule="evenodd"
-                          d="M6 2H2v4h1V3h3V2Zm8 0h4v4h-1V3h-3V2Zm2 2H4v12h12V4ZM5 15V5h10v10H5Zm-3 3v-4h1v3h3v1H2Zm12-1v1h4v-4h-1v3h-3Z"
+                          d="M547.4 197.4v46l200.3 0.1L546.1 444l32.4 32.6 201.9-200.7v200.9h46V197.5zM471.4 584.4l-32.6-32.6L243.6 747V547.9h-46v278.7h279v-46H275z"
+                          p-id="2544"
+                          :fill="
+                            panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor
+                          "
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
+                      :style="
+                        'background-color: ' + panoramaData.vrPanoramaSetting?.pageColorConfig.buttonDefaultColor
+                      "
+                    >
+                      <svg
+                        t="1719019564696"
+                        class="icon"
+                        viewBox="0 0 1024 1024"
+                        version="1.1"
+                        xmlns="http://www.w3.org/2000/svg"
+                        p-id="8445"
+                        width="24"
+                        height="24"
+                      >
+                        <path
+                          d="M881.66796875 695.77929688c-1.23046875-12.65625-5.18554688-24.52148438-11.07421875-35.41992188h1.14257813V188.2109375c0-20.30273438-9.84375-39.63867188-26.98242188-53.0859375C823.74804688 118.77734375 795.0078125 113.06445312 767.76171875 119.83203125L394.578125 213.61132812c-35.06835938 8.7890625-58.62304688 36.2109375-58.62304688 68.29101563v414.58007813c-24.2578125-12.04101563-53.52539063-17.84179688-84.46289062-14.85351563-74.97070313 7.3828125-131.04492188 63.28125-125.06835938 124.8046875 5.625 56.953125 62.578125 98.87695313 130.60546876 98.87695313 5.36132813 0 10.81054688-0.26367188 16.25976562-0.79101563 74.97070313-7.3828125 131.04492188-63.28125 125.06835938-124.71679688 0-0.26367188-0.08789063-0.52734375-0.08789063-0.79101562h0.79101562V452.84960937l409.74609376-101.51367187V607.80078125c-22.06054688-8.7890625-47.37304688-12.74414063-73.91601563-10.10742188-74.97070313 7.3828125-131.04492188 63.28125-125.06835938 124.80468751 5.625 56.953125 62.578125 98.87695313 130.60546876 98.87695312 5.36132813 0 10.81054688-0.26367188 16.25976562-0.79101562 74.8828125-7.3828125 130.95703125-63.36914063 124.98046875-124.8046875zM267.13671875 841.85351563c-39.7265625 3.8671875-75.41015625-15.1171875-77.95898438-41.48437501-2.54882813-26.3671875 28.74023438-51.94335938 68.46679688-55.8984375 3.42773438-0.3515625 6.85546875-0.52734375 10.28320313-0.52734375 35.33203125 0 65.30273438 17.9296875 67.67578124 42.01171875 2.54882813 26.3671875-28.74023438 51.94335938-68.46679687 55.8984375z m131.8359375-451.84570313v-108.10546875c0-0.79101563 2.8125-5.09765625 10.8984375-7.11914063l373.27148438-93.69140624c9.31640625-2.37304688 18.28125 0.17578125 22.85156249 3.77929687 1.84570313 1.49414063 2.72460938 2.8125 2.72460938 3.33984375v100.28320313L398.97265625 390.0078125z m351.47460938 367.734375c-39.81445313 3.8671875-75.41015625-15.1171875-77.95898438-41.484375-2.54882813-26.3671875 28.74023438-51.94335938 68.46679688-55.8984375 3.42773438-0.3515625 6.85546875-0.52734375 10.28320312-0.52734375 35.33203125 0 65.30273438 17.9296875 67.67578125 42.01171875 2.54882813 26.45507813-28.74023438 52.03125-68.46679688 55.8984375z"
+                          :fill="
+                            panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor
+                          "
+                          p-id="8446"
                         />
                       </svg>
                     </div>
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.vrModeSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
-                      style="
-                        background-color: rgba(0, 0, 0, 0.3);
-                        border: 1px solid rgba(0, 0, 0, 0.6);
+                      :style="
+                        'background-color: ' + panoramaData.vrPanoramaSetting?.pageColorConfig.buttonDefaultColor
                       "
                     >
                       <svg width="20" height="20" xmlns:xlink="http://www.w3.org/1999/xlink">
                         <path
-                          fill="rgba(255,255,255,1)"
+                          :fill="
+                            panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor
+                          "
                           fill-rule="evenodd"
                           d="m13.095 16.19-2.478-3.431-.617-.854-.617.854-2.478 3.432H0V3.81h20v12.38h-6.905ZM10 10.198 6.393 15.19H1V4.81h18v10.38h-5.393L10 10.198Zm-4.762 1.232a2.381 2.381 0 1 0 0-4.762 2.381 2.381 0 0 0 0 4.762Zm11.905-2.381a2.381 2.381 0 1 1-4.762 0 2.381 2.381 0 0 1 4.762 0ZM6.214 8.07q.405.405.405.977t-.405.976q-.404.405-.976.405t-.977-.405q-.404-.404-.404-.976t.404-.977q.405-.404.977-.404t.976.404Zm9.929.977q0-.572-.405-.977-.404-.404-.976-.404t-.977.404q-.404.405-.404.977t.404.976q.405.405.977.405t.976-.405q.405-.404.405-.976Z"
                         />
@@ -410,14 +446,15 @@
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.viewpointSwitch"
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
-                      style="
-                        background-color: rgba(0, 0, 0, 0.3);
-                        border: 1px solid rgba(0, 0, 0, 0.6);
+                      :style="
+                        'background-color: ' + panoramaData.vrPanoramaSetting?.pageColorConfig.buttonDefaultColor
                       "
                     >
                       <svg width="20" height="20" xmlns:xlink="http://www.w3.org/1999/xlink">
                         <path
-                          fill="rgba(255,255,255,1)"
+                          :fill="
+                            panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor
+                          "
                           fill-rule="evenodd"
                           d="M10 15.532q-3.844 0-8.381-5.337l-.265-.312.254-.322Q5.628 4.468 10 4.468q4.371 0 8.392 5.093l.254.322-.265.312Q13.844 15.532 10 15.532Zm0-1q3.274 0 7.35-4.672Q13.752 5.468 10 5.468T2.65 9.86q4.076 4.672 7.35 4.672Zm3.097-4.661a3.097 3.097 0 1 1-6.194 0 3.097 3.097 0 0 1 6.194 0Zm-1 0q0-.868-.614-1.483-.614-.614-1.483-.614-.868 0-1.483.614-.614.615-.614 1.483 0 .869.614 1.483.615.614 1.483.614.869 0 1.483-.614.614-.614.614-1.483Z"
                         />
@@ -436,7 +473,7 @@
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
-                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">简介</div>
+                      <div class="mt-5 text-sm" :style="'color:' + panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor">简介</div>
                     </div>
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.shareSwitch"
@@ -446,7 +483,7 @@
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
-                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">分享</div>
+                      <div class="mt-5 text-sm" :style="'color:' + panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor">分享</div>
                     </div>
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.likeSwitch"
@@ -458,7 +495,7 @@
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
-                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">赞</div>
+                      <div class="mt-5 text-sm" :style="'color:' + panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor">赞</div>
                     </div>
                     <div
                       v-show="panoramaData.vrPanoramaSetting?.messageSwitch"
@@ -470,7 +507,7 @@
                         class="Image-bQSkvr hyFyhU"
                         style="height: 36px; width: 36px"
                       />
-                      <div class="mt-5 text-sm" style="color: rgb(255, 255, 255)">留言</div>
+                      <div class="mt-5 text-sm" :style="'color:' + panoramaData.vrPanoramaSetting?.pageColorConfig.fontIconDefaultColor">留言</div>
                     </div>
                   </div>
                 </div>
@@ -1619,7 +1656,7 @@
       caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
       minFov: 30,
       maxFov: 90,
-      touchmoveTwoFingers: true,
+      touchmoveTwoFingers: false,
       mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
       navbar: false,
       //loadingImg: '',

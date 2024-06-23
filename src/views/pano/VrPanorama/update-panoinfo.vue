@@ -1,6 +1,7 @@
 <template>
   <BasicModal
     width="700px"
+    heigh="700px"
     v-bind="$attrs"
     @register="register"
     :defaultFullscreen="false"
@@ -56,6 +57,7 @@
             <div @click="handleMp3SelectClick">选择背景音乐</div>
           </template>
         </a-input-search>
+        <div>自动播放在H5端部分浏览器需在用户交互时才能进行播放</div>
       </FormItem>
 
       <FormItem :wrapper-col="{ span: 16, offset: 16 }">
