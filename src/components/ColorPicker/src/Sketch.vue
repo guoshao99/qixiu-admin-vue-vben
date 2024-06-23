@@ -109,6 +109,10 @@
       type: String,
       default: 'hex6', // hex6/hex8/rgb/rgba
     },
+    isRtObj: {
+      type: Boolean,
+      default: true, // 确定后返回所有颜色值false 按照mode 值进行返回否则返回所有
+    },
   });
 
   const emits = defineEmits(['update:color', 'close']);
@@ -180,7 +184,12 @@
   const handleConfirm = () => {
     // console.log('props.mode', props.mode);
     // console.log('handleConfirm', (colorEnums.value as any)[props.mode]);
-    emits('update:color', (colorEnums.value as any)[props.mode]);
+    // emits('update:color', (colorEnums.value as any)[props.mode]);
+    if (props.isRtObj) {
+      emits('update:color', colorEnums.value);
+    } else {
+      emits('update:color', (colorEnums.value as any)[props.mode]);
+    }
   };
 
   // 输入框值变化,限制输入的值
