@@ -88,7 +88,15 @@
                 class="mx-5 h-16 w-16 flex-shrink-0 self-center"
               />
               <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">系统默认</div>
+                <div class="mr-5 text-black-gray" v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType == 'DEFAULT_LOGO'">
+                  系统默认
+                </div>
+                <div class="mr-5 text-black-gray" v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType == 'CUSTOM_LOGO'">
+                  自定义LOGO
+                </div>
+                <div class="mr-5 text-black-gray" v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType == 'NOT_DISPLAY'">
+                  不显示LOGO
+                </div>
                 <svg
                   width="16"
                   height="16"
@@ -229,7 +237,7 @@
             >
               场景选择
               <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">开启</div>
+                <div class="mr-5 text-black-gray">{{ panoramaData.vrPanoramaSetting?.sceneSelectionSwitch ? '开启' : '关闭' }}</div>
                 <svg
                   width="16"
                   height="16"
@@ -251,7 +259,7 @@
             >
               全局开关
               <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">10开4关</div>
+                <div class="mr-5 text-black-gray">设置</div>
                 <svg
                   width="16"
                   height="16"
@@ -273,7 +281,7 @@
             >
               互动功能
               <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">3开0关</div>
+                <div class="mr-5 text-black-gray">设置</div>
                 <svg
                   width="16"
                   height="16"
