@@ -20,7 +20,7 @@
       :wrapper-col="wrapperCol"
     >
       <FormItem ref="sceneName" label="场景名称" name="sceneName" :label-col="labelCol">
-        <a-input v-model:value="sceneInfoData.sceneName" maxlength="50" />
+        <a-input v-model:value="sceneInfoData.sceneName" :maxlength="50" />
       </FormItem>
       <FormItem ref="sceneImage" label="场景图" name="sceneImage" :label-col="labelCol">
         <a-input type="hidden" v-model:value="sceneInfoData.sceneImage" />
@@ -86,7 +86,7 @@
   });
   const { createMessage } = useMessage();
 
-  const emit = defineEmits(['success']);
+  const emit = defineEmits(['success', 'register']);
 
   let sceneInfoData = reactive({});
   const wrapperCol = { span: 16 };

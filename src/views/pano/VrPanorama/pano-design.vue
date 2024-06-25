@@ -1277,7 +1277,7 @@
             <Input
               v-model:value="operGroupName"
               allowClear
-              maxlength="50"
+              :maxlength="50"
               showCount
               class="group-input w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black"
               placeholder="请输入分组名称"
@@ -1330,7 +1330,7 @@
     return path.href;
   }
 
-  const emit = defineEmits(['success', 'close']);
+  const emit = defineEmits(['success', 'close', 'register']);
   let recordId: string;
   let systemDefaultLogo = ref(null);
   let saveBtnFlag = ref(false);

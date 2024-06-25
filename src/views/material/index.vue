@@ -8,6 +8,8 @@
     :destroyOnClose="true"
     :maskClosable="false"
     @ok="handleSceneSelectRows"
+    :defaultFullscreen="false"
+    :canFullscreen="false"
   >
     <div class="container">
       <div class="left-pane">
@@ -145,7 +147,7 @@
     return path.href;
   }
 
-  const emit = defineEmits(['success']);
+  const emit = defineEmits(['success', 'register']);
   const modalZindex = 1031;
   const categoryOpenModalStatus = ref(false);
   const ossFileCategorys = ref([]);

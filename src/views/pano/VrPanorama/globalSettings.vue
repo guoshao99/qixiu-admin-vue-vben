@@ -2681,10 +2681,11 @@
   const checkedChildren = ref('开');
   const unCheckedChildren = ref('关');
 
-  init();
+  Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
+  customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
+
   async function init() {
-    console.log('收到数据', props);
-    console.log('收到数据', props.data);
+    // console.log('收到数据', props.data);
     retrieveVrCategoryAllApi().then((result) => {
       vrCategoryIdOptions.value = result;
     });
@@ -2695,8 +2696,8 @@
     listByUnderCaseKeySysDataDictApi(underCaseKeys).then((result) => {
       pageDefaultColors = result;
     });
-    Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
-    customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
+    // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
+    // customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
     initDefaultLogoData();
     initDefaultPageColorData();
   }
