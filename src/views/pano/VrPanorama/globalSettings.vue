@@ -3088,6 +3088,6 @@
   }
 </script>
 <style scoped>
-  @import './pano-design.scss';
-  @import './globalSetting.scss';
+  @import './css/pano-design.scss';
+  @import './css/globalSetting.scss';
 </style>

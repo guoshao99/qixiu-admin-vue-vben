@@ -67,3 +67,12 @@ export const listByUnderCaseKeySysDataDictApi = (underCaseKeys: string[]) => {
     },
   });
 };
+
+/**
+ * 数据字典-根据下划线key获取数据
+ */
+export const getOneByUnderCaseKeySysDataDictApi = (underCaseKey: string) => {
+  return defHttp.get<SysDataDictApiResult[]>({
+    url: Api.REST + `/getOneByUnderCaseKey/${underCaseKey}`,
+  });
+};

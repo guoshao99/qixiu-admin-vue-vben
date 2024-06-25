@@ -10,6 +10,7 @@
     :showCancelBtn="false"
     :showOkBtn="false"
     title="修改场景"
+    :footer="null"
   >
     <Form
       layout="horizontal"

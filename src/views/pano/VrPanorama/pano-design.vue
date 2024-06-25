@@ -48,6 +48,7 @@
             </button> -->
           </div>
           <button
+            @click.stop="handleShareClick"
             class="Button-jTjrsS fToPnQ ml-auto flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
           >
             <img :src="getImageUrl('code_share.png')" class="Icon-dCXBMr bFdKfA" />
@@ -506,9 +507,9 @@
                         }}</div
                       >
                       <div v-if="panoramaData.vrPanoramaSetting?.pageViewSwitch"
-                        >{{
+                        >人气：{{
                           panoramaData.vrPanorama ? panoramaData.vrPanorama.pageView : ''
-                        }}人来过</div
+                        }}</div
                       >
                     </div>
                     <img
@@ -1292,6 +1293,8 @@
     <VrUpdatePanoinfo @register="registerUpdatePanoInfo" @success="handleSceneUpdateSuccess" />
     <!--素材库组件-->
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
+    <!--分享页面-->
+    <SharePage @register="registerSharePage" />
   </BasicModal>
 </template>
 <script lang="ts" setup>
@@ -1302,6 +1305,7 @@
   import VrUpdatePanoinfo from './update-panoinfo.vue';
   import GlobalSettings from './globalSettings.vue';
   import MaterialIndex from '@/views/material/index.vue';
+  import SharePage from './sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
   import {
     retrieveVrPanoramaInfoApi,
@@ -1390,7 +1394,6 @@
   const currentSceneImage = ref('');
   const deletedSceneIds = ref([]);
   const showSceneEffect = ref(false);
-
   //全景viewer 实例
   let viewerInstance = null;
 
@@ -1411,6 +1414,8 @@
   const [registerUpdatePanoInfo, { openModal: openModalUpdatePanoInfo }] = useModal();
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
+  //分享页面弹窗
+  const [registerSharePage, { openModal: openSharePage }] = useModal();
 
   //初始化数据
   async function initData() {
@@ -1939,6 +1944,15 @@
     panoramaData.value = callbackData;
     pageColorConfig.value = panoramaData.value.vrPanoramaSetting?.pageColorConfig;
   }
+
+  //分享
+  function handleShareClick() {
+    openSharePage(true, {
+      data: {
+        recordId: recordId,
+      },
+    });
+  }
   /**
    * 保存成功，清空数据
    */
@@ -1979,5 +1993,5 @@
   }
 </script>
 <style scoped>
-  @import './pano-design.scss';
+  @import './css/pano-design.scss';
 </style>
