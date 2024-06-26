@@ -55,6 +55,7 @@
             <div class="ml-5">分享</div>
           </button>
           <button
+            @click.stop="handlePreviewPano"
             class="Button-jTjrsS fToPnQ ml-10 flex-shrink-0 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#28 hover:bg-black-#34 h-30 text-base"
           >
             <img :src="getImageUrl('yulan.png')" class="Icon-dCXBMr bFdKfA" />
@@ -518,7 +519,7 @@
                       "
                       width="60px"
                       height="60px"
-                      :src="systemDefaultLogo || getImageUrl('logo.jpg')"
+                      :src="systemDefaultLogo"
                       class="Image-bQSkvr hyFyhU max-h-[100px] max-w-[100px]"
                     />
                     <img
@@ -1313,12 +1314,13 @@
     idListApi,
   } from '@/api/pano/VrPanoramaApi';
   import { getOneByTypeVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
+  import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
   import { Viewer } from '@photo-sphere-viewer/core';
   import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
   import '@photo-sphere-viewer/core/index.css';
   import { hexToRGBA } from '/@/utils/color';
-
+  import staticLogo from '@/assets/images/logo.png';
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   //获取本地图片
@@ -1394,6 +1396,11 @@
   const currentSceneImage = ref('');
   const deletedSceneIds = ref([]);
   const showSceneEffect = ref(false);
+
+  //预览分享使用，目前跳转到其它站点，可以在当前后台系统进行研发
+  const siteDomain = ref('');
+  const panoLink = ref('');
+
   //全景viewer 实例
   let viewerInstance = null;
 
@@ -1452,7 +1459,7 @@
     }
     //系统默认logo
     getOneByTypeVrDefaultLogoApi('DEFAULT_LOGO').then((result) => {
-      systemDefaultLogo.value = result?.logoUrl;
+      systemDefaultLogo.value = result?.logoUrl || staticLogo;
     });
 
     //修改背景色只有四16进制才修改
@@ -1464,6 +1471,20 @@
       );
     }
     pageColorConfig.value = panoramaData.value.vrPanoramaSetting?.pageColorConfig;
+  }
+
+  async function handlePreviewPano() {
+    const dictList = await listByUnderCaseKeySysDataDictApi(['pano_link', 'site_domain']);
+    dictList.forEach((item) => {
+      if (item.underCaseKey === 'pano_link') {
+        panoLink.value = item.value.replace('{recordId}', recordId);
+      }
+      if (item.underCaseKey === 'site_domain') {
+        siteDomain.value = item.value;
+      }
+    });
+    panoLink.value = siteDomain.value + panoLink.value;
+    window.open(panoLink.value, '_blank');
   }
 
   /**
