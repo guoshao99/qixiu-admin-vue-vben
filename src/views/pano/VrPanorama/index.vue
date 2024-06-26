@@ -3,13 +3,13 @@
     <BasicTable @register="registerTable">
       <template #toolbar>
         <!--    新增按钮    -->
-        <a-button
+        <!-- <a-button
           v-if="hasPermission('VrPanorama:create')"
           type="primary"
           @click="handlePanoDesign"
         >
           设计
-        </a-button>
+        </a-button> -->
         <!--    新增按钮    -->
         <a-button v-if="hasPermission('VrPanorama:create')" type="primary" @click="handleInsert">
           新增

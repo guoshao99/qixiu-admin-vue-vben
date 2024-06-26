@@ -562,6 +562,11 @@
                       </svg>
                     </div>
                     <div
+                      v-show="
+                        panoSceneData?.length > 0
+                          ? panoSceneData[panoSceneSelectIndex].audio
+                          : false
+                      "
                       class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
                       :style="
                         'background-color: ' +
@@ -1474,6 +1479,10 @@
   }
 
   async function handlePreviewPano() {
+    if (!recordId) {
+      createMessage.error('全景参数错误');
+      return;
+    }
     const dictList = await listByUnderCaseKeySysDataDictApi(['pano_link', 'site_domain']);
     dictList.forEach((item) => {
       if (item.underCaseKey === 'pano_link') {
