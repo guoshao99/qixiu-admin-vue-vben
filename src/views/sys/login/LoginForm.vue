@@ -177,9 +177,9 @@
   };
 
   const formData = reactive({
-    // Helio: 默认账号密码修改为 `admin`
-    account: 'admin',
-    password: 'admin',
+    // 默认账号密码修改为 `admin`
+    account: '',
+    password: '',
   });
 
   const { validForm } = useFormValid(formRef);
