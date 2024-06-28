@@ -132,7 +132,7 @@
     insertOssFileCategoryApi,
     listAllOssFileCategoryApi,
   } from '@/api/oss/OssFileCategoryApi';
-  import { listOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
+  import { fileListOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
@@ -170,7 +170,7 @@
   const [registerTable, { reload, getSelectRows }] = useTable({
     title: '素材列表',
     //dataSource: data,
-    api: listOssFileInfoApi,
+    api: fileListOssFileInfoApi,
     columns: columnsMate,
     formConfig: {
       /*

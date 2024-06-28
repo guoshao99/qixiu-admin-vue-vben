@@ -80,3 +80,22 @@ export const updateOssFileInfoApi = (id: string, updateForm: OssFileInfoInsertOr
     params: updateForm,
   });
 };
+
+/**
+ * 上传文件信息-分页列表
+ */
+export const fileListOssFileInfoApi = (queryForm: any) => {
+  // 选择的是日期，补全时分秒部分
+  if (queryForm.beginAt) {
+    queryForm.beginAt += ' 00:00:00';
+  }
+
+  if (queryForm.endAt) {
+    queryForm.endAt += ' 23:59:59';
+  }
+
+  return defHttp.get<OssFileInfoApiResult[]>({
+    url: Api.REST + `/fileList`,
+    params: queryForm,
+  });
+};
