@@ -129,7 +129,7 @@
   import { UploadFile } from '@/components/Upload';
   import { uploadApi } from '@/api/sys/upload';
   import {
-    insertOssFileCategoryApi,
+    insertCategoryOssFileCategoryApi,
     listAllOssFileCategoryApi,
   } from '@/api/oss/OssFileCategoryApi';
   import { fileListOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
@@ -240,7 +240,7 @@
   function handleOkOrCancelCategory(flag: boolean) {
     if (flag) {
       categoryForm.value.categoryType = categoryType.value;
-      insertOssFileCategoryApi(categoryForm.value).then((ofc) => {
+      insertCategoryOssFileCategoryApi(categoryForm.value).then((ofc) => {
         createMessage.success('新增成功');
         listAllOssFileCategoryApi(categoryType.value).then((result) => {
           ossFileCategorys.value = result;

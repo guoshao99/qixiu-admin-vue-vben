@@ -80,3 +80,13 @@ export const listAllOssFileCategoryApi = (type: string) => {
     url: Api.REST + `/all?type=${type}`,
   });
 };
+
+/**
+ * 文件分类-新增无权限
+ */
+export const insertCategoryOssFileCategoryApi = (insertForm: OssFileCategoryInsertOrUpdateForm) => {
+  return defHttp.post<void>({
+    url: Api.REST + `/insertCategory`,
+    params: insertForm,
+  });
+};
