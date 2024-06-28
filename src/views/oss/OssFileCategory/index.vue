@@ -4,9 +4,16 @@
       <template #toolbar>
         <!--    新增按钮    -->
         <a-button
+          v-if="hasPermission('OssFileCategory:superAdmin:insert')"
+          type="primary"
+          @click="handleInsert(true)"
+        >
+          超级租户新增
+        </a-button>
+        <a-button
           v-if="hasPermission('OssFileCategory:create')"
           type="primary"
-          @click="handleInsert"
+          @click="handleInsert(false)"
         >
           新增
         </a-button>
@@ -25,7 +32,7 @@
               tooltip: '编辑',
               ifShow: hasPermission('OssFileCategory:update'),
               icon: 'clarity:note-edit-line',
-              onClick: handleUpdate.bind(null, record),
+              onClick: handleUpdate.bind(null, record, false),
             },
             {
               tooltip: '删除',
@@ -96,19 +103,21 @@
   /**
    * 单击新增按钮事件
    */
-  function handleInsert() {
+  function handleInsert(isSuperBtn: boolean) {
     openUpdateDrawer(true, {
       isUpdateView: false,
+      isSuperBtn: isSuperBtn,
     });
   }
 
   /**
    * 单击编辑按钮事件
    */
-  function handleUpdate(record: Recordable) {
+  function handleUpdate(record: Recordable, isSuperBtn: boolean) {
     openUpdateDrawer(true, {
       record,
       isUpdateView: true,
+      isSuperBtn: isSuperBtn,
     });
   }
 

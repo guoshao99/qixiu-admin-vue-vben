@@ -18,10 +18,12 @@
   import { insertOssFileCategoryApi, updateOssFileCategoryApi } from '@/api/oss/OssFileCategoryApi';
 
   const isUpdateView = ref(true);
+  const isSuperBtn = ref(false);
   let recordId: string;
   const getTitle = computed(() => (!unref(isUpdateView) ? '新增' : '编辑'));
 
-  const [registerForm, { resetFields, setFieldsValue, validate }] = useForm({
+
+  const [registerForm, { resetFields, setFieldsValue, validate, updateSchema }] = useForm({
     labelCol: {
       span: 4,
     },
@@ -37,13 +39,19 @@
     resetFields();
     setDrawerProps({ confirmLoading: false });
     isUpdateView.value = !!data?.isUpdateView;
-
+    isSuperBtn.value = !!data?.isSuperBtn;
     if (unref(isUpdateView)) {
       setFieldsValue({
         ...data.record,
       });
     }
-
+    if (!isUpdateView.value) {
+      // 分类类型动态变更，通过列表页面的按钮变化
+      updateSchema({
+        field: 'categoryType',
+        defaultValue: !isSuperBtn.value ? 'USER' : 'SYSTEM',
+      });
+    }
     // 主键ID
     recordId = data.record?.id || null;
   });

@@ -84,22 +84,23 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     field: 'categoryType',
     label: '分类类型',
     required: true,
-    component: 'Select',
+    component: 'Input',
     rules: [{ required: true }],
-    defaultValue: 'SYSTEM',
+    // defaultValue: 'SYSTEM',
     componentProps: {
-      options: [
-        {
-          label: '系统数据',
-          value: 'SYSTEM',
-          key: 'SYSTEM',
-        },
-        {
-          label: '用户数据',
-          value: 'USER',
-          key: 'USER',
-        },
-      ],
+      disabled: true,
+      // options: [
+      //   {
+      //     label: '系统数据',
+      //     value: 'SYSTEM',
+      //     key: 'SYSTEM',
+      //   },
+      //   {
+      //     label: '用户数据',
+      //     value: 'USER',
+      //     key: 'USER',
+      //   },
+      // ],
     },
   },
   {
