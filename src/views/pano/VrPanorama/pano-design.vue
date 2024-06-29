@@ -1618,6 +1618,8 @@
    * 底部-分组模态框确定按钮事件
    */
   function bottomGroupOpenModalOkClick() {
+    let isExistChildren = childrenGroups.value.length > 0;
+
     let editIndex = bottomGroupOpenModaOperationIndex.value;
     panoramaGroupForm.value.groupName = operGroupName.value;
     if (editIndex >= 0) {
@@ -1638,11 +1640,23 @@
         panoramaGroupForm.value.children = [];
         panoramaData.value.vrPanoramaGroup.push(panoramaGroupForm.value);
       } else {
+        let groupId = panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].id;
         panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children.push(
           panoramaGroupForm.value,
         );
         childrenGroups.value =
           panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children;
+        const isExistPano = panoSceneData.value.length > 0;
+        //判断是否有场景数据&无二级分组，如果有则把场景数据放在刚刚添加的分组下
+        if (isExistPano && !isExistChildren) {
+          let twoGroupId = childrenGroups.value[0].id;
+          panoramaData.value.vrPanoramaScene.forEach((pItem) => {
+            if (pItem.groupId === groupId) {
+              pItem.groupId = twoGroupId;
+            }
+          });
+          panoSceneData.value = panoramaData.value.vrPanoramaScene.filter((pItem) => pItem.groupId == twoGroupId);
+        }
       }
     }
     operGroupName.value = '';
