@@ -1891,7 +1891,17 @@
     let panoData = panoramaData.value;
     //拖动不同的元素不同业务
     if (draggedType.value == 'SCENE') {
-      if (type === 'SCENE') return;
+      if (type === 'SCENE') {
+        //排序
+        if (draggedIndex.value !== index) {
+          const source = panoSceneData.value[draggedIndex.value];
+          panoSceneData.value.splice(draggedIndex.value, 1);
+          panoSceneData.value.splice(index, 0, source);
+          panoSceneSelectIndex.value =
+            panoSceneSelectIndex.value == draggedIndex.value ? index : panoSceneSelectIndex.value;
+        }
+        return;
+      }
       let groupId = null;
       if (type === 'GROUP') {
         let isExists = isExistsTwoGroup(index);
@@ -1915,8 +1925,31 @@
         panoData.vrPanoramaGroup[index].children.push(draggedItem.value);
         childrenGroups.splice(draggedIndex.value, 1);
       }
+
+      //排序
+      if (draggedIndex.value !== index) {
+        const source = childrenGroups.value[draggedIndex.value];
+        childrenGroups.value.splice(draggedIndex.value, 1);
+        childrenGroups.value.splice(index, 0, source);
+        panoTwoGroupSelectIndex.value =
+          panoTwoGroupSelectIndex.value == draggedIndex.value
+            ? index
+            : panoTwoGroupSelectIndex.value;
+        //赋值到原始数据
+        panoData.vrPanoramaGroup[panoFirstGroupSelectIndex.value].children = childrenGroups.value;
+      }
     } else if (draggedType.value == 'GROUP') {
-      console.log('GROUP')
+      //排序
+      if (draggedIndex.value !== index) {
+        const source = panoData.vrPanoramaGroup[draggedIndex.value];
+        panoData.vrPanoramaGroup.splice(draggedIndex.value, 1);
+        panoData.vrPanoramaGroup.splice(index, 0, source);
+        // 排序变化后目标对象的索引变成源对象的索引
+        panoFirstGroupSelectIndex.value =
+          panoFirstGroupSelectIndex.value == draggedIndex.value
+            ? index
+            : panoFirstGroupSelectIndex.value;
+      }
     }
   }
 
