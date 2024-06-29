@@ -739,6 +739,10 @@
                       >
                         <div class="-ml-5 flex items-center">
                           <div
+                            @dragstart="dragStart('GROUP', item, index, $event)"
+                            @drop="dragDrop('GROUP', item, index, $event)"
+                            @dragover.prevent
+                            draggable="true"
                             @click.stop="handleGroupClick(item, index)"
                             v-for="(item, index) in panoramaData.vrPanoramaGroup"
                             :key="index"
@@ -749,7 +753,6 @@
                                 : 'text-black-gray'
                             "
                             class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none"
-                            draggable="true"
                           >
                             <div class="truncate">{{ item.groupName }}</div>
                             <div
@@ -910,6 +913,10 @@
                         >
                           <div class="-ml-20 flex items-center">
                             <div
+                              @dragstart="dragStart('TWO_GROUP', item, index, $event)"
+                              @drop="dragDrop('TWO_GROUP', item, index, $event)"
+                              @dragover.prevent
+                              draggable="true"
                               @click.stop="handleGroupClick(item, index)"
                               v-for="(item, index) in childrenGroups"
                               :key="index"
@@ -919,7 +926,6 @@
                                   : 'text-black-gray hover:text-white'
                               "
                               class="ml-20 flex max-w-125px cursor-pointer items-center"
-                              draggable="true"
                             >
                               <div class="truncate">{{ item.groupName }}</div>
                               <div
@@ -1083,19 +1089,22 @@
                         >
                           <div class="-ml-10 flex items-center">
                             <div
+                              @dragstart="dragStart('SCENE', item, index, $event)"
+                              @drop="dragDrop('SCENE', item, index, $event)"
+                              @dragover.prevent
+                              draggable="true"
                               @click.stop="handleSceneClick(item, index)"
                               :data-index="index"
                               v-for="(item, index) in panoSceneData"
                               :key="index"
                               class="relative ml-10 h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none"
-                              draggable="true"
                               ><img
                                 :class="panoSceneSelectIndex == index ? 'ring-2 ring-orange' : ''"
                                 class="Image-bQSkvr hyFyhU h-full w-full rounded"
                                 :src="item.sceneCover"
                                 type="1"
                                 size="80"
-                                draggable="false"
+                                draggable="true"
                               />
                               <div
                                 class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm"
@@ -1104,7 +1113,7 @@
                               </div>
                               <img
                                 :src="getImageUrl('tupian_bs.png')"
-                                draggable="false"
+                                draggable="true"
                                 class="TypeMark__Icon-gZrabJ cOcOxF"
                               />
                               <div
@@ -1406,6 +1415,11 @@
   const siteDomain = ref('');
   const panoLink = ref('');
 
+  // 拖动元素变量
+  const draggedItem = ref(null);
+  const draggedType = ref(null);
+  const draggedIndex = ref(-1);
+
   //全景viewer 实例
   let viewerInstance = null;
 
@@ -1524,6 +1538,14 @@
       ? childrenGroups.value[panoTwoGroupSelectIndex.value].id
       : panoramaData.value.vrPanoramaGroup[panoFirstGroupSelectIndex.value].id;
     return groupId;
+  }
+
+  /**
+   * 选中的一级分组下是否存在二级分组
+   */
+  function isExistsTwoGroup(groupIndex) {
+    let data = panoramaData.value;
+    return data.vrPanoramaGroup[groupIndex].children.length > 0;
   }
 
   /**
@@ -1854,7 +1876,53 @@
     initPanoramaViewer();
   }
 
-  function handleSceneChoice () {
+  //拖动元素开始  begin 
+
+  function dragStart(type, item, index, event) {
+    draggedItem.value = item;
+    draggedType.value = type;
+    draggedIndex.value = index;
+    // event.dataTransfer.effectAllowed = 'move';
+    // event.dataTransfer.setData('id', item.id);
+  }
+
+  function dragDrop(type, item, index, event) {
+    // const id = event.dataTransfer.getData('id');
+    let panoData = panoramaData.value;
+    //拖动不同的元素不同业务
+    if (draggedType.value == 'SCENE') {
+      if (type === 'SCENE') return;
+      let groupId = null;
+      if (type === 'GROUP') {
+        let isExists = isExistsTwoGroup(index);
+        groupId = isExists ? panoData.vrPanoramaGroup[index].children[0].id : item.id;
+      } else if (type === 'TWO_GROUP') {
+        //放入二级分组
+        groupId = item.id;
+      }
+      //修改场景数据
+      panoData.vrPanoramaScene.forEach((sItem) => {
+        if (sItem.id == draggedItem.value.id) {
+          sItem.groupId = groupId;
+          return;
+        }
+      });
+      panoSceneData.value.splice(draggedIndex.value, 1);
+    } else if (draggedType.value == 'TWO_GROUP') {
+      if (type === 'GROUP') {
+        let groupId = panoData.vrPanoramaGroup[index].id;
+        draggedItem.value.parentId = groupId;
+        panoData.vrPanoramaGroup[index].children.push(draggedItem.value);
+        childrenGroups.splice(draggedIndex.value, 1);
+      }
+    } else if (draggedType.value == 'GROUP') {
+      console.log('GROUP')
+    }
+  }
+
+  //拖动元素结束  end
+
+  function handleSceneChoice() {
     showSceneEffect.value = showSceneEffect.value ? false : true;
   }
 
