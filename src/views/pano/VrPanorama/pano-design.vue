@@ -384,7 +384,7 @@
                                     >
                                       <div
                                         class="ImageMenuContent"
-                                        :style="'background-image: url(' + item.sceneImage + ');'"
+                                        :style="'background-image: url(' + item.sceneCover + ');'"
                                       >
                                         <div class="ImageMenuText css-sz498t">
                                           <div style="margin: 0px 5px">
