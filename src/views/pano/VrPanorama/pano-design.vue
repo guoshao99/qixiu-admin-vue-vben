@@ -2010,7 +2010,7 @@
       touchmoveTwoFingers: false,
       mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
       navbar: false,
-      //loadingImg: '',
+      loadingImg: 'src/assets/images/logo.png',
       loadingTxt: '加载中...',
       lang: {
         loadError: '无法加载全景图',
