@@ -9,8 +9,13 @@ enum Api {
  * 账号注册
  */
 export const registerApi = (params: RegisterTenantParams) => {
-  return defHttp.post<void>({
-    url: Api.REST,
-    params: params,
-  });
+  return defHttp.post<void>(
+    {
+      url: Api.REST,
+      params: params,
+    },
+    {
+      isTransformResponse: false,
+    },
+  );
 };

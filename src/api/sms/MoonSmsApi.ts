@@ -9,8 +9,13 @@ enum Api {
  * 发送验证码
  */
 export const sendSmsApi = (moonSmsParams: MoonSmsParams) => {
-  return defHttp.post<void>({
-    url: Api.REST,
-    params: moonSmsParams,
-  });
+  return defHttp.post<void>(
+    {
+      url: Api.REST,
+      params: moonSmsParams,
+    },
+    {
+      isTransformResponse: false,
+    },
+  );
 };

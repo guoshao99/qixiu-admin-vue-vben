@@ -4,6 +4,8 @@
 export enum ResultEnum {
   // Helio: 去除所有原定义枚举值；换成OK
   OK = 200,
+  HTTP_BAD_REQUEST = 400,
+  HTTP_INTERNAL_ERROR = 500,
 }
 
 /**

@@ -22,6 +22,8 @@ export function checkStatus(
 
   switch (status) {
     case 400:
+      error(`${msg}`);
+      return;
     case 403:
     case 406:
       // Helio: 增加对 406 状态码的处理；弹出后端返回的文案后，直接返回
