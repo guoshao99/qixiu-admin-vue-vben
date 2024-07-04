@@ -22,6 +22,7 @@
         <CountdownInput
           size="large"
           class="fix-auto-fill"
+          :beforeStartFunc="sendSmsApi"
           v-model:value="formData.sms"
           :placeholder="t('sys.login.smsCode')"
         />
@@ -73,6 +74,8 @@
   import { CountdownInput } from '@/components/CountDown';
   import { useI18n } from '@/hooks/web/useI18n';
   import { useLoginState, useFormRules, useFormValid, LoginStateEnum } from './useLogin';
+  import { sendSmsApi } from '@/api/sms/MoonSmsApi';
+  import { registerApi } from '@/api/sys/RegisterTenantApi';
 
   const FormItem = Form.Item;
   const InputPassword = Input.Password;
@@ -100,5 +103,6 @@
     const data = await validForm();
     if (!data) return;
     console.log(data);
+    await registerApi(data);
   }
 </script>
