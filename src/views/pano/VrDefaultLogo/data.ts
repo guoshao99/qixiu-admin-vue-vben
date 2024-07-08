@@ -7,6 +7,11 @@ import { uploadApi } from '@/api/sys/upload';
  */
 export const columns: BasicColumn[] = [
   {
+    title: '标题',
+    dataIndex: 'title',
+    width: 80,
+  },
+  {
     title: '类型',
     dataIndex: 'logoType',
     width: 80,
@@ -33,6 +38,13 @@ export const columns: BasicColumn[] = [
  */
 export const queryFormSchema: FormSchema[] = [
   {
+    field: 'title',
+    label: '标题',
+    component: 'Input',
+    componentProps: {},
+    colProps: { span: 8 },
+  },
+  {
     field: 'logoTypy',
     label: '类型',
     component: 'Input',
@@ -57,6 +69,10 @@ export const queryFormSchema: FormSchema[] = [
  * 查看详情表单
  */
 export const retrieveDetailFormSchema: DescItem[] = [
+  {
+    field: 'title',
+    label: '标题',
+  },
   {
     field: 'logoType',
     label: '类型',
@@ -89,6 +105,13 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     label: '主键ID',
     component: 'Render',
     ifShow: false,
+  },
+  {
+    field: 'title',
+    label: '标题',
+    required: true,
+    component: 'Input',
+    componentProps: {},
   },
   {
     field: 'logoType',
