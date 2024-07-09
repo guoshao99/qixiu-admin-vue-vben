@@ -1332,6 +1332,8 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { Viewer } from '@photo-sphere-viewer/core';
   import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
+  import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
+  import { VirtualTourPlugin } from '@photo-sphere-viewer/virtual-tour-plugin';
   import '@photo-sphere-viewer/core/index.css';
   import { hexToRGBA } from '/@/utils/color';
   import staticLogo from '@/assets/images/logo.png';
