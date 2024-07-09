@@ -1771,8 +1771,14 @@
         sceneName: rec.originalFilename,
       });
     });
+    let sceneLength = panoSceneData.value.length <= 1;
     let scenes = panoramaData.value.vrPanoramaScene;
     panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
+    if (sceneLength) {
+      //只有一条数据时重新初始化
+      currentSceneImage.value = panoSceneData.value[0].sceneImage;
+      restViewer();
+    }
   }
 
   /**
