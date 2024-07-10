@@ -1,6 +1,8 @@
 <template>
   <div class="relative w-250 flex-shrink-0 bg-black">
-    <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+    <div
+      v-show="menuType == MenuEnum.GLOBAL_SETTING"
+      style="position: relative; overflow: hidden; width: 100%; height: 100%">
       <div
         style="
           position: absolute;
@@ -2640,7 +2642,7 @@
   <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, h, reactive, defineProps } from 'vue';
+  import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
   import { useModal } from '/@/components/Modal';
   import { Sketch } from '/@/components/ColorPicker';
@@ -2661,8 +2663,14 @@
   import { listAllVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
+  import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
+  import { storeToRefs } from 'pinia';
+  import { MenuEnum } from '@/enums/panoramaMenu';
 
   const { createMessage } = useMessage();
+  const usePanoramaStore = usePanoramaStoreWithOut();
+  const statePanorama = storeToRefs(usePanoramaStore);
+
   //接受父组件传递的数据
   const props = defineProps(['data']);
   const emit = defineEmits(['success']);
@@ -2684,6 +2692,11 @@
     '#000080',
     '#006400',
   ]);
+
+  const menuType = ref(MenuEnum.GLOBAL_SETTING);
+  watch(statePanorama.menuType, (newValue, oldValue) => {
+    menuType.value = newValue;
+  });
 
   let saveBtnFlag = ref(false);
   const panoramaData = ref({});

@@ -1335,12 +1335,12 @@
   import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
   import { VirtualTourPlugin } from '@photo-sphere-viewer/virtual-tour-plugin';
   import '@photo-sphere-viewer/core/index.css';
+  import '@photo-sphere-viewer/markers-plugin/index.css';
   import { hexToRGBA } from '/@/utils/color';
   import staticLogo from '@/assets/images/logo.png';
-  import { usePanoramaStoreStoreWithOut } from '@/store/modules/panorama.ts';
+  import { usePanoramaStoreWithOut } from '@/store/modules/panorama.ts';
 
-  const panoramaStore = usePanoramaStoreStoreWithOut();
-
+  const panoramaStore = usePanoramaStoreWithOut();
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1378,6 +1378,7 @@
   const panoFunMenu = ref({});
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
+  const panoFunMenuSelType = ref('');
   //所有需要显示高亮色的元素class
   const iconClasss = [
     '.IconMore-iIkDoK',
@@ -1429,6 +1430,7 @@
 
   //全景viewer 实例
   let viewerInstance = null;
+  let markersPlugin = ref(null);
   let currViewerPosition = reactive({
     yaw: 0,
     pitch: 0,
@@ -2046,8 +2048,10 @@
         //     autorotateSpeed: '0.5rpm',
         //   },
         // ],
+        [MarkersPlugin],
       ],
     });
+    markersPlugin.value = viewerInstance.getPlugin(MarkersPlugin);
     panoramaEventListener();
   }
 
@@ -2120,6 +2124,8 @@
    */
   function funMenuClick(item, index) {
     panoFunMenuSelIndex.value = index;
+    panoFunMenuSelType.value = item.menuType;
+    panoramaStore.setMenuType(item.menuType);
   }
 
   /**
