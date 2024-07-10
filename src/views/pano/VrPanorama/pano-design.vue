@@ -1248,11 +1248,7 @@
             </div>
           </div>
           <!--全景全局设置-->
-          <GlobalSettings
-            :data="panoramaData"
-            @success="settingSuccess"
-            v-if="panoramaData.vrPanorama"
-          />
+          <GlobalSettings @success="settingSuccess" v-if="panoramaData.vrPanorama" />
         </div>
       </div>
     </div>
@@ -2173,6 +2169,7 @@
       .then((data) => {
         if (data.code == 200) {
           createMessage.success('保存成功');
+          panoramaStore.setPanoramaData(panoramaData.value);
           clearData();
         }
         saveBtnFlag.value = false;

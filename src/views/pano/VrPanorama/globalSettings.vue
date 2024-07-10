@@ -2668,11 +2668,9 @@
   import { MenuEnum } from '@/enums/panoramaMenuEnum';
 
   const { createMessage } = useMessage();
-  const usePanoramaStore = usePanoramaStoreWithOut();
-  const statePanorama = storeToRefs(usePanoramaStore);
+  const panoramaStore = usePanoramaStoreWithOut();
+  const statePanorama = storeToRefs(panoramaStore);
 
-  //接受父组件传递的数据
-  const props = defineProps(['data']);
   const emit = defineEmits(['success']);
   const predefineColors = ref([
     '#FF0000',
@@ -2700,6 +2698,11 @@
 
   let saveBtnFlag = ref(false);
   const panoramaData = ref({});
+  panoramaData.value = panoramaStore.getPanoramaData;
+  watch(statePanorama.panoramaData, (newValue, oldValue) => {
+    console.log(8888)
+    panoramaData.value = newValue;
+  });
 
   const vrCategoryIdOptions = ref([]);
   //右侧表单显隐控制状态
@@ -2762,7 +2765,7 @@
   const checkedChildren = ref('开');
   const unCheckedChildren = ref('关');
 
-  Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
+  // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
   customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
 
   async function init() {
@@ -3159,6 +3162,7 @@
         }
         saveBtnFlag.value = false;
         rightFormInfoSwitchStatus.value = false;
+        panoramaStore.setPanoramaData(panoramaData.value);
         emit('success', panoramaData.value);
       })
       .catch(() => {
