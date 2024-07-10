@@ -1337,6 +1337,10 @@
   import '@photo-sphere-viewer/core/index.css';
   import { hexToRGBA } from '/@/utils/color';
   import staticLogo from '@/assets/images/logo.png';
+  import { usePanoramaStoreStoreWithOut } from '@/store/modules/panorama.ts';
+
+  const panoramaStore = usePanoramaStoreStoreWithOut();
+
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1458,6 +1462,8 @@
     if (recordId) {
       panoramaData.value = await retrieveVrPanoramaInfoApi(recordId);
       let data = panoramaData.value;
+      panoramaStore.setPanoramaData(panoramaData.value);
+
       let isExists = data.vrPanoramaGroup.length > 0;
       let isExistsChildren = false;
       if (isExists) {
