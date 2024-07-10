@@ -88,13 +88,31 @@
                 class="mx-5 h-16 w-16 flex-shrink-0 self-center"
               />
               <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray" v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType == 'DEFAULT_LOGO'">
+                <div
+                  class="mr-5 text-black-gray"
+                  v-show="
+                    panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType ==
+                    'DEFAULT_LOGO'
+                  "
+                >
                   系统默认
                 </div>
-                <div class="mr-5 text-black-gray" v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType == 'CUSTOM_LOGO'">
+                <div
+                  class="mr-5 text-black-gray"
+                  v-show="
+                    panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType ==
+                    'CUSTOM_LOGO'
+                  "
+                >
                   自定义LOGO
                 </div>
-                <div class="mr-5 text-black-gray" v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType == 'NOT_DISPLAY'">
+                <div
+                  class="mr-5 text-black-gray"
+                  v-show="
+                    panoramaData.vrPanoramaSetting?.customLogoConfig.customLogoConfig.logoType ==
+                    'NOT_DISPLAY'
+                  "
+                >
                   不显示LOGO
                 </div>
                 <svg
@@ -237,7 +255,9 @@
             >
               场景选择
               <div class="flex-direction ml-auto flex">
-                <div class="mr-5 text-black-gray">{{ panoramaData.vrPanoramaSetting?.sceneSelectionSwitch ? '开启' : '关闭' }}</div>
+                <div class="mr-5 text-black-gray">{{
+                  panoramaData.vrPanoramaSetting?.sceneSelectionSwitch ? '开启' : '关闭'
+                }}</div>
                 <svg
                   width="16"
                   height="16"
@@ -1865,6 +1885,54 @@
                         >
                           编辑图标
                         </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    v-show="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
+                    class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      @click.stop="rightOpenOrShrink($event)"
+                      class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>选择栏设置</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <!-- <div class="mt-20 flex items-center justify-between"
+                        >切换分组时选中第一个场景
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.sceneSelectionSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div> -->
+                      <div class="mt-20 flex items-center justify-between"
+                        >打开作品时显示场景选择栏
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.sceneSelectionBar ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.sceneSelectionBar"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
                       </div>
                     </div>
                   </div>
