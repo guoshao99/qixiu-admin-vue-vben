@@ -1,8 +1,6 @@
 <template>
-  <div class="relative w-250 flex-shrink-0 bg-black">
-    <div
-      v-show="menuType == MenuEnum.GLOBAL_SETTING"
-      style="position: relative; overflow: hidden; width: 100%; height: 100%">
+  <div class="relative w-250 flex-shrink-0 bg-black" v-show="menuType == MenuEnum.GLOBAL_SETTING">
+    <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
       <div
         style="
           position: absolute;
