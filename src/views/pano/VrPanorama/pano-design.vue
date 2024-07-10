@@ -1337,6 +1337,7 @@
   import '@photo-sphere-viewer/core/index.css';
   import { hexToRGBA } from '/@/utils/color';
   import staticLogo from '@/assets/images/logo.png';
+
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   //获取本地图片
@@ -1424,6 +1425,10 @@
 
   //全景viewer 实例
   let viewerInstance = null;
+  let currViewerPosition = reactive({
+    yaw: 0,
+    pitch: 0,
+  });
 
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
@@ -1657,7 +1662,9 @@
               pItem.groupId = twoGroupId;
             }
           });
-          panoSceneData.value = panoramaData.value.vrPanoramaScene.filter((pItem) => pItem.groupId == twoGroupId);
+          panoSceneData.value = panoramaData.value.vrPanoramaScene.filter(
+            (pItem) => pItem.groupId == twoGroupId,
+          );
         }
       }
     }
@@ -1898,7 +1905,7 @@
     initPanoramaViewer();
   }
 
-  //拖动元素开始  begin 
+  //拖动元素开始  begin
 
   function dragStart(type, item, index, event) {
     draggedItem.value = item;
@@ -1945,7 +1952,7 @@
         let groupId = panoData.vrPanoramaGroup[index].id;
         draggedItem.value.parentId = groupId;
         panoData.vrPanoramaGroup[index].children.push(draggedItem.value);
-        childrenGroups.splice(draggedIndex.value, 1);
+        childrenGroups.value.splice(draggedIndex.value, 1);
       }
 
       //排序
@@ -2025,18 +2032,22 @@
         webglError: '您的浏览器似乎不支持WebGL',
       },
       plugins: [
-        [
-          AutorotatePlugin,
-          {
-            autostartDelay: 2000,
-            autorotatePitch: '1deg',
-            autorotateSpeed: '0.5rpm',
-          },
-        ],
+        // [
+        //   AutorotatePlugin,
+        //   {
+        //     autostartDelay: 2000,
+        //     autorotatePitch: '1deg',
+        //     autorotateSpeed: '0.5rpm',
+        //   },
+        // ],
       ],
     });
     panoramaEventListener();
   }
+
+  /**
+   * 全景事件
+   */
   function panoramaEventListener() {
     //双击时缩放到光标位置。
     viewerInstance.addEventListener('dblclick', ({ data }) => {
@@ -2046,6 +2057,23 @@
         zoom: 100,
         speed: 1000,
       });
+    });
+
+    //当全景图像已经加载并且观看者准备好执行第一次渲染时触发一次。
+    viewerInstance.addEventListener(
+      'ready',
+      () => {
+        let position = viewerInstance.getPosition();
+        currViewerPosition.yaw = position.yaw;
+        currViewerPosition.pitch = position.pitch;
+      },
+      { once: true },
+    );
+
+    //当视图偏航和/或俯仰改变时触发。
+    viewerInstance.addEventListener('position-updated', ({ position }) => {
+      currViewerPosition.yaw = position.yaw;
+      currViewerPosition.pitch = position.pitch;
     });
   }
   function viewerDestroy() {
