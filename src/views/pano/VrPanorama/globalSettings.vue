@@ -2665,7 +2665,7 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
-  import { MenuEnum } from '@/enums/panoramaMenu';
+  import { MenuEnum } from '@/enums/panoramaMenuEnum';
 
   const { createMessage } = useMessage();
   const usePanoramaStore = usePanoramaStoreWithOut();

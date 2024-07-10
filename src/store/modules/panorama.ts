@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { store } from '@/store';
-import { MenuEnum } from '@/enums/panoramaMenu';
+import { MenuEnum } from '@/enums/panoramaMenuEnum';
 
 interface PanoramaObject {
   panoramaData: {};
