@@ -1249,6 +1249,7 @@
           </div>
           <!--全景全局设置-->
           <GlobalSettings @success="settingSuccess" v-if="panoramaData.vrPanorama" />
+          <HotSetting @success="settingSuccess" v-if="panoramaData.vrPanorama" />
         </div>
       </div>
     </div>
@@ -1315,6 +1316,7 @@
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import VrUpdatePanoinfo from './update-panoinfo.vue';
   import GlobalSettings from './globalSettings.vue';
+  import HotSetting from './hotSetting.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
