@@ -1050,29 +1050,8 @@
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
-    if (saveBtnFlag.value) {
-      return;
-    }
-    if (!validateCustomLogo()) {
-      return;
-    }
-    saveBtnFlag.value = true;
-    savePanoramaInfoApi(panoramaData.value)
-      .then((data) => {
-        if (data.code == 200) {
-          createMessage.success('保存成功');
-        }
-        saveBtnFlag.value = false;
-        rightFormInfoSwitchStatus.value = false;
-        panoramaStore.setPanoramaData(panoramaData.value);
-        emit('success', panoramaData.value);
-      })
-      .catch(() => {
-        createMessage.error('保存失败');
-        saveBtnFlag.value = false;
-      });
-    //closeModal();
-    //emit('success');
+    rightFormInfoSwitchStatus.value = false;
+    emit('success', panoramaData.value);
   }
 </script>
 <style scoped>

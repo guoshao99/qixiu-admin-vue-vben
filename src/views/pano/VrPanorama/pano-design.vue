@@ -2134,6 +2134,7 @@
     Object.assign(callbackData, JSON.parse(JSON.stringify(resultData)));
     panoramaData.value = callbackData;
     pageColorConfig.value = panoramaData.value.vrPanoramaSetting?.pageColorConfig;
+    savePanoramaInfoClick();
   }
 
   //分享
