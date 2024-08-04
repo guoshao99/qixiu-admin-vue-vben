@@ -35,7 +35,7 @@
             />
             <div class="ml-5">开通会员服务，解锁全部模板功能</div>
           </a> -->
-          <div class="absolute inline-flex items-center justify-center">
+          <div id="Button-jTjrsS" class="absolute inline-flex items-center justify-center">
             <button
               class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
             >
@@ -1337,6 +1337,8 @@
   import { hexToRGBA } from '/@/utils/color';
   import staticLogo from '@/assets/images/logo.png';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama.ts';
+  import 'jquery-ui-dist/jquery-ui';
+  import 'jquery-ui-dist/jquery-ui.css';
 
   const panoramaStore = usePanoramaStoreWithOut();
 
@@ -2046,7 +2048,12 @@
         //     autorotateSpeed: '0.5rpm',
         //   },
         // ],
-        [MarkersPlugin],
+        [
+          MarkersPlugin,
+          {
+            markers: [],
+          },
+        ],
       ],
     });
     markersPlugin.value = viewer.getPlugin(MarkersPlugin);
@@ -2082,6 +2089,65 @@
     viewer.addEventListener('position-updated', ({ position }) => {
       currViewerPosition.yaw = position.yaw;
       currViewerPosition.pitch = position.pitch;
+    });
+
+    //添加标记
+    viewer.addEventListener('click', ({ data }) => {
+      if (!data.rightclick) {
+        let markerId = 11111111111111111;
+        markersPlugin.value.addMarker({
+          id: markerId,
+          position: { yaw: data.yaw, pitch: data.pitch },
+          image: 'https://photo-sphere-viewer-data.netlify.app/assets/pictos/pin-red.png',
+          size: { width: 32, height: 32 },
+          anchor: 'bottom center',
+          tooltip: 'Generated pin',
+          visible: true,
+          data: {
+            generated: true,
+          },
+        });
+        dragMarker(markerId);
+      }
+    });
+  }
+
+  //设置标记可拖拽
+  function dragMarker(markerId) {
+    nextTick(() => {
+      let currMarker = markersPlugin.value.getMarker(markerId);
+      let markerElement = currMarker.element;
+      $(markerElement).draggable({
+        cursor: 'move', //设置鼠标图形
+        addClasses: false,
+        helper: 'clone', //克隆，操作克隆数据
+        opacity: 0.01, //当被拖拽时助手（helper）的不透明度。
+        scroll: false,
+        start: function (event, ui) {
+          console.log("Drag started");
+          event.stopPropagation();
+        },
+        drag: function (event, ui) {
+          event.stopPropagation();
+
+          const { clientX, clientY } = event.originalEvent;
+          const boundingRect = viewer.container.getBoundingClientRect();
+
+          const viewerX = clientX - boundingRect.left;
+          const viewerY = clientY - boundingRect.top;
+
+          const { yaw, pitch } = viewer.dataHelper.viewerCoordsToSphericalCoords({ x: viewerX, y: viewerY });
+
+          // 立即更新标记位置
+          markersPlugin.value.updateMarker({
+            id: markerId,
+            position: { pitch: pitch, yaw: yaw },
+          });
+        },
+        stop: function (event, ui) {
+          event.stopPropagation();
+        }
+      });
     });
   }
   function viewerDestroy() {

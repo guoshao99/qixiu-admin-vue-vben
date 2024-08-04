@@ -17,6 +17,9 @@ import { setupRouterGuard } from '@/router/guard';
 import { setupStore } from '@/store';
 
 import App from './App.vue';
+import $ from 'jquery';
+
+window.$ = window.jQuery = $;
 
 async function bootstrap() {
   const app = createApp(App);
