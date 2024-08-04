@@ -1427,7 +1427,7 @@
   const draggedIndex = ref(-1);
 
   //全景viewer 实例
-  let viewerInstance = null;
+  let viewer = null;
   let markersPlugin = ref(null);
   let currViewerPosition = reactive({
     yaw: 0,
@@ -2019,7 +2019,7 @@
 
   // 全景图展示 begin
   function initPanoramaViewer() {
-    viewerInstance = new Viewer({
+    viewer = new Viewer({
       container: document.querySelector('#panoramaViewer'),
       panorama: currentSceneImage.value,
       //panorama: getImageUrl('test_scene.jpg'),
@@ -2049,7 +2049,7 @@
         [MarkersPlugin],
       ],
     });
-    markersPlugin.value = viewerInstance.getPlugin(MarkersPlugin);
+    markersPlugin.value = viewer.getPlugin(MarkersPlugin);
     panoramaEventListener();
   }
 
@@ -2058,8 +2058,8 @@
    */
   function panoramaEventListener() {
     //双击时缩放到光标位置。
-    viewerInstance.addEventListener('dblclick', ({ data }) => {
-      viewerInstance.animate({
+    viewer.addEventListener('dblclick', ({ data }) => {
+      viewer.animate({
         yaw: data.yaw,
         pitch: data.pitch,
         zoom: 100,
@@ -2068,10 +2068,10 @@
     });
 
     //当全景图像已经加载并且观看者准备好执行第一次渲染时触发一次。
-    viewerInstance.addEventListener(
+    viewer.addEventListener(
       'ready',
       () => {
-        let position = viewerInstance.getPosition();
+        let position = viewer.getPosition();
         currViewerPosition.yaw = position.yaw;
         currViewerPosition.pitch = position.pitch;
       },
@@ -2079,14 +2079,14 @@
     );
 
     //当视图偏航和/或俯仰改变时触发。
-    viewerInstance.addEventListener('position-updated', ({ position }) => {
+    viewer.addEventListener('position-updated', ({ position }) => {
       currViewerPosition.yaw = position.yaw;
       currViewerPosition.pitch = position.pitch;
     });
   }
   function viewerDestroy() {
-    if (viewerInstance) {
-      viewerInstance.destroy();
+    if (viewer) {
+      viewer.destroy();
     }
   }
   /**
