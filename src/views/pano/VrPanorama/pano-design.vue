@@ -1328,7 +1328,7 @@
   import { getOneByTypeVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
-  import { Viewer } from '@photo-sphere-viewer/core';
+  import { Viewer, events } from '@photo-sphere-viewer/core';
   import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
   import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
   import { VirtualTourPlugin } from '@photo-sphere-viewer/virtual-tour-plugin';
@@ -1338,7 +1338,9 @@
   import staticLogo from '@/assets/images/logo.png';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama.ts';
   import 'jquery-ui-dist/jquery-ui';
-  import 'jquery-ui-dist/jquery-ui.css';
+  import { nanoid } from 'nanoid';
+
+  const markerPrefix = 'xgy';
 
   const panoramaStore = usePanoramaStoreWithOut();
 
@@ -2091,22 +2093,29 @@
       currViewerPosition.pitch = position.pitch;
     });
 
+    //远离、标记触发
+    markersPlugin.value.addEventListener('leave-marker', ({ marker, visible }) => {
+      console.log(`Marker ${marker.id} is ${visible ? 'visible' : 'not visible'}`);
+    });
+
+
     //添加标记
     viewer.addEventListener('click', ({ data }) => {
       if (!data.rightclick) {
-        let markerId = 11111111111111111;
+        const markerId = markerPrefix + nanoid(10);
         markersPlugin.value.addMarker({
           id: markerId,
           position: { yaw: data.yaw, pitch: data.pitch },
           image: 'https://photo-sphere-viewer-data.netlify.app/assets/pictos/pin-red.png',
           size: { width: 32, height: 32 },
-          anchor: 'bottom center',
+          anchor: 'top center',
           tooltip: 'Generated pin',
           visible: true,
           data: {
             generated: true,
           },
         });
+
         dragMarker(markerId);
       }
     });
@@ -2118,11 +2127,13 @@
       let currMarker = markersPlugin.value.getMarker(markerId);
       let markerElement = currMarker.element;
       $(markerElement).draggable({
-        cursor: 'move', //设置鼠标图形
+        cursor: 'grabbing', //设置鼠标图形
         addClasses: false,
         helper: 'clone', //克隆，操作克隆数据
-        opacity: 0.01, //当被拖拽时助手（helper）的不透明度。
-        scroll: false,
+        opacity: 1, //当被拖拽时助手（helper）的不透明度。
+        scroll: false, //当拖拽时容器会自动滚动
+        cursorAt: { top: 56, left: 56 }, //鼠标光标的偏移
+        iframeFix: true, //捕捉鼠标移动,cursorAt 选项结合使用时
         start: function (event, ui) {
           console.log("Drag started");
           event.stopPropagation();
@@ -2143,9 +2154,16 @@
             id: markerId,
             position: { pitch: pitch, yaw: yaw },
           });
+          
+          delete markerElement.style.left;
+          delete markerElement.style.top;
         },
         stop: function (event, ui) {
           event.stopPropagation();
+          console.log(markerElement.style.left = 0)
+          console.log(markerElement.style.top = 0)
+          delete markerElement.style.left;
+          delete markerElement.style.top;
         }
       });
     });
@@ -2224,6 +2242,7 @@
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
+    console.log(markersPlugin.value.getMarkers())
     if (deletedGroupIds.value.length > 0) {
       panoramaData.value.deletedGroupIds = deletedGroupIds.value;
     }
