@@ -2657,44 +2657,31 @@
     Switch,
   } from 'ant-design-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
-  import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
   import { listAllVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
   import { MenuEnum } from '@/enums/panoramaMenuEnum';
+  import {
+    predefineColors,
+    redSceneGroupSvgEvent,
+    rightFormInfoOpenOrFold,
+    rightOpenOrShrink,
+  } from './minix/common';
 
   const { createMessage } = useMessage();
   const panoramaStore = usePanoramaStoreWithOut();
   const statePanorama = storeToRefs(panoramaStore);
 
   const emit = defineEmits(['success']);
-  const predefineColors = ref([
-    '#FF0000',
-    '#00FF00',
-    '#0000FF',
-    '#FFFF00',
-    '#00FFFF',
-    '#FF00FF',
-    '#FFFFFF',
-    '#000000',
-    '#808080',
-    '#A52A2A',
-    '#FFA500',
-    '#FFC0CB',
-    '#FFD700',
-    '#C0C0C0',
-    '#000080',
-    '#006400',
-  ]);
 
   const menuType = ref(MenuEnum.GLOBAL_SETTING);
   watch(statePanorama.menuType, (newValue, oldValue) => {
     menuType.value = newValue;
+    console.log('菜单点击')
   });
 
-  let saveBtnFlag = ref(false);
   const panoramaData = ref({});
   panoramaData.value = panoramaStore.getPanoramaData;
   watch(statePanorama.panoramaData, (newValue, oldValue) => {
@@ -2748,17 +2735,6 @@
   ];
   let pageDefaultColors = reactive([]);
 
-  //所有需要显示高亮色的元素class
-  const iconClasss = [
-    '.IconMore-iIkDoK',
-    '.IconPlus-hmSMER',
-    '.IconArrow-iORbpK',
-    '.IconOff-gOYnoh',
-    '.IconOn-hohULD',
-    '.IconClose-cPStkx',
-    '.IconReset-bflkAe',
-  ];
-
   //开关显示文本
   const checkedChildren = ref('开');
   const unCheckedChildren = ref('关');
@@ -2793,58 +2769,6 @@
     return path.href;
   }
 
-  function redSceneGroupSvgEvent() {
-    // 图标鼠标进入进出事件，显示高亮
-    iconClasss.forEach((iconItem) => {
-      sceneGroupSvgEvent(iconItem);
-    });
-  }
-
-  //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
-  function sceneGroupSvgEvent(className: String) {
-    const groupSvgs = document.querySelectorAll(className);
-    const originalFillColor = ref('#909090');
-    const newFillColor = ref('#FFF');
-    groupSvgs.forEach((svg) => {
-      svg.addEventListener('mouseenter', () => {
-        const path = svg.querySelector('path[fill]');
-        path.setAttribute('fill', newFillColor.value);
-      });
-
-      svg.addEventListener('mouseleave', () => {
-        const path = svg.querySelector('path[fill]');
-        path.setAttribute('fill', originalFillColor.value);
-      });
-    });
-  }
-
-  //右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
-  function rightOpenOrShrink(event) {
-    const target = event.target;
-    // 获取当前点击元素的父元素
-    const parentElement = target.closest('.p-15');
-    //const parentElement = target.parentNode;
-    const elements = parentElement.querySelectorAll('.mt-20');
-    //隐藏元素
-    elements.forEach((element) => {
-      element.classList.toggle('hidden');
-    });
-    //箭头翻转 rotate-180 transform
-    if (target.tagName === 'SVG' || target.tagName === 'svg') {
-      target.classList.toggle('rotate-180');
-      target.classList.toggle('transform');
-    } else if (target.tagName === 'PATH' || target.tagName === 'path') {
-      const parentSvg = target.parentElement;
-      parentSvg.classList.toggle('transform');
-      parentSvg.classList.toggle('rotate-180');
-    } else {
-      const svgElements = target.getElementsByTagName('svg');
-      for (let i = 0; i < svgElements.length; i++) {
-        svgElements[i].classList.toggle('rotate-180');
-        svgElements[i].classList.toggle('transform');
-      }
-    }
-  }
 
   //点击相关按钮 展示|隐藏表单
   function rightCloseFormInfoSwitchClick(type: string, title: string) {
@@ -2855,24 +2779,6 @@
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
-  }
-
-  //右侧-相关信息 表单上下箭头点击,需要优化
-  function rightFormInfoOpenOrFold() {
-    const eDdtcxElements = document.querySelectorAll('.eDdtcx');
-
-    eDdtcxElements.forEach((element) => {
-      const mt20Elements = element.querySelectorAll('.mt-20');
-      mt20Elements.forEach((mt20Element) => {
-        mt20Element.classList.toggle('hidden');
-      });
-    });
-
-    const topSvgElement = document.querySelector('.IconOff-gOYnoh');
-    topSvgElement.classList.toggle('hidden');
-
-    const downSvgElement = document.querySelector('.IconOn-hohULD');
-    downSvgElement.classList.toggle('hidden');
   }
 
   /**
@@ -3151,29 +3057,6 @@
     }
     emit('success', panoramaData.value);
     rightFormInfoSwitchStatus.value = false;
-    // if (saveBtnFlag.value) {
-    //   return;
-    // }
-    // if (!validateCustomLogo()) {
-    //   return;
-    // }
-    // saveBtnFlag.value = true;
-    // savePanoramaInfoApi(panoramaData.value)
-    //   .then((data) => {
-    //     if (data.code == 200) {
-    //       createMessage.success('保存成功');
-    //     }
-    //     saveBtnFlag.value = false;
-    //     rightFormInfoSwitchStatus.value = false;
-    //     panoramaStore.setPanoramaData(panoramaData.value);
-    //     emit('success', panoramaData.value);
-    //   })
-    //   .catch(() => {
-    //     createMessage.error('保存失败');
-    //     saveBtnFlag.value = false;
-    //   });
-    //closeModal();
-    //emit('success');
   }
 </script>
 <style scoped>

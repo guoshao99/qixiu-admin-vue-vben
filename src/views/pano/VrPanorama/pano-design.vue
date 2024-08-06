@@ -1248,8 +1248,8 @@
             </div>
           </div>
           <!--全景全局设置-->
-          <GlobalSettings @success="settingSuccess" v-if="panoramaData.vrPanorama" />
-          <HotSetting @success="settingSuccess" v-if="panoramaData.vrPanorama" />
+          <GlobalSettings @success="saveData" v-if="panoramaData.vrPanorama" />
+          <HotSetting @success="saveData" ref="hotSettingRef" v-if="panoramaData.vrPanorama" />
         </div>
       </div>
     </div>
@@ -1339,10 +1339,15 @@
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama.ts';
   import 'jquery-ui-dist/jquery-ui';
   import { nanoid } from 'nanoid';
-
-  const markerPrefix = 'xgy';
+  import { MenuEnum } from '@/enums/panoramaMenuEnum';
+  import {
+    redSceneGroupSvgEvent,
+    markerPrefix,
+  } from './minix/common';
 
   const panoramaStore = usePanoramaStoreWithOut();
+
+  const hotSettingRef = ref<any>();
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1380,7 +1385,7 @@
   const panoFunMenu = ref({});
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
-  const panoFunMenuSelType = ref('');
+  const panoFunMenuSelType = ref(MenuEnum.GLOBAL_SETTING);
   //所有需要显示高亮色的元素class
   const iconClasss = [
     '.IconMore-iIkDoK',
@@ -1537,13 +1542,6 @@
     let id = panoIdData.value[0].id;
     panoIdData.value.splice(0, 1);
     return id;
-  }
-
-  function redSceneGroupSvgEvent() {
-    // 图标鼠标进入进出事件，显示高亮
-    iconClasss.forEach((iconItem) => {
-      sceneGroupSvgEvent(iconItem);
-    });
   }
 
   /**
@@ -2098,24 +2096,23 @@
       console.log(`Marker ${marker.id} is ${visible ? 'visible' : 'not visible'}`);
     });
 
-
     //添加标记
     viewer.addEventListener('click', ({ data }) => {
-      if (!data.rightclick) {
+      if (!data.rightclick && panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
         const markerId = markerPrefix + nanoid(10);
         markersPlugin.value.addMarker({
           id: markerId,
           position: { yaw: data.yaw, pitch: data.pitch },
           image: 'https://photo-sphere-viewer-data.netlify.app/assets/pictos/pin-red.png',
           size: { width: 32, height: 32 },
-          anchor: 'top center',
+          anchor: 'center center',
           tooltip: 'Generated pin',
           visible: true,
           data: {
             generated: true,
           },
         });
-
+        hotSettingRef.value.addMarker(markerId);
         dragMarker(markerId);
       }
     });
@@ -2130,7 +2127,7 @@
         cursor: 'grabbing', //设置鼠标图形
         addClasses: false,
         helper: 'clone', //克隆，操作克隆数据
-        opacity: 1, //当被拖拽时助手（helper）的不透明度。
+        opacity: 0.01, //当被拖拽时助手（helper）的不透明度。
         scroll: false, //当拖拽时容器会自动滚动
         cursorAt: { top: 56, left: 56 }, //鼠标光标的偏移
         iframeFix: true, //捕捉鼠标移动,cursorAt 选项结合使用时
@@ -2213,7 +2210,7 @@
   /**
    * 保存设置信息成功回调
    */
-  function settingSuccess(resultData) {
+  function saveData(resultData) {
     let callbackData = {};
     Object.assign(callbackData, JSON.parse(JSON.stringify(resultData)));
     panoramaData.value = callbackData;

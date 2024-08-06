@@ -539,9 +539,500 @@
         </div>
       </div>
     </div>
+
+    <!-- 填写标记信息 -->
+    <div class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white">
+      <div class="flex h-50 items-center px-10">
+        <div class="Title-fiRxjo kysLRI text-xl font-medium">添加热点</div>
+        <div class="inline-block ml-10">
+          <div>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnohknPbOB"
+            >
+              <defs>
+                <path
+                  d="M12.975 12v2h-6v-2h6zm-8-12v14h-2L2.974 3.914l-1.56 1.56L0 4.062l2.974-2.975V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
+                  id="collapse-off_svg__a"
+                />
+              </defs>
+              <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
+                <mask id="collapse-off_svg__b" fill="#fff">
+                  <use xlink:href="#collapse-off_svg__a" />
+                </mask>
+                <use fill="#FFF" xlink:href="#collapse-off_svg__a" />
+                <path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <svg
+          width="16"
+          height="16"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          class="cursor-pointer select-none IconClose-cPStkx NjMdy ml-auto"
+        >
+          <defs>
+            <path
+              d="M10.59 0L12 1.41 7.409 5.998 12 10.591 10.59 12 6 7.409 1.409 12 0 10.59 4.59 6 0 1.41 1.41 0 6 4.59 10.59 0z"
+              id="close_svg__a"
+            />
+          </defs>
+          <g transform="translate(2 2)" fill="none" fill-rule="evenodd">
+            <mask id="close_svg__b" fill="#fff">
+              <use xlink:href="#close_svg__a" />
+            </mask>
+            <use fill="#FFF" xlink:href="#close_svg__a" />
+            <path fill="#909090" mask="url(#close_svg__b)" d="M-7-6h25v25H-7z" />
+          </g>
+        </svg>
+      </div>
+      <div class="flex-grow">
+        <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
+          <div
+            style="
+              position: absolute;
+              inset: 0px;
+              overflow: scroll;
+              margin-right: -17px;
+              margin-bottom: -17px;
+            "
+          >
+            <div class="p-10">
+              <div class="sticky top-0 z-10 bg-black pb-10">
+                <div
+                  class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2"
+                >
+                  <div
+                    class="flex h-full flex-1 cursor-pointer items-center justify-center rounded bg-blue text-white hover:bg-blue-active"
+                  >
+                    基础设置
+                  </div>
+                  <div
+                    class="flex h-full flex-1 cursor-pointer items-center justify-center rounded text-black-gray hover:text-white"
+                  >
+                    <div>高级交互</div>
+                    <svg fill="none" width="16" height="16" class="ml-5">
+                      <path d="M2.5 14V2h3v7.5l5-7.5h3l-8 12h-3Z" fill="#FFB211" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="">
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div class="flex-direction flex">
+                      <div>热点类型</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative">
+                      <div
+                        id="headlessui-menu-button-242"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                      >
+                        <button
+                          class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                        >
+                          <div class="flex truncate">场景切换</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
+                          >
+                            <path
+                              d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
+                              fill-rule="evenodd"
+                              fill="#909090"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div class="flex-direction flex">
+                      <div>图标设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative">
+                      <div
+                        id="headlessui-menu-button-244"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                      >
+                        <button
+                          class="Button-jTjrsS fToPnQ w-full select-none mb-20 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                        >
+                          <div class="flex truncate">系统图标</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
+                          >
+                            <path
+                              d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
+                              fill-rule="evenodd"
+                              fill="#909090"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div
+                      class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-70"
+                    >
+                      <div class="absolute inset-3 flex items-center justify-center">
+                        <div
+                          class="h-40 w-40 bg-cover bg-no-repeat"
+                          style="
+                            background-image: url('https://ssl-static2.720static.com/hotspots/system/changjingqiehuan/qianjin2.png');
+                          "
+                        ></div>
+                        <img
+                          src="./720漫游编辑-MrGuo_files/gif-marker.f465f1f6745579e7a00d9798140c9462.png"
+                          type="3"
+                          class="Image-bQSkvr hyFyhU absolute right-5 bottom-5 h-16 w-16"
+                          draggable="false"
+                      /></div>
+                    </div>
+                    <div class="mt-10 flex items-center justify-between">
+                      <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"> 官方精选图标库 </div>
+                      <button
+                        class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                      >
+                        选择图标
+                      </button>
+                    </div>
+                    <div class="mt-20 flex items-center justify-between mt-20"
+                      >跟随画面同步缩放<img
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
+                        class="ToggleButton-kowEnY eQmkvG"
+                    /></div>
+                    <div class="mt-20 flex items-center justify-between mt-20"
+                      >固定水平垂直显示<img
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
+                        class="ToggleButton-kowEnY eQmkvG"
+                    /></div>
+                    <button
+                      class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                    >
+                      图标高级设置
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div class="flex-direction flex">
+                      <div>场景切换设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div
+                      class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-70"
+                    >
+                      <div class="absolute inset-3 flex items-center justify-center">
+                        <div class="flex h-50 w-50 items-center justify-center bg-black-#28">
+                          <img
+                            class="Image-bQSkvr hyFyhU h-16 w-16"
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAhFBMVEUAAAD///+/v7+ZmZmqqqqioqKZmZmcnJyXl5eVlZWTk5OXl5eWlpaSkpKTk5ORkZGTk5OSkpKTk5OQkJCRkZGSkpKRkZGRkZGRkZGRkZGQkJCRkZGRkZGRkZGRkZGQkJCRkZGRkZGRkZGQkJCRkZGQkJCRkZGRkZGRkZGRkZGRkZGQkJA7idEbAAAAK3RSTlMAAgQFCQsPEhYYGiAiIyg6QEZJbHJ1hJWWo6astcLDz9DT2t3j5OXq7vr8xg3n7QAAAIRJREFUOMtjYBgEQJsAoJcCfO4jXoGQiooQXgUq2toqJCkQ4MJvBY+GMjc+R7IoaGur8qErYEcokAQJq6Mp4FCSZoXKC2MLKDZ5bW1FXjCTXxOLAhY5EEtDEMjkVMMS1MwyEL6WKAOTLJa4YJSCi0iJY4ssCQKxKUYgukUGQZLDq2AQAAC7jlvXlat1SgAAAABJRU5ErkJggg=="
+                          />
+                        </div>
+                        <div class="ml-10 flex flex-col items-start">
+                          <div class="w-140 text-black-gray">还未设置目标场景</div>
+                          <div class="mt-5 flex items-center">
+                            <button
+                              class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                            >
+                              选择场景
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mt-20 mb-10">切换动画设置</div>
+                    <div class="relative">
+                      <div
+                        id="headlessui-menu-button-246"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                      >
+                        <button
+                          class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                        >
+                          <div class="flex truncate">淡入淡出</div>
+                          <svg
+                            width="16"
+                            height="16"
+                            xmlns:xlink="http://www.w3.org/1999/xlink"
+                            class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
+                          >
+                            <path
+                              d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
+                              fill-rule="evenodd"
+                              fill="#909090"
+                            />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <button
+                      class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-gray h-30 text-base cursor-default"
+                    >
+                      切换动画高级设置
+                    </button>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div class="flex cursor-pointer select-none items-center justify-between">
+                    <div class="flex-direction flex">
+                      <div>标题设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative h-115">
+                      <textarea
+                        class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                        placeholder="请输入热点标题"
+                        maxlength="500"
+                      ></textarea>
+                      <div
+                        class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                      >
+                        0/500
+                      </div>
+                    </div>
+                    <div class="mt-20 flex items-center justify-between mt-20"
+                      >显示标题<img
+                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
+                        class="ToggleButton-kowEnY eQmkvG"
+                    /></div>
+                    <button
+                      class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                    >
+                      标题高级设置
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden">
+                <div
+                  class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2"
+                >
+                  <div
+                    class="flex h-full flex-1 cursor-pointer items-center justify-center rounded bg-blue text-white hover:bg-blue-active"
+                  >
+                    热点控制
+                  </div>
+                  <div
+                    class="flex h-full flex-1 cursor-pointer items-center justify-center rounded text-black-gray hover:text-white"
+                  >
+                    图层控制
+                  </div>
+                </div>
+                <div class="">
+                  <div class="mb-10 rounded bg-black-#28 p-15 mt-10">
+                    <div class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>热点控制热点</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative">
+                        <button
+                          class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                          id="headlessui-listbox-button-248"
+                          aria-haspopup="true"
+                          aria-expanded="false"
+                          type="button"
+                          >添加目标热点
+                        </button>
+                      </div>
+                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                        添加点击后需要隐藏或显示的热点
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="hidden">
+                  <div class="mb-10 rounded bg-black-#28 p-15 mt-10">
+                    <div class="flex cursor-pointer select-none items-center justify-between">
+                      <div class="flex-direction flex">
+                        <div>热点控制图层</div>
+                      </div>
+                      <svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative">
+                        <button
+                          class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                          id="headlessui-listbox-button-250"
+                          aria-haspopup="true"
+                          aria-expanded="false"
+                          type="button"
+                          >添加目标图层
+                        </button>
+                      </div>
+                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                        添加点击后需要隐藏或显示的图层
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              position: absolute;
+              height: 6px;
+              right: 2px;
+              bottom: 2px;
+              left: 2px;
+              border-radius: 3px;
+            "
+          >
+            <div
+              style="
+                position: relative;
+                display: block;
+                height: 100%;
+                cursor: pointer;
+                border-radius: inherit;
+                background-color: rgba(0, 0, 0, 0.2);
+                width: 0px;
+              "
+            ></div>
+          </div>
+          <div
+            style="
+              position: absolute;
+              width: 6px;
+              right: 2px;
+              bottom: 2px;
+              top: 2px;
+              border-radius: 3px;
+            "
+          >
+            <div
+              style="
+                position: relative;
+                display: block;
+                width: 100%;
+                cursor: pointer;
+                border-radius: inherit;
+                background-color: rgba(0, 0, 0, 0.2);
+                height: 440px;
+                transform: translateY(0px);
+              "
+            ></div>
+          </div>
+        </div>
+      </div>
+      <div class="p-10">
+        <button
+          class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+        >
+          完成设置
+        </button>
+        <button
+          class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+        >
+          取消设置
+        </button>
+        <button
+          class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-black-gray bg-black hover:text-white h-30 text-base"
+        >
+          删除
+        </button>
+      </div>
+    </div>
   </div>
-  <!--素材库组件-->
-  <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
 </template>
 <script lang="ts" setup>
   import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch } from 'vue';
@@ -574,485 +1065,34 @@
   const statePanorama = storeToRefs(panoramaStore);
 
   const emit = defineEmits(['success']);
-  const predefineColors = ref([
-    '#FF0000',
-    '#00FF00',
-    '#0000FF',
-    '#FFFF00',
-    '#00FFFF',
-    '#FF00FF',
-    '#FFFFFF',
-    '#000000',
-    '#808080',
-    '#A52A2A',
-    '#FFA500',
-    '#FFC0CB',
-    '#FFD700',
-    '#C0C0C0',
-    '#000080',
-    '#006400',
-  ]);
 
-  const menuType = ref(MenuEnum.GLOBAL_SETTING);
+  const menuType = ref('');
   watch(statePanorama.menuType, (newValue, oldValue) => {
     menuType.value = newValue;
   });
 
-  let saveBtnFlag = ref(false);
   const panoramaData = ref({});
   panoramaData.value = panoramaStore.getPanoramaData;
   watch(statePanorama.panoramaData, (newValue, oldValue) => {
-    console.log(8888);
+    console.log('热点组件');
     panoramaData.value = newValue;
   });
 
-  const vrCategoryIdOptions = ref([]);
-  //右侧表单显隐控制状态
-  const rightFormInfoSwitchStatus = ref(false);
-  const rightFormInfoSwitchTitle = ref('作品信息');
-  const rightFormInfoSwitchType = ref('workInfo');
-  const selectMaterType = ref('');
-  //自定义logo对象
-  let customLogoConfig = reactive({});
-  let linkLength = ref(0);
-  //默认图标列表
-  let vrDefaultLogos = reactive([]);
-
-  // 素材库组件弹窗
-  const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
-
-  //颜色组件气泡卡片对象
-  let colorPickerPopover = reactive({
-    bgColor: false,
-    fontDefaultColor: false,
-    fontSelectColor: false,
-    iconDefaultColor: false,
-    iconSelectColor: false,
-    buttonDefaultColor: false,
-    buttonSelectColor: false,
-    backgroundColor: false,
-  });
-  const showColorPickerBusType = ref('');
-  const sketchBackgroundColor = ref({
-    r: 0,
-    g: 0,
-    b: 0,
-    a: 0.3,
-    hex6: '#000000',
-  });
-  let underCaseKeys = [
-    'bg_color',
-    'font_default_color',
-    'font_select_color',
-    'icon_default_color',
-    'icon_select_color',
-    'button_default_color',
-    'button_select_color',
-    'background_color',
-  ];
-  let pageDefaultColors = reactive([]);
-
-  //所有需要显示高亮色的元素class
-  const iconClasss = [
-    '.IconMore-iIkDoK',
-    '.IconPlus-hmSMER',
-    '.IconArrow-iORbpK',
-    '.IconOff-gOYnoh',
-    '.IconOn-hohULD',
-    '.IconClose-cPStkx',
-    '.IconReset-bflkAe',
-  ];
-
-  //开关显示文本
-  const checkedChildren = ref('开');
-  const unCheckedChildren = ref('关');
-
-  // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
-  customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
-
-  async function init() {
-    // console.log('收到数据', props.data);
-    retrieveVrCategoryAllApi().then((result) => {
-      vrCategoryIdOptions.value = result;
-    });
-    listAllVrDefaultLogoApi().then((result) => {
-      vrDefaultLogos = result;
-    });
-
-    listByUnderCaseKeySysDataDictApi(underCaseKeys).then((result) => {
-      pageDefaultColors = result;
-    });
-    // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
-    // customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
-    initDefaultLogoData();
-    initDefaultPageColorData();
-  }
-
-  //获取本地图片
-  function getImageUrl(url) {
-    if (url.startsWith('http') || url.startsWith('https')) {
-      return url;
-    }
-    const path = new URL(`../../../assets/images/pano/design/${url}`, import.meta.url);
-    return path.href;
-  }
-
-  function redSceneGroupSvgEvent() {
-    // 图标鼠标进入进出事件，显示高亮
-    iconClasss.forEach((iconItem) => {
-      sceneGroupSvgEvent(iconItem);
-    });
-  }
-
-  //底部-场景分组，加号左右箭头 svg ...鼠标进出事件
-  function sceneGroupSvgEvent(className: String) {
-    const groupSvgs = document.querySelectorAll(className);
-    const originalFillColor = ref('#909090');
-    const newFillColor = ref('#FFF');
-    groupSvgs.forEach((svg) => {
-      svg.addEventListener('mouseenter', () => {
-        const path = svg.querySelector('path[fill]');
-        path.setAttribute('fill', newFillColor.value);
-      });
-
-      svg.addEventListener('mouseleave', () => {
-        const path = svg.querySelector('path[fill]');
-        path.setAttribute('fill', originalFillColor.value);
-      });
-    });
-  }
-
-  //右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
-  function rightOpenOrShrink(event) {
-    const target = event.target;
-    // 获取当前点击元素的父元素
-    const parentElement = target.closest('.p-15');
-    //const parentElement = target.parentNode;
-    const elements = parentElement.querySelectorAll('.mt-20');
-    //隐藏元素
-    elements.forEach((element) => {
-      element.classList.toggle('hidden');
-    });
-    //箭头翻转 rotate-180 transform
-    if (target.tagName === 'SVG' || target.tagName === 'svg') {
-      target.classList.toggle('rotate-180');
-      target.classList.toggle('transform');
-    } else if (target.tagName === 'PATH' || target.tagName === 'path') {
-      const parentSvg = target.parentElement;
-      parentSvg.classList.toggle('transform');
-      parentSvg.classList.toggle('rotate-180');
-    } else {
-      const svgElements = target.getElementsByTagName('svg');
-      for (let i = 0; i < svgElements.length; i++) {
-        svgElements[i].classList.toggle('rotate-180');
-        svgElements[i].classList.toggle('transform');
-      }
-    }
-  }
-
-  //点击相关按钮 展示|隐藏表单
-  function rightCloseFormInfoSwitchClick(type: string, title: string) {
-    rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
-    rightFormInfoSwitchTitle.value = title;
-    rightFormInfoSwitchType.value = type;
-    init();
-    nextTick(() => {
-      redSceneGroupSvgEvent();
-    });
-  }
-
-  //右侧-相关信息 表单上下箭头点击,需要优化
-  function rightFormInfoOpenOrFold() {
-    const eDdtcxElements = document.querySelectorAll('.eDdtcx');
-
-    eDdtcxElements.forEach((element) => {
-      const mt20Elements = element.querySelectorAll('.mt-20');
-      mt20Elements.forEach((mt20Element) => {
-        mt20Element.classList.toggle('hidden');
-      });
-    });
-
-    const topSvgElement = document.querySelector('.IconOff-gOYnoh');
-    topSvgElement.classList.toggle('hidden');
-
-    const downSvgElement = document.querySelector('.IconOn-hohULD');
-    downSvgElement.classList.toggle('hidden');
-  }
-
-  /**
-   * 初始化数据默认图标
-   */
-  function initDefaultLogoData() {
-    if (!panoramaData.value.vrPanoramaSetting.introductionLogo) {
-      const introductionIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'INTRODUCE');
-      if (introductionIndex >= 0) {
-        panoramaData.value.vrPanoramaSetting.introductionLogo =
-          vrDefaultLogos[introductionIndex].logoUrl;
-      }
-    }
-
-    if (!panoramaData.value.vrPanoramaSetting.shareLogo) {
-      const shareIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SHARE');
-      if (shareIndex >= 0) {
-        panoramaData.value.vrPanoramaSetting.shareLogo = vrDefaultLogos[shareIndex].logoUrl;
-      }
-    }
-
-    if (!panoramaData.value.vrPanoramaSetting.messageLogo) {
-      const messageIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'MESSAGE');
-      if (messageIndex >= 0) {
-        panoramaData.value.vrPanoramaSetting.messageLogo = vrDefaultLogos[messageIndex].logoUrl;
-      }
-    }
-
-    if (!panoramaData.value.vrPanoramaSetting.likeLogo) {
-      const likeIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'LIKE');
-      if (likeIndex >= 0) {
-        panoramaData.value.vrPanoramaSetting.likeLogo = vrDefaultLogos[likeIndex].logoUrl;
-      }
-    }
-
-    if (!panoramaData.value.vrPanoramaSetting.sceneSelectionLogo) {
-      const sceneSelectionIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE');
-      if (sceneSelectionIndex >= 0) {
-        panoramaData.value.vrPanoramaSetting.sceneSelectionLogo =
-          vrDefaultLogos[sceneSelectionIndex].logoUrl;
-      }
-    }
-  }
-
-  /**
-   * 重置图标
-   */
-  function restDefaultLogoData(logoType: string) {
-    const dataIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
-    if (dataIndex >= 0) {
-      //简介logo
-      if (logoType === 'INTRODUCE') {
-        panoramaData.value.vrPanoramaSetting.introductionLogo = vrDefaultLogos[dataIndex].logoUrl;
-      }
-
-      if (logoType === 'SHARE') {
-        panoramaData.value.vrPanoramaSetting.shareLogo = vrDefaultLogos[dataIndex].logoUrl;
-      }
-
-      if (logoType === 'LIKE') {
-        panoramaData.value.vrPanoramaSetting.likeLogo = vrDefaultLogos[dataIndex].logoUrl;
-      }
-
-      if (logoType === 'MESSAGE') {
-        panoramaData.value.vrPanoramaSetting.messageLogo = vrDefaultLogos[dataIndex].logoUrl;
-      }
-
-      if (logoType === 'SCENE') {
-        panoramaData.value.vrPanoramaSetting.sceneSelectionLogo = vrDefaultLogos[dataIndex].logoUrl;
-      }
-    }
-  }
-
-  /**
-   * 初始化数据默认页面颜色
-   */
-  function initDefaultPageColorData() {
-    let panoramaSetting = panoramaData.value.vrPanoramaSetting;
-    if (!panoramaSetting.pageColorConfig) {
-      panoramaSetting.pageColorConfig = {
-        fontDefaultColor: '',
-        fontSelectColor: '',
-        iconDefaultColor: '',
-        iconSelectColor: '',
-        buttonDefaultColor: '',
-        buttonSelectColor: '',
-        backgroundColor: '',
-      };
-      //设置默认颜色
-      let colorConfig = panoramaData.value.vrPanoramaSetting.pageColorConfig;
-      for (let key in colorConfig) {
-        for (let obj of pageDefaultColors) {
-          if (key == obj.camelCaseKey) {
-            colorConfig[key] = obj.value;
-            continue;
-          }
-        }
-      }
-    }
-
-    //设置页面背景颜色
-    if (!panoramaData.value.vrPanoramaSetting.backgroundColor) {
-      for (let obj of pageDefaultColors) {
-        if ('bgColor' == obj.camelCaseKey) {
-          panoramaData.value.vrPanoramaSetting.backgroundColor = obj.value;
-          break;
-        }
-      }
-    }
-    //设置页面背景颜色  的rgba值
-    setsketchBackgroundColor(panoramaSetting.pageColorConfig.backgroundColor);
-  }
-
-  //重置颜色
-  function handleRestPageColor(colorType: string) {
-    //设置默认颜色
-    let colorConfig = panoramaData.value.vrPanoramaSetting.pageColorConfig;
-    for (let key in colorConfig) {
-      for (let obj of pageDefaultColors) {
-        if (key == obj.camelCaseKey && obj.camelCaseKey == colorType) {
-          colorConfig[key] = obj.value;
-          break;
-        }
-      }
-    }
-    if ('backgroundColor' == colorType) {
-      for (let obj of pageDefaultColors) {
-        if ('backgroundColor' == obj.camelCaseKey) {
-          setsketchBackgroundColor(obj.value);
-          break;
-        }
-      }
-    }
-  }
-
-  /**
-   * 打开素材库
-   */
-  function handleModalMaterial(materialType: string, categoryType: string) {
-    selectMaterType.value = materialType;
-    openModalMaterialIndex(true, {
-      data: {
-        queryClassified: 'image',
-        rowSelectType: 'radio',
-        categoryType: categoryType || 'USER',
-      },
-    });
-  }
-
-  /**
-   * 确定选择素材
-   */
-  function handleSelectMateriaSuccess(rowsData) {
-    let thumbnail = rowsData[0].thumbnail;
-    if (selectMaterType.value == 'avatar') {
-      panoramaData.value.vrPanorama.authorAvatar = thumbnail;
-    } else if (selectMaterType.value == 'cover') {
-      panoramaData.value.vrPanorama.coverImage = thumbnail;
-    } else if (selectMaterType.value == 'customLogo') {
-      customLogoConfig.cusLogo = thumbnail;
-    } else if (selectMaterType.value == 'jianjieIcon') {
-      panoramaData.value.vrPanoramaSetting.introductionLogo = thumbnail;
-    } else if (selectMaterType.value == 'shareLogo') {
-      panoramaData.value.vrPanoramaSetting.shareLogo = thumbnail;
-    } else if (selectMaterType.value == 'likeLogo') {
-      panoramaData.value.vrPanoramaSetting.likeLogo = thumbnail;
-    } else if (selectMaterType.value == 'messageLogo') {
-      panoramaData.value.vrPanoramaSetting.messageLogo = thumbnail;
-    } else if (selectMaterType.value == 'sceneSelectionLogo') {
-      panoramaData.value.vrPanoramaSetting.sceneSelectionLogo = thumbnail;
-    }
-  }
-
-  //自定义logo begin
-  function handleRemoveCustomLogo() {
-    customLogoConfig.cusLogo = null;
-  }
-  function linkChange(e) {
-    linkLength.value = e.target.value.length;
-  }
-  function validateCustomLogo() {
-    if (customLogoConfig.logoType == 'CUSTOM_LOGO') {
-      if (!customLogoConfig.cusLogo) {
-        createMessage.error('请选择LOGO图片');
-        return false;
-      }
-      if (customLogoConfig.logoClickOperation == 'OPEN_LINK') {
-        if (!customLogoConfig.link) {
-          createMessage.error('请输入链接网址');
-          return false;
-        }
-        if (!/^https?:\/\//.test(customLogoConfig.link)) {
-          createMessage.error('网址输入有误');
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-  //自定义logo end
-
-  //全局设置 begin
-  function openColorPicker(busType: string) {
-    showColorPickerBusType.value = busType;
-    for (let key in colorPickerPopover) {
-      if (key == showColorPickerBusType.value) {
-        colorPickerPopover[key] = true;
-      }
-    }
-  }
-
-  //关闭选择颜色
-  function colorPickerClose() {
-    for (let key in colorPickerPopover) {
-      if (typeof colorPickerPopover[key] === 'boolean' && colorPickerPopover[key] == true) {
-        colorPickerPopover[key] = false;
-      }
-    }
-  }
-
-  //选择颜色确定
-  function handleColorConfirm(colorObj) {
-    console.log(colorObj);
-    colorPickerClose();
-
-    if (showColorPickerBusType.value == 'bgColor') {
-      panoramaData.value.vrPanoramaSetting.backgroundColor = colorObj.hex6;
-    } else if (showColorPickerBusType.value == 'backgroundColor') {
-      setsketchBackgroundColor(colorObj);
-    } else {
-      let colorConfig = panoramaData.value.vrPanoramaSetting.pageColorConfig;
-      for (let key in colorConfig) {
-        if (key == showColorPickerBusType.value) {
-          colorConfig[key] = colorObj.hex6;
-        }
-      }
-    }
-  }
-
-  function setsketchBackgroundColor(color) {
-    let rgbas = {};
-    if (typeof color === 'string') {
-      if (color.startsWith('#')) {
-        sketchBackgroundColor.value.hex6 = color;
-        color = hexToRGBA(color, 0.3);
-      }
-      rgbas = color.substring(5, color.length - 1).split(',');
-      sketchBackgroundColor.value.hex6 = rgbToHex(rgbas[0], rgbas[1], rgbas[2]);
-      panoramaData.value.vrPanoramaSetting.pageColorConfig.backgroundColor = color;
-    } else {
-      rgbas = color.rgba.substring(5, color.rgba.length - 1).split(',');
-      sketchBackgroundColor.value.hex6 = color.hex6;
-      panoramaData.value.vrPanoramaSetting.pageColorConfig.backgroundColor = color.rgba;
-    }
-    sketchBackgroundColor.value.r = rgbas[0];
-    sketchBackgroundColor.value.g = rgbas[1];
-    sketchBackgroundColor.value.b = rgbas[2];
-    sketchBackgroundColor.value.a = rgbas[3];
-  }
-  /**
-   * 颜色选择popover 组件显示隐藏的回调
-   */
-  function popoverOpenChange(visible) {
-    if (!visible) {
-      colorPickerClose();
-    }
-  }
-  //全局设置 end
+  const addMarker = (markerId: string) => {
+    console.log('子组件的addMarker方法执行了--' + markerId);
+  };
 
   /**
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
-    rightFormInfoSwitchStatus.value = false;
     emit('success', panoramaData.value);
   }
+
+  //暴露方法
+  defineExpose({
+    addMarker,
+  });
 </script>
 <style scoped>
   @import './css/pano-design.scss';
