@@ -1248,8 +1248,8 @@
             </div>
           </div>
           <!--全景全局设置-->
-          <GlobalSettings @success="saveData" v-if="panoramaData.vrPanorama" />
-          <HotSetting @success="saveData" ref="hotSettingRef" v-if="panoramaData.vrPanorama" />
+          <GlobalSettings @success="saveSetting" @cancel="cancelSetting" v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.GLOBAL_SETTING" />
+          <HotSetting @success="saveSetting" @cancel="cancelSetting" ref="hotSettingRef" v-if="panoramaData.vrPanorama  && panoFunMenuSelType == MenuEnum.HOT_SETTING" />
         </div>
       </div>
     </div>
@@ -2210,12 +2210,14 @@
   /**
    * 保存设置信息成功回调
    */
-  function saveData(resultData) {
-    let callbackData = {};
-    Object.assign(callbackData, JSON.parse(JSON.stringify(resultData)));
-    panoramaData.value = callbackData;
+  function saveSetting() {
+    panoramaData.value = panoramaStore.getPanoramaData;
     pageColorConfig.value = panoramaData.value.vrPanoramaSetting?.pageColorConfig;
     savePanoramaInfoClick();
+  }
+
+  function cancelSetting() {
+    panoramaData.value = panoramaStore.getPanoramaData;
   }
 
   //分享

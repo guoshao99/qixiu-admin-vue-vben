@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-250 flex-shrink-0 bg-black" v-show="menuType == MenuEnum.GLOBAL_SETTING">
+  <div class="relative w-250 flex-shrink-0 bg-black">
     <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
       <div
         style="
@@ -34,7 +34,7 @@
           </div>
           <div class="mt-20">
             <button
-              @click.stop="rightCloseFormInfoSwitchClick('workInfo', '作品信息')"
+              @click.stop="rightOpenForm('workInfo', '作品信息')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               作品信息
@@ -223,7 +223,7 @@
           </div>
           <div class="mt-20">
             <button
-              @click.stop="rightCloseFormInfoSwitchClick('customLogo', '自定义LOGO')"
+              @click.stop="rightOpenForm('customLogo', '自定义LOGO')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               自定义LOGO
@@ -250,7 +250,7 @@
               </div>
             </button>
             <button
-              @click.stop="rightCloseFormInfoSwitchClick('sceneSelect', '场景选择')"
+              @click.stop="rightOpenForm('sceneSelect', '场景选择')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               场景选择
@@ -274,7 +274,7 @@
               </div>
             </button>
             <button
-              @click.stop="rightCloseFormInfoSwitchClick('globalSwitch', '全局开关')"
+              @click.stop="rightOpenForm('globalSwitch', '全局开关')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               全局开关
@@ -296,7 +296,7 @@
               </div>
             </button>
             <button
-              @click.stop="rightCloseFormInfoSwitchClick('interaction', '互动功能')"
+              @click.stop="rightOpenForm('interaction', '互动功能')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               互动功能
@@ -318,7 +318,7 @@
               </div>
             </button>
             <button
-              @click.stop="rightCloseFormInfoSwitchClick('pageColor', '界面配色')"
+              @click.stop="rightOpenForm('pageColor', '界面配色')"
               class="fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               界面配色
@@ -570,10 +570,9 @@
                             v-model="panoramaData.vrPanorama.author"
                             class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                             placeholder="为空默认获取邮箱或手机号作为昵称"
-                            id="headlessui-combobox-input-19"
+                            maxLength="20"
                             role="combobox"
                             type="text"
-                            aria-expanded="false"
                           />
                           <div class="absolute right-0 flex items-center"> </div>
                         </div>
@@ -1890,10 +1889,12 @@
                   </div>
                   <div
                     v-show="panoramaData.vrPanoramaSetting.sceneSelectionSwitch"
-                    class="mb-10 rounded bg-black-#28 p-15">
+                    class="mb-10 rounded bg-black-#28 p-15"
+                  >
                     <div
                       @click.stop="rightOpenOrShrink($event)"
-                      class="flex cursor-pointer select-none items-center justify-between">
+                      class="flex cursor-pointer select-none items-center justify-between"
+                    >
                       <div class="flex-direction flex">
                         <div>选择栏设置</div>
                       </div>
@@ -2638,11 +2639,14 @@
   </div>
   <!--素材库组件-->
   <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
+  <!---对话框 Modal-->
+  <modalContextHolder />
 </template>
 <script lang="ts" setup>
   import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
   import { useModal } from '/@/components/Modal';
+  import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { Sketch } from '/@/components/ColorPicker';
   import { rgbToHex, hexToRGBA } from '/@/utils/color';
   import {
@@ -2662,7 +2666,6 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
-  import { MenuEnum } from '@/enums/panoramaMenuEnum';
   import {
     predefineColors,
     redSceneGroupSvgEvent,
@@ -2671,23 +2674,24 @@
   } from './minix/common';
 
   const { createMessage } = useMessage();
+  const [modal, modalContextHolder] = Modal.useModal();
+
   const panoramaStore = usePanoramaStoreWithOut();
-  const statePanorama = storeToRefs(panoramaStore);
 
-  const emit = defineEmits(['success']);
+  const emit = defineEmits(['success', 'cancel']);
 
-  const menuType = ref(MenuEnum.GLOBAL_SETTING);
-  watch(statePanorama.menuType, (newValue, oldValue) => {
-    menuType.value = newValue;
-    console.log('菜单点击')
-  });
-
-  const panoramaData = ref({});
+  const panoramaData = ref();
   panoramaData.value = panoramaStore.getPanoramaData;
-  watch(statePanorama.panoramaData, (newValue, oldValue) => {
-    console.log(8888)
-    panoramaData.value = newValue;
-  });
+  const isDataChange = ref(false);
+
+  watch(
+    panoramaData.value,
+    (newValue, oldValue) => {
+      isDataChange.value = true;
+      console.log('数据变更')
+    },
+    { deep: true },
+  );
 
   const vrCategoryIdOptions = ref([]);
   //右侧表单显隐控制状态
@@ -2742,6 +2746,8 @@
   // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
   customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
 
+  init();
+
   async function init() {
     // console.log('收到数据', props.data);
     retrieveVrCategoryAllApi().then((result) => {
@@ -2769,16 +2775,45 @@
     return path.href;
   }
 
-
-  //点击相关按钮 展示|隐藏表单
-  function rightCloseFormInfoSwitchClick(type: string, title: string) {
+  function rightOpenForm(type: string, title: string) {
+    isDataChange.value = false;
     rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
     rightFormInfoSwitchTitle.value = title;
     rightFormInfoSwitchType.value = type;
-    init();
+    let piniaPanoData = panoramaStore.getPanoramaData;
+    panoramaData.value.vrPanorama = piniaPanoData.vrPanorama;
+    panoramaData.value.vrPanoramaSetting = piniaPanoData.vrPanoramaSetting;
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
+  }
+
+  //点击相关按钮 展示|隐藏表单
+  function rightCloseFormInfoSwitchClick() {
+    if (isDataChange.value) {
+      modal.confirm({
+        title: '提示',
+        icon: h(ExclamationCircleOutlined),
+        content: '有未经保存的改动将丢失,是否继续?',
+        okText: '确定',
+        cancelText: '取消',
+        onOk() {
+          rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
+          isDataChange.value = false;
+
+          const copyData = panoramaStore.getCopiedData;
+          panoramaData.value.vrPanorama = copyData.vrPanorama;
+          panoramaData.value.vrPanoramaSetting = copyData.vrPanoramaSetting;
+          panoramaStore.setPanoramaData(panoramaData.value);
+          emit('cancel');
+        },
+        onCancel() {},
+      });
+      return;
+    }
+
+    isDataChange.value = false;
+    rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
   }
 
   /**
@@ -3055,7 +3090,7 @@
     if (!validateCustomLogo()) {
       return;
     }
-    emit('success', panoramaData.value);
+    emit('success');
     rightFormInfoSwitchStatus.value = false;
   }
 </script>

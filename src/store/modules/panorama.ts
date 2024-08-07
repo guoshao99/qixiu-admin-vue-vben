@@ -4,6 +4,7 @@ import { MenuEnum } from '@/enums/panoramaMenuEnum';
 
 interface PanoramaObject {
   panoramaData: {};
+  copiedData: {};
   menuType: MenuEnum.GLOBAL_SETTING;
 }
 
@@ -11,6 +12,7 @@ export const panoramaStore = defineStore({
   id: 'app-panorama',
   state: (): PanoramaObject => ({
     panoramaData: {},
+    copiedData: {},
     menuType: MenuEnum.GLOBAL_SETTING,
   }),
   getters: {
@@ -21,6 +23,15 @@ export const panoramaStore = defineStore({
      */
     getPanoramaData(state): Object {
       return state.panoramaData;
+    },
+    /**
+     * 获取全景副本数据
+     * @param state
+     * @returns
+     */
+    getCopiedData(state): Object {
+      // return JSON.parse(JSON.stringify(state.copiedData));
+      return state.copiedData;
     },
     /**
      * 获取当前菜单类型
@@ -37,6 +48,8 @@ export const panoramaStore = defineStore({
      */
     setPanoramaData(pData: Partial<PanoramaObject>) {
       this.panoramaData = { ...pData };
+      // this.copiedData = { ...pData };
+      this.copiedData = JSON.parse(JSON.stringify(pData));
     },
     /**
      * 设置当前菜单类型
