@@ -964,7 +964,7 @@
                     <div class="mt-20">
                       <div class="relative">
                         <Select
-                          v-model:value="customLogoConfig.logoType"
+                          v-model:value="panoramaData.vrPanoramaSetting.customLogoConfig.logoType"
                           placeholder="LOGO类型选择"
                           class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                           allowClear
@@ -978,7 +978,7 @@
                   </div>
                   <div
                     class="mb-10 rounded bg-black-#28 p-15"
-                    v-show="customLogoConfig.logoType == 'CUSTOM_LOGO'"
+                    v-show="panoramaData.vrPanoramaSetting?.customLogoConfig.logoType == 'CUSTOM_LOGO'"
                   >
                     <div
                       @click.stop="rightOpenOrShrink($event)"
@@ -1007,14 +1007,14 @@
                       >
                         <div class="absolute inset-3 flex items-center justify-center">
                           <img
-                            v-if="customLogoConfig.cusLogo"
-                            :src="customLogoConfig.cusLogo"
+                            v-if="panoramaData.vrPanoramaSetting?.customLogoConfig.cusLogo"
+                            :src="panoramaData.vrPanoramaSetting?.customLogoConfig.cusLogo"
                             alt="请先添加一张图片"
                             class="Image-bQSkvr hyFyhU max-h-full max-w-full"
                           />
                           <span v-else>请先添加一张图片</span>
                           <img
-                            v-if="customLogoConfig.cusLogo"
+                            v-if="panoramaData.vrPanoramaSetting?.customLogoConfig.cusLogo"
                             @click.stop="handleRemoveCustomLogo"
                             :src="getImageUrl('remove.png')"
                             class="Icon-dCXBMr bFdKfA absolute right-2 top-2 cursor-pointer rounded-xs hover:bg-blue"
@@ -1040,7 +1040,7 @@
                               :max="200"
                               :min="50"
                               :defaultValue="50"
-                              v-model:value="customLogoConfig.scaleRatio"
+                              v-model:value="panoramaData.vrPanoramaSetting.customLogoConfig.scaleRatio"
                               placeholder="请输入缩放比例"
                             />
                           </div>
@@ -1050,7 +1050,7 @@
                   </div>
                   <div
                     class="mb-10 rounded bg-black-#28 p-15"
-                    v-show="customLogoConfig.logoType == 'CUSTOM_LOGO'"
+                    v-show="panoramaData.vrPanoramaSetting.customLogoConfig.logoType == 'CUSTOM_LOGO'"
                   >
                     <div
                       @click.stop="rightOpenOrShrink($event)"
@@ -1076,7 +1076,7 @@
                     <div class="mt-20">
                       <div class="relative">
                         <Select
-                          v-model:value="customLogoConfig.logoClickOperation"
+                          v-model:value="panoramaData.vrPanoramaSetting.customLogoConfig.logoClickOperation"
                           placeholder="LOGO点击操作"
                           class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                           allowClear
@@ -1085,17 +1085,17 @@
                           <Select.Option value="OPEN_LINK">打开超链接网址</Select.Option>
                         </Select>
                       </div>
-                      <div class="mt-20" v-show="customLogoConfig.logoClickOperation == 'OPEN_LINK'"
+                      <div class="mt-20" v-show="panoramaData.vrPanoramaSetting.customLogoConfig.logoClickOperation == 'OPEN_LINK'"
                         >网址：</div
                       >
                       <div
                         class="mt-10"
-                        v-show="customLogoConfig.logoClickOperation == 'OPEN_LINK'"
+                        v-show="panoramaData.vrPanoramaSetting.customLogoConfig.logoClickOperation == 'OPEN_LINK'"
                       >
                         <div class="relative h-115">
                           <a-textarea
                             @change="linkChange"
-                            v-model:value="customLogoConfig.link"
+                            v-model:value="panoramaData.vrPanoramaSetting.customLogoConfig.link"
                             class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
                             placeholder="请输入链接地址"
                             :maxlength="500"
@@ -1109,7 +1109,7 @@
                         <div class="mt-20 mb-10">链接打开方式：</div>
                         <div class="relative">
                           <Select
-                            v-model:value="customLogoConfig.linkOpenType"
+                            v-model:value="panoramaData.vrPanoramaSetting.customLogoConfig.linkOpenType"
                             placeholder="链接打开方式"
                             class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                             allowClear
@@ -2688,7 +2688,6 @@
     panoramaData.value,
     (newValue, oldValue) => {
       isDataChange.value = true;
-      console.log('数据变更')
     },
     { deep: true },
   );
@@ -2743,9 +2742,6 @@
   const checkedChildren = ref('开');
   const unCheckedChildren = ref('关');
 
-  // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
-  customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
-
   init();
 
   async function init() {
@@ -2760,8 +2756,6 @@
     listByUnderCaseKeySysDataDictApi(underCaseKeys).then((result) => {
       pageDefaultColors = result;
     });
-    // Object.assign(panoramaData.value, JSON.parse(JSON.stringify(props.data)));
-    // customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
     initDefaultLogoData();
     initDefaultPageColorData();
   }
@@ -2783,6 +2777,7 @@
     let piniaPanoData = panoramaStore.getPanoramaData;
     panoramaData.value.vrPanorama = piniaPanoData.vrPanorama;
     panoramaData.value.vrPanoramaSetting = piniaPanoData.vrPanoramaSetting;
+    customLogoConfig = panoramaData.value.vrPanoramaSetting?.customLogoConfig;
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
@@ -2802,6 +2797,7 @@
           isDataChange.value = false;
 
           const copyData = panoramaStore.getCopiedData;
+          console.log(copyData.vrPanoramaSetting)
           panoramaData.value.vrPanorama = copyData.vrPanorama;
           panoramaData.value.vrPanoramaSetting = copyData.vrPanoramaSetting;
           panoramaStore.setPanoramaData(panoramaData.value);
