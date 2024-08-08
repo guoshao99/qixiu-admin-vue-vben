@@ -1248,8 +1248,19 @@
             </div>
           </div>
           <!--全景全局设置-->
-          <GlobalSettings @success="saveSetting" @cancel="cancelSetting" v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.GLOBAL_SETTING" />
-          <HotSetting @success="saveSetting" @cancel="cancelSetting" ref="hotSettingRef" v-if="panoramaData.vrPanorama  && panoFunMenuSelType == MenuEnum.HOT_SETTING" />
+          <GlobalSettings
+            @success="saveSetting"
+            @cancel="cancelSetting"
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.GLOBAL_SETTING"
+          />
+          <HotSetting
+            @success="saveSetting"
+            @cancel="cancelSetting"
+            @add-marker="addHotMarker"
+            @del-marker="delHotMarker"
+            ref="hotSettingRef"
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.HOT_SETTING"
+          />
         </div>
       </div>
     </div>
@@ -1340,10 +1351,7 @@
   import 'jquery-ui-dist/jquery-ui';
   import { nanoid } from 'nanoid';
   import { MenuEnum } from '@/enums/panoramaMenuEnum';
-  import {
-    redSceneGroupSvgEvent,
-    markerPrefix,
-  } from './minix/common';
+  import { redSceneGroupSvgEvent, markerPrefix } from './minix/common';
 
   const panoramaStore = usePanoramaStoreWithOut();
 
@@ -2095,27 +2103,46 @@
     markersPlugin.value.addEventListener('leave-marker', ({ marker, visible }) => {
       console.log(`Marker ${marker.id} is ${visible ? 'visible' : 'not visible'}`);
     });
+  }
 
-    //添加标记
-    viewer.addEventListener('click', ({ data }) => {
-      if (!data.rightclick && panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-        const markerId = markerPrefix + nanoid(10);
-        markersPlugin.value.addMarker({
-          id: markerId,
-          position: { yaw: data.yaw, pitch: data.pitch },
-          image: 'https://photo-sphere-viewer-data.netlify.app/assets/pictos/pin-red.png',
-          size: { width: 32, height: 32 },
-          anchor: 'center center',
-          tooltip: 'Generated pin',
-          visible: true,
-          data: {
-            generated: true,
-          },
-        });
-        hotSettingRef.value.addMarker(markerId);
-        dragMarker(markerId);
-      }
-    });
+  /**
+   * 添加标记
+   */
+  function addHotMarker() {
+    if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
+      let markerId = panoramaStore.getCurrHotMarkerId;
+      markersPlugin.value.addMarker({
+        id: markerId,
+        position: currViewerPosition,
+        image: 'https://photo-sphere-viewer-data.netlify.app/assets/pictos/pin-red.png',
+        size: { width: 35, height: 35 },
+        anchor: 'center center',
+        tooltip: {
+          content: '标题',
+          position: 'top center',
+        },
+        // style: {
+        //   // backgroundColor: 'rgba(1, 0, 0, 0.5)',
+        //   border: '1px solid rgb(250 100 0)'
+        // },
+        // scale: {
+        //   //最小缩放比例，最大缩放比例
+        //   zoom: [1, 1]
+        // },
+        visible: true,
+        data: {
+          generated: true,
+          isSave: false,
+        },
+      });
+      markersPlugin.value.showMarkerTooltip(markerId);
+      dragMarker(markerId);
+    }
+  }
+
+  function delHotMarker() {
+    let markerId = panoramaStore.getCurrHotMarkerId;
+    markersPlugin.value.removeMarker(markerId);
   }
 
   //设置标记可拖拽
@@ -2132,7 +2159,7 @@
         cursorAt: { top: 56, left: 56 }, //鼠标光标的偏移
         iframeFix: true, //捕捉鼠标移动,cursorAt 选项结合使用时
         start: function (event, ui) {
-          console.log("Drag started");
+          console.log('Drag started');
           event.stopPropagation();
         },
         drag: function (event, ui) {
@@ -2144,24 +2171,27 @@
           const viewerX = clientX - boundingRect.left;
           const viewerY = clientY - boundingRect.top;
 
-          const { yaw, pitch } = viewer.dataHelper.viewerCoordsToSphericalCoords({ x: viewerX, y: viewerY });
+          const { yaw, pitch } = viewer.dataHelper.viewerCoordsToSphericalCoords({
+            x: viewerX,
+            y: viewerY,
+          });
 
           // 立即更新标记位置
           markersPlugin.value.updateMarker({
             id: markerId,
             position: { pitch: pitch, yaw: yaw },
           });
-          
+
           delete markerElement.style.left;
           delete markerElement.style.top;
         },
         stop: function (event, ui) {
           event.stopPropagation();
-          console.log(markerElement.style.left = 0)
-          console.log(markerElement.style.top = 0)
+          console.log((markerElement.style.left = 0));
+          console.log((markerElement.style.top = 0));
           delete markerElement.style.left;
           delete markerElement.style.top;
-        }
+        },
       });
     });
   }
@@ -2241,7 +2271,7 @@
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
-    console.log(markersPlugin.value.getMarkers())
+    console.log(markersPlugin.value.getMarkers());
     if (deletedGroupIds.value.length > 0) {
       panoramaData.value.deletedGroupIds = deletedGroupIds.value;
     }

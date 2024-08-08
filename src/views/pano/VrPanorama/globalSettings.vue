@@ -2671,6 +2671,8 @@
     redSceneGroupSvgEvent,
     rightFormInfoOpenOrFold,
     rightOpenOrShrink,
+    checkedChildren,
+    unCheckedChildren
   } from './minix/common';
 
   const { createMessage } = useMessage();
@@ -2737,10 +2739,6 @@
     'background_color',
   ];
   let pageDefaultColors = reactive([]);
-
-  //开关显示文本
-  const checkedChildren = ref('开');
-  const unCheckedChildren = ref('关');
 
   init();
 

@@ -6,6 +6,7 @@ interface PanoramaObject {
   panoramaData: {};
   copiedData: {};
   menuType: MenuEnum.GLOBAL_SETTING;
+  currHotMarkerId: '';
 }
 
 export const panoramaStore = defineStore({
@@ -14,6 +15,7 @@ export const panoramaStore = defineStore({
     panoramaData: {},
     copiedData: {},
     menuType: MenuEnum.GLOBAL_SETTING,
+    currHotMarkerId: '',
   }),
   getters: {
     /**
@@ -40,6 +42,12 @@ export const panoramaStore = defineStore({
     getMenuType(state): string {
       return state.menuType;
     },
+    /**
+     * 获取当前添加热点的id
+     */
+    getCurrHotMarkerId(state): string {
+      return state.currHotMarkerId;
+    },
   },
   actions: {
     /**
@@ -57,6 +65,13 @@ export const panoramaStore = defineStore({
      */
     setMenuType(type) {
       this.menuType = type;
+    },
+    /**
+     * 设置当前添加的热点标记，主要在父组件使用
+     * @param type 菜单类型
+     */
+    setCurrHotMarkerId(id) {
+      this.currHotMarkerId = id;
     },
   },
 });

@@ -1,7 +1,13 @@
+import { nanoid } from 'nanoid';
+
 /**
  * 标记点ID前缀
  */
 export const markerPrefix = 'xgy';
+
+//开关显示文本
+export const checkedChildren = '开';
+export const unCheckedChildren = '关';
 
 /**
  * 默认颜色
@@ -112,4 +118,13 @@ export function rightOpenOrShrink(event) {
       svgElements[i].classList.toggle('transform');
     }
   }
+}
+
+/**
+ * 获取下一个标记ID
+ * @returns 标记ID
+ */
+export function nextMarkerId() {
+  const markerId = markerPrefix + nanoid(10);
+  return markerId;
 }

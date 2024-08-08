@@ -1,5 +1,5 @@
 <template>
-  <div class="relative w-250 flex-shrink-0 bg-black" v-show="menuType == MenuEnum.HOT_SETTING">
+  <div class="relative w-250 flex-shrink-0 bg-black">
     <div class="absolute inset-0 flex flex-col">
       <div class="mb-10 flex h-50 items-center justify-between rounded bg-black-#28 px-10">
         <div class="flex">
@@ -63,6 +63,7 @@
         </div>
       </div>
       <button
+        @click.stop="addHotMarker"
         class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-35 text-base"
       >
         添加热点
@@ -541,16 +542,19 @@
     </div>
 
     <!-- 填写标记信息 -->
-    <div class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white">
+    <div
+      v-show="rightFormInfoSwitchStatus"
+      class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
+    >
       <div class="flex h-50 items-center px-10">
         <div class="Title-fiRxjo kysLRI text-xl font-medium">添加热点</div>
         <div class="inline-block ml-10">
-          <div>
+          <div @click.stop="rightFormInfoOpenOrFold">
             <svg
               width="16"
               height="16"
               xmlns:xlink="http://www.w3.org/1999/xlink"
-              class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnohknPbOB"
+              class="cursor-pointer select-none CollapseToggle__IconOff-gOYnoh IconOff-gOYnoh knPbOB hidden"
             >
               <defs>
                 <path
@@ -566,9 +570,30 @@
                 <path fill="#909090" mask="url(#collapse-off_svg__b)" d="M-5-5h25v25H-5z" />
               </g>
             </svg>
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none CollapseToggle__IconOn-hohULD IconOn-hohULD eLvBmp"
+            >
+              <defs>
+                <path
+                  d="M12.975 12v2h-6v-2h6zm-8-12v14h-2l-.001-1.086L0 9.939l1.414-1.414 1.56 1.561V0h2zm10 8v2h-8V8h8zm-4-4v2h-4V4h4zm5-4v2h-9V0h9z"
+                  id="collapse-on_svg__a"
+                />
+              </defs>
+              <g transform="translate(0 1)" fill="none" fill-rule="evenodd">
+                <mask id="collapse-on_svg__b" fill="#fff">
+                  <use xlink:href="#collapse-on_svg__a" />
+                </mask>
+                <use fill="#FFF" xlink:href="#collapse-on_svg__a" />
+                <path fill="#909090" mask="url(#collapse-on_svg__b)" d="M-5-5h25v25H-5z" />
+              </g>
+            </svg>
           </div>
         </div>
         <svg
+          @click.stop="rightCloseFormInfoSwitchClick"
           width="16"
           height="16"
           xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -601,7 +626,7 @@
             "
           >
             <div class="p-10">
-              <div class="sticky top-0 z-10 bg-black pb-10">
+              <!-- <div class="sticky top-0 z-10 bg-black pb-10">
                 <div
                   class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2"
                 >
@@ -619,10 +644,13 @@
                     </svg>
                   </div>
                 </div>
-              </div>
+              </div> -->
               <div class="">
                 <div class="mb-10 rounded bg-black-#28 p-15">
-                  <div class="flex cursor-pointer select-none items-center justify-between">
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
                     <div class="flex-direction flex">
                       <div>热点类型</div>
                     </div>
@@ -669,7 +697,66 @@
                   </div>
                 </div>
                 <div class="mb-10 rounded bg-black-#28 p-15">
-                  <div class="flex cursor-pointer select-none items-center justify-between">
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
+                    <div class="flex-direction flex">
+                      <div>标题设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative h-30">
+                      <input
+                        v-model="panoramaData.vrPanorama.title"
+                        class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                        placeholder="请输入热点标题"
+                        maxLength="100"
+                        type="text"
+                      />
+                    </div>
+                    <div class="mt-20 flex items-center justify-between mt-20">
+                      显示标题
+                      <Switch
+                        :class="
+                          panoramaData.vrPanoramaSetting.showCreatorNickname ? 'switch-blue' : ''
+                        "
+                        v-model:checked="panoramaData.vrPanoramaSetting.showCreatorNickname"
+                        :checked-children="checkedChildren"
+                        :un-checked-children="unCheckedChildren"
+                      />
+                    </div>
+                    <div class="mt-20 flex items-center justify-between mt-20">
+                      默认显示
+                      <Switch
+                        :class="
+                          panoramaData.vrPanoramaSetting.showCreatorNickname ? 'switch-blue' : ''
+                        "
+                        v-model:checked="panoramaData.vrPanoramaSetting.showCreatorNickname"
+                        :checked-children="checkedChildren"
+                        :un-checked-children="unCheckedChildren"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
                     <div class="flex-direction flex">
                       <div>图标设置</div>
                     </div>
@@ -748,14 +835,19 @@
                         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
                         class="ToggleButton-kowEnY eQmkvG"
                     /></div>
+                    
                     <button
+                      @click="handlerIconSetting"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                     >
                       图标高级设置
                     </button>
                   </div>
                 </div>
-                <div class="mb-10 rounded bg-black-#28 p-15">
+                <div
+                  @click.stop="rightOpenOrShrink($event)"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div class="flex cursor-pointer select-none items-center justify-between">
                     <div class="flex-direction flex">
                       <div>场景切换设置</div>
@@ -797,7 +889,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="mt-20 mb-10">切换动画设置</div>
+                    <!-- <div class="mt-20 mb-10">切换动画设置</div>
                     <div class="relative">
                       <div
                         id="headlessui-menu-button-246"
@@ -827,51 +919,7 @@
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-gray h-30 text-base cursor-default"
                     >
                       切换动画高级设置
-                    </button>
-                  </div>
-                </div>
-                <div class="mb-10 rounded bg-black-#28 p-15">
-                  <div class="flex cursor-pointer select-none items-center justify-between">
-                    <div class="flex-direction flex">
-                      <div>标题设置</div>
-                    </div>
-                    <svg
-                      width="16"
-                      height="16"
-                      xmlns:xlink="http://www.w3.org/1999/xlink"
-                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
-                      viewBox="0 0 1024 1024"
-                    >
-                      <defs />
-                      <path
-                        fill="#909090"
-                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
-                      />
-                    </svg>
-                  </div>
-                  <div class="mt-20">
-                    <div class="relative h-115">
-                      <textarea
-                        class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
-                        placeholder="请输入热点标题"
-                        maxlength="500"
-                      ></textarea>
-                      <div
-                        class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
-                      >
-                        0/500
-                      </div>
-                    </div>
-                    <div class="mt-20 flex items-center justify-between mt-20"
-                      >显示标题<img
-                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                        class="ToggleButton-kowEnY eQmkvG"
-                    /></div>
-                    <button
-                      class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
-                    >
-                      标题高级设置
-                    </button>
+                    </button> -->
                   </div>
                 </div>
               </div>
@@ -1016,20 +1064,129 @@
       </div>
       <div class="p-10">
         <button
+          @click.stop="savePanoramaInfoClick"
           class="Button-jTjrsS fToPnQ block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
         >
           完成设置
         </button>
         <button
+          @click.stop="rightCloseFormInfoSwitchClick"
           class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
         >
           取消设置
         </button>
         <button
+          @click.stop="delHotMarker"
           class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-black-gray bg-black hover:text-white h-30 text-base"
         >
           删除
         </button>
+      </div>
+
+      <div
+        class="pointer-events-none absolute top-70 bottom-10 flex flex-row-reverse items-start"
+        style="z-index: 2800; right: 270px"
+      >
+        <!-- 图标高级设置 begin-->
+        <div
+          v-show="iconSettingShow"
+          class="WidgetItem__Container-jIGPcu kPHASw pointer-events-auto mr-10 max-h-full overflow-y-scroll rounded bg-black py-10 pl-10 pr-4"
+          style="width: 200px"
+        >
+          <div class="mb-10 flex items-center justify-between"
+            >图标高级设置
+            <svg
+              width="16"
+              height="16"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+              class="cursor-pointer select-none IconClose-cPStkx NjMdy"
+            >
+              <defs>
+                <path
+                  d="M10.59 0L12 1.41 7.409 5.998 12 10.591 10.59 12 6 7.409 1.409 12 0 10.59 4.59 6 0 1.41 1.41 0 6 4.59 10.59 0z"
+                  id="close_svg__a"
+                />
+              </defs>
+              <g transform="translate(2 2)" fill="none" fill-rule="evenodd">
+                <mask id="close_svg__b" fill="#fff">
+                  <use xlink:href="#close_svg__a" />
+                </mask>
+                <use fill="#FFF" xlink:href="#close_svg__a" />
+                <path fill="#909090" mask="url(#close_svg__b)" d="M-7-6h25v25H-7z" />
+              </g>
+            </svg>
+          </div>
+          <div class="mb-10 rounded bg-black-#28 p-10">
+            <div>
+              <div class="mb-10 flex justify-between"
+                >缩放：
+                <div>95%</div>
+              </div>
+              <div class="px-5">
+                <div class="relative h-15 border-b-4 border-black"
+                  ><img
+                    src="./720漫游编辑-MrGuo_files/s-handler.ab5719fea4ae64264cddc273cf8b7f3b.png"
+                    class="Image-bQSkvr hyFyhU absolute cursor-pointer"
+                    draggable="false"
+                    style="width: 9px; height: 15px; left: 94.95%; margin-left: -4px"
+                  />
+                </div>
+              </div>
+              <div class="mt-10 flex items-center text-sm text-black-gray">
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv mr-4 rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+                <div>1%</div>
+                <div class="ml-auto">100%</div>
+                <svg
+                  width="16"
+                  height="16"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv ml-4 -rotate-90 transform"
+                  viewBox="0 0 1024 1024"
+                >
+                  <defs />
+                  <path
+                    fill="#909090"
+                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="mb-10 rounded bg-black-#28 p-10">
+            <div class="mb-10 flex justify-between">
+              图标高度：
+              <div>59</div>
+            </div>
+            <div class="relative">
+              <div id="headlessui-menu-button-37" aria-haspopup="true" aria-expanded="false">
+                <Slider
+                  class="custom-slider"
+                  v-model:value="panoramaData.vrPanorama.likeCount"
+                  :min="30"
+                  :max="100"
+                />
+              </div>
+            </div>
+          </div>
+          <button
+            class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+          >
+            重置设置
+          </button>
+        </div>
+        <!-- 图标高级设置 end-->
       </div>
     </div>
   </div>
@@ -1050,6 +1207,7 @@
     InputNumber,
     Textarea,
     Switch,
+    Slider,
   } from 'ant-design-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
@@ -1059,42 +1217,71 @@
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
   import { MenuEnum } from '@/enums/panoramaMenuEnum';
+  import {
+    redSceneGroupSvgEvent,
+    rightFormInfoOpenOrFold,
+    rightOpenOrShrink,
+    nextMarkerId,
+    checkedChildren,
+    unCheckedChildren,
+  } from './minix/common';
 
   const { createMessage } = useMessage();
   const panoramaStore = usePanoramaStoreWithOut();
-  const statePanorama = storeToRefs(panoramaStore);
 
-  const emit = defineEmits(['success']);
-
-  const menuType = ref('');
-  watch(statePanorama.menuType, (newValue, oldValue) => {
-    menuType.value = newValue;
-  });
+  const emit = defineEmits(['success', 'cancel', 'addMarker', 'delMarker']);
 
   const panoramaData = ref({});
   panoramaData.value = panoramaStore.getPanoramaData;
-  watch(statePanorama.panoramaData, (newValue, oldValue) => {
+
+  watch(panoramaData.value, (newValue, oldValue) => {
     console.log('热点组件');
-    panoramaData.value = newValue;
   });
 
-  const addMarker = (markerId: string) => {
-    console.log('子组件的addMarker方法执行了--' + markerId);
+  //标记保存状态
+  const markerSaveStatus = false;
+  const rightFormInfoSwitchStatus = ref(false);
+  const iconSettingShow = ref(false);
+
+  const addHotMarker = () => {
+    const addHotMarkerId = nextMarkerId();
+    panoramaStore.setCurrHotMarkerId(addHotMarkerId);
+
+    console.log('子组件的addMarker方法执行了--' + addHotMarkerId);
+    rightFormInfoSwitchStatus.value = true;
+
+    nextTick(() => {
+      redSceneGroupSvgEvent();
+    });
+    emit('addMarker');
   };
 
   /**
-   * 全景-保存编辑
+   * 删除标记
    */
-  function savePanoramaInfoClick() {
-    emit('success', panoramaData.value);
+  const delHotMarker = () => {
+    emit('delMarker');
+    rightFormInfoSwitchStatus.value = false;
+  };
+
+  //点击相关按钮 展示|隐藏表单
+  function rightCloseFormInfoSwitchClick() {
+    rightFormInfoSwitchStatus.value = false;
   }
 
-  //暴露方法
-  defineExpose({
-    addMarker,
-  });
+  function handlerIconSetting() {
+    iconSettingShow.value = iconSettingShow.value ? false : true;
+  }
+
+  /**
+   * 保存
+   */
+  function savePanoramaInfoClick() {
+    emit('success');
+    rightFormInfoSwitchStatus.value = false;
+  }
 </script>
 <style scoped>
   @import './css/pano-design.scss';
-  @import './css/globalSetting.scss';
+  @import './css/hotSetting.scss';
 </style>
