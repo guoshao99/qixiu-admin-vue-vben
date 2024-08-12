@@ -7,6 +7,7 @@ interface PanoramaObject {
   copiedData: {};
   menuType: MenuEnum.GLOBAL_SETTING;
   currHotMarkerId: '';
+  currMarker: {};
 }
 
 export const panoramaStore = defineStore({
@@ -16,6 +17,7 @@ export const panoramaStore = defineStore({
     copiedData: {},
     menuType: MenuEnum.GLOBAL_SETTING,
     currHotMarkerId: '',
+    currMarker: {},
   }),
   getters: {
     /**
@@ -48,6 +50,12 @@ export const panoramaStore = defineStore({
     getCurrHotMarkerId(state): string {
       return state.currHotMarkerId;
     },
+    /**
+     * 当前标记
+     */
+    getCurrMarker(state): Object {
+      return state.currMarker;
+    },
   },
   actions: {
     /**
@@ -72,6 +80,12 @@ export const panoramaStore = defineStore({
      */
     setCurrHotMarkerId(id) {
       this.currHotMarkerId = id;
+    },
+    /**
+     * @param marker 当前标记
+     */
+    setCurrMarker(marker) {
+      this.currMarker = marker;
     },
   },
 });

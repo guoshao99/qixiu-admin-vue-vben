@@ -1321,7 +1321,7 @@
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, h, reactive, defineComponent, onMounted } from 'vue';
+  import { ref, nextTick, h, reactive, defineComponent, onMounted, watch } from 'vue';
   import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
@@ -2105,31 +2105,50 @@
     });
   }
 
+  watch(
+    panoramaStore.currMarker,
+    (newValue, oldValue) => {
+      console.log('热点组件ssssss');
+    },
+    { deep: true },
+  );
+
+  panoramaStore.$subscribe((mutation, state) => {
+    if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
+      let marker = state.currMarker;
+      const isEmpty = Object.keys(marker).length === 0 && marker.constructor === Object;
+      if (!isEmpty) {
+        console.log(state);
+      }
+    }
+  });
+
   /**
    * 添加标记
    */
   function addHotMarker() {
     if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
       let markerId = panoramaStore.getCurrHotMarkerId;
+      let currMarker = panoramaStore.getCurrMarker;
       markersPlugin.value.addMarker({
         id: markerId,
         position: currViewerPosition,
-        image: 'https://photo-sphere-viewer-data.netlify.app/assets/pictos/pin-red.png',
-        size: { width: 35, height: 35 },
+        image: currMarker.markerWayValue,
+        size: { width: currMarker.width, height: currMarker.height },
         anchor: 'center center',
         tooltip: {
-          content: '标题',
+          content: currMarker.title,
           position: 'top center',
         },
         // style: {
         //   // backgroundColor: 'rgba(1, 0, 0, 0.5)',
         //   border: '1px solid rgb(250 100 0)'
         // },
-        // scale: {
-        //   //最小缩放比例，最大缩放比例
-        //   zoom: [1, 1]
-        // },
-        visible: true,
+        scale: {
+          //最小缩放比例，最大缩放比例
+          zoom: [currMarker.scale / 100, 1],
+        },
+        visible: currMarker.visible,
         data: {
           generated: true,
           isSave: false,

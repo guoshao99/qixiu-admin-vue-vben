@@ -675,23 +675,21 @@
                         aria-haspopup="true"
                         aria-expanded="false"
                       >
-                        <button
-                          class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                        <Select
+                          v-model:value="currMarkerObj.markerType"
+                          placeholder="请选择热点类型"
+                          class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                          allowClear
                         >
-                          <div class="flex truncate">场景切换</div>
-                          <svg
-                            width="16"
-                            height="16"
-                            xmlns:xlink="http://www.w3.org/1999/xlink"
-                            class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
-                          >
-                            <path
-                              d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
-                              fill-rule="evenodd"
-                              fill="#909090"
-                            />
-                          </svg>
-                        </button>
+                          <Select.Option value="NO_OPERATE">无操作</Select.Option>
+                          <Select.Option value="SCENE_CHANGE">场景切换</Select.Option>
+                          <Select.Option value="PRE_SCENE">上一场景</Select.Option>
+                          <Select.Option value="NEXT_SCENE">下一场景</Select.Option>
+                          <Select.Option value="HYPER_LINK">超链接</Select.Option>
+                          <Select.Option value="PHONE">电话</Select.Option>
+                          <Select.Option value="CUSTOM_CONTENT">自定义内容</Select.Option>
+                          <Select.Option value="VIDEO">视频</Select.Option>
+                        </Select>
                       </div>
                     </div>
                   </div>
@@ -721,7 +719,7 @@
                   <div class="mt-20">
                     <div class="relative h-30">
                       <input
-                        v-model="panoramaData.vrPanorama.title"
+                        v-model="currMarkerObj.title"
                         class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                         placeholder="请输入热点标题"
                         maxLength="100"
@@ -731,15 +729,13 @@
                     <div class="mt-20 flex items-center justify-between mt-20">
                       显示标题
                       <Switch
-                        :class="
-                          panoramaData.vrPanoramaSetting.showCreatorNickname ? 'switch-blue' : ''
-                        "
-                        v-model:checked="panoramaData.vrPanoramaSetting.showCreatorNickname"
+                        :class="currMarkerObj.showTitle ? 'switch-blue' : ''"
+                        v-model:checked="currMarkerObj.showTitle"
                         :checked-children="checkedChildren"
                         :un-checked-children="unCheckedChildren"
                       />
                     </div>
-                    <div class="mt-20 flex items-center justify-between mt-20">
+                    <!-- <div class="mt-20 flex items-center justify-between mt-20">
                       默认显示
                       <Switch
                         :class="
@@ -749,7 +745,7 @@
                         :checked-children="checkedChildren"
                         :un-checked-children="unCheckedChildren"
                       />
-                    </div>
+                    </div> -->
                   </div>
                 </div>
                 <div class="mb-10 rounded bg-black-#28 p-15">
@@ -776,67 +772,64 @@
                   </div>
                   <div class="mt-20">
                     <div class="relative">
-                      <div
-                        id="headlessui-menu-button-244"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                      >
-                        <button
-                          class="Button-jTjrsS fToPnQ w-full select-none mb-20 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+                      <div id="headlessui-menu-button-242">
+                        <Select
+                          v-model:value="currMarkerObj.markerWay"
+                          placeholder="请选择热点类型"
+                          class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                          allowClear
                         >
-                          <div class="flex truncate">系统图标</div>
-                          <svg
-                            width="16"
-                            height="16"
-                            xmlns:xlink="http://www.w3.org/1999/xlink"
-                            class="cursor-pointer select-none IconExpand-hcXrkN chLCIF ml-auto flex-shrink-0"
-                          >
-                            <path
-                              d="M8 3 4 7h8L8 3Zm0 10L4 9h8l-4 4Z"
-                              fill-rule="evenodd"
-                              fill="#909090"
-                            />
-                          </svg>
-                        </button>
+                          <Select.Option value="SYSTEM_ICON">系统图标</Select.Option>
+                          <Select.Option value="TEXT">文本</Select.Option>
+                          <Select.Option value="IMAGE">图片</Select.Option>
+                          <Select.Option value="VIDEO">视频</Select.Option>
+                        </Select>
                       </div>
                     </div>
                     <div
-                      class="relative w-full bg-black text-black-gray text-sm border border-dark rounded h-70"
+                      v-show="currMarkerObj.markerWay == 'SYSTEM_ICON' || currMarkerObj.markerWay == 'IMAGE'"
+                      class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-70"
                     >
                       <div class="absolute inset-3 flex items-center justify-center">
                         <div
                           class="h-40 w-40 bg-cover bg-no-repeat"
-                          style="
-                            background-image: url('https://ssl-static2.720static.com/hotspots/system/changjingqiehuan/qianjin2.png');
-                          "
+                          :style="'background-image: url(' + currMarkerObj.markerWayValue + ');'"
                         ></div>
-                        <img
-                          src="./720漫游编辑-MrGuo_files/gif-marker.f465f1f6745579e7a00d9798140c9462.png"
-                          type="3"
-                          class="Image-bQSkvr hyFyhU absolute right-5 bottom-5 h-16 w-16"
-                          draggable="false"
-                      /></div>
+                      </div>
                     </div>
-                    <div class="mt-10 flex items-center justify-between">
-                      <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray"> 官方精选图标库 </div>
+
+                    <div
+                      v-show="currMarkerObj.markerWay == 'TEXT'"
+                      class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-35">
+                      <input
+                        v-model="currMarkerObj.markerWayValue"
+                        class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                        placeholder="请输入热点文本"
+                        maxLength="200"
+                        type="text"
+                      />
+                    </div>
+
+                    <div
+                      class="mt-10 flex items-center justify-between"
+                      v-show="currMarkerObj.markerWay == 'SYSTEM_ICON' || currMarkerObj.markerWay == 'IMAGE'"
+                    >
+                      <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                        {{currMarkerObj.markerWay == 'SYSTEM_ICON' ? '精选图标库' : '用户素材'}}
+                      </div>
                       <button
                         class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                       >
-                        选择图标
+                        {{currMarkerObj.markerWay == 'SYSTEM_ICON' ? '选择图标' : '选择素材'}}
                       </button>
                     </div>
-                    <div class="mt-20 flex items-center justify-between mt-20"
-                      >跟随画面同步缩放<img
-                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
-                        class="ToggleButton-kowEnY eQmkvG"
-                    /></div>
-                    <div class="mt-20 flex items-center justify-between mt-20"
+                    <!-- <div class="mt-20 flex items-center justify-between mt-20"
                       >固定水平垂直显示<img
                         src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAoCAMAAABevo0zAAAAt1BMVEUAAAD///85OTlAQEA6Ojo6Ojo1NTU2NjY0NDQ1NTU1NTU1NTU1NTU0NDQ1NTU1NTU1NTU1NTU0NDQ0NDQoa/Aobfcobvopa/Epb/oqYM0qZdoqZdwrX8grYMksWLEsX8UtVaQtWbEwRnMwSXwwSn0xQWEydPozN0AzOEE0NDQ0NTY9fPo/ffpLhfpfk/tpmvuCqvyErPyGrfyqxv3B1f3a5v7e6f709/70+P75+/78/f79/f7///8G9T5HAAAAFHRSTlMAAQkMFiNScn+Cg6Wqv9PZ6PLz/iznJ/UAAAG3SURBVEjHrVdnl4IwEIxnAcSCoNh7Y7Bhr///d10CnMLd+Z7RnU9h3su4m91NRsZiSCt6vmjiRZjFvK6k2VOktALeQEFL/SuXVHlkzrDfblbtF1FutvtDh0eqJv/qZQxg0KrY0qi0BoCR+SWXUC2M6/abqI9hqYmo3lcObs/+AD0Xua9IfDlMu/ZH6E6Re8SoYtqwP0RjCvVeD8uVjm/u7Q6n02Hnze8xulZYmaQB2fObbS+3EJft7OccYSTDhMeSeqvjLYLjKqTHQdIpE5L9sr7eYriuw+6BKWYmi4FkfL7efrOYTBabva8YxjiAxgULaMmdn8j37NWCr5p3FlkH59hCgd8vcOTmbSv0lo/vpVDcBlPoIM0UjOT6RdTXizKeqHXQPSMoTEdHSlBs39eiTG1//4k+dJZHW0pwx3dv4tSGUzt/1UaeFdGUEjzw3Ys4teDUwV81UWQmqlKCJ757EqcmnDr5qypMVkKZTrCMEn3K5EXR0adtG9LGHvLGJh898suBadTXF/kFS/4E0D9S5M8o/UNPb0XIzRK9naM3nHdLPOpIWOIqt8SjZ5ZYzEyW1LQT/a34Bs/BNJ4JTaJFAAAAAElFTkSuQmCC"
                         class="ToggleButton-kowEnY eQmkvG"
-                    /></div>
-                    
+                    /></div> -->
                     <button
+                      v-show="currMarkerObj.markerWay == 'SYSTEM_ICON' || currMarkerObj.markerWay == 'IMAGE'"
                       @click="handlerIconSetting"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                     >
@@ -844,11 +837,11 @@
                     </button>
                   </div>
                 </div>
-                <div
-                  @click.stop="rightOpenOrShrink($event)"
-                  class="mb-10 rounded bg-black-#28 p-15"
-                >
-                  <div class="flex cursor-pointer select-none items-center justify-between">
+                <div class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
                     <div class="flex-direction flex">
                       <div>场景切换设置</div>
                     </div>
@@ -1096,6 +1089,7 @@
           <div class="mb-10 flex items-center justify-between"
             >图标高级设置
             <svg
+              @click.stop="handlerIconSetting"
               width="16"
               height="16"
               xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -1117,63 +1111,47 @@
             </svg>
           </div>
           <div class="mb-10 rounded bg-black-#28 p-10">
-            <div>
-              <div class="mb-10 flex justify-between"
-                >缩放：
-                <div>95%</div>
-              </div>
-              <div class="px-5">
-                <div class="relative h-15 border-b-4 border-black"
-                  ><img
-                    src="./720漫游编辑-MrGuo_files/s-handler.ab5719fea4ae64264cddc273cf8b7f3b.png"
-                    class="Image-bQSkvr hyFyhU absolute cursor-pointer"
-                    draggable="false"
-                    style="width: 9px; height: 15px; left: 94.95%; margin-left: -4px"
-                  />
-                </div>
-              </div>
-              <div class="mt-10 flex items-center text-sm text-black-gray">
-                <svg
-                  width="16"
-                  height="16"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv mr-4 rotate-90 transform"
-                  viewBox="0 0 1024 1024"
-                >
-                  <defs />
-                  <path
-                    fill="#909090"
-                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
-                  />
-                </svg>
-                <div>1%</div>
-                <div class="ml-auto">100%</div>
-                <svg
-                  width="16"
-                  height="16"
-                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                  class="cursor-pointer select-none IconArrow-iORbpK hYTnFv ml-4 -rotate-90 transform"
-                  viewBox="0 0 1024 1024"
-                >
-                  <defs />
-                  <path
-                    fill="#909090"
-                    d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
-                  />
-                </svg>
+            <div class="mb-10 flex justify-between">
+              图标缩放：
+              <div>{{currMarkerObj.scale}}%</div>
+            </div>
+            <div class="relative">
+              <div id="headlessui-menu-button-37">
+                <Slider
+                  class="custom-slider"
+                  v-model:value="currMarkerObj.scale"
+                  :min="1"
+                  :max="100"
+                />
               </div>
             </div>
           </div>
           <div class="mb-10 rounded bg-black-#28 p-10">
             <div class="mb-10 flex justify-between">
               图标高度：
-              <div>59</div>
+              <div>{{currMarkerObj.width}}</div>
             </div>
             <div class="relative">
-              <div id="headlessui-menu-button-37" aria-haspopup="true" aria-expanded="false">
+              <div id="headlessui-menu-button-37">
                 <Slider
                   class="custom-slider"
-                  v-model:value="panoramaData.vrPanorama.likeCount"
+                  v-model:value="currMarkerObj.width"
+                  :min="30"
+                  :max="100"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="mb-10 rounded bg-black-#28 p-10">
+            <div class="mb-10 flex justify-between">
+              图标宽度：
+              <div>{{currMarkerObj.height}}</div>
+            </div>
+            <div class="relative">
+              <div id="headlessui-menu-button-37">
+                <Slider
+                  class="custom-slider"
+                  v-model:value="currMarkerObj.height"
                   :min="30"
                   :max="100"
                 />
@@ -1181,6 +1159,7 @@
             </div>
           </div>
           <button
+            @click.stop="resetSetting"
             class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
           >
             重置设置
@@ -1231,30 +1210,74 @@
 
   const emit = defineEmits(['success', 'cancel', 'addMarker', 'delMarker']);
 
+  const defaultMarker = ref({
+    elementId: '',
+    markerType: 'SCENE_CHANGE',
+    title: '',
+    showTitle: true,
+    titleColor: '',
+    titleBg: '',
+    visible: true,
+    markerWayValue:
+      'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66b9ba30f7af5bb327bcd285.png',
+    markerWay: 'SYSTEM_ICON',
+    width: 40,
+    height: 40,
+    scale: 100,
+    yaw: 0,
+    pitch: 0,
+    rpm: 4,
+    videoAutoplay: false,
+    jumpSceneId: null,
+    linkOpenMethod: '',
+    link: '',
+    telephone: '',
+    contacts: '',
+    popContent: '',
+  });
+
   const panoramaData = ref({});
   panoramaData.value = panoramaStore.getPanoramaData;
 
-  watch(panoramaData.value, (newValue, oldValue) => {
-    console.log('热点组件');
-  });
+  const currMarkerObj = ref({});
+
+  watch(
+    currMarkerObj.value,
+    (newValue, oldValue) => {
+      console.log('热点组件');
+      // currMarkerObj.value = newValue
+      panoramaStore.setCurrMarker(currMarkerObj.value);
+    },
+    { deep: true },
+  );
 
   //标记保存状态
-  const markerSaveStatus = false;
+  const markerSaveStatus = ref(false);
   const rightFormInfoSwitchStatus = ref(false);
   const iconSettingShow = ref(false);
 
   const addHotMarker = () => {
+    markerSaveStatus.value = false;
     const addHotMarkerId = nextMarkerId();
     panoramaStore.setCurrHotMarkerId(addHotMarkerId);
 
-    console.log('子组件的addMarker方法执行了--' + addHotMarkerId);
     rightFormInfoSwitchStatus.value = true;
 
+    Object.assign(currMarkerObj.value, defaultMarker.value);
+    currMarkerObj.value.elementId = addHotMarkerId;
+    panoramaStore.setCurrMarker(currMarkerObj.value);
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
     emit('addMarker');
   };
+
+  //重置设置
+  const resetSetting = () => {
+    currMarkerObj.value.width = defaultMarker.value.width;
+    currMarkerObj.value.height = defaultMarker.value.height;
+    currMarkerObj.value.scale = defaultMarker.value.scale;
+  }
 
   /**
    * 删除标记
