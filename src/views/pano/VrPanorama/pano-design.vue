@@ -1258,6 +1258,7 @@
             @cancel="cancelSetting"
             @add-marker="addHotMarker"
             @del-marker="delHotMarker"
+            @update-marker="updateHotMarker"
             ref="hotSettingRef"
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.HOT_SETTING"
           />
@@ -1318,6 +1319,11 @@
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
     <!--分享页面-->
     <SharePage @register="registerSharePage" />
+
+
+    <div id="lorem-content">
+        <img src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66b9ba30f7af5bb327bcd285.png" />
+  </div>
   </BasicModal>
 </template>
 <script lang="ts" setup>
@@ -1350,10 +1356,12 @@
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama.ts';
   import 'jquery-ui-dist/jquery-ui';
   import { nanoid } from 'nanoid';
+  import { storeToRefs } from 'pinia';
   import { MenuEnum } from '@/enums/panoramaMenuEnum';
-  import { redSceneGroupSvgEvent, markerPrefix } from './minix/common';
+  import { redSceneGroupSvgEvent, nextMarkerId } from './minix/common';
 
   const panoramaStore = usePanoramaStoreWithOut();
+  const { currMarker } = storeToRefs(panoramaStore);
 
   const hotSettingRef = ref<any>();
 
@@ -2059,7 +2067,22 @@
         [
           MarkersPlugin,
           {
-            markers: [],
+            markers: [
+              // {
+              //   id: 'text',
+              //   position: { yaw: 0, pitch: 0 },
+              //   // html: document.getElementById('lorem-content').innerHTML,
+              //   videoLayer: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66bacb1cf7af858ffc45d2d5.mp4',
+              //   anchor: 'center center',
+              //   size: { width: 400, height: 400 },
+              //   style: {
+              //   },
+              //   tooltip: {
+              //     content: 'An HTML marker',
+              //     position: 'top center',
+              //   },
+              // },
+            ],
           },
         ],
       ],
@@ -2089,6 +2112,7 @@
         let position = viewer.getPosition();
         currViewerPosition.yaw = position.yaw;
         currViewerPosition.pitch = position.pitch;
+        panoramaStore.setViewerPosition(currViewerPosition);
       },
       { once: true },
     );
@@ -2097,6 +2121,7 @@
     viewer.addEventListener('position-updated', ({ position }) => {
       currViewerPosition.yaw = position.yaw;
       currViewerPosition.pitch = position.pitch;
+      panoramaStore.setViewerPosition(currViewerPosition);
     });
 
     //远离、标记触发
@@ -2105,35 +2130,44 @@
     });
   }
 
-  watch(
-    panoramaStore.currMarker,
-    (newValue, oldValue) => {
-      console.log('热点组件ssssss');
-    },
-    { deep: true },
-  );
+  // watch(
+  //   currMarker,
+  //   (newValue, oldValue) => {
+  //     console.log('监听热点改变了', newValue, oldValue);
+  //   },
+  //   { deep: true },
+  // );
 
   panoramaStore.$subscribe((mutation, state) => {
     if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
       let marker = state.currMarker;
+      console.log(mutation)
+      //标注类型变更
+      if (mutation.events.key == 'markerWay') {
+        markerWayChange(mutation.events);
+        return;
+      }
       const isEmpty = Object.keys(marker).length === 0 && marker.constructor === Object;
       if (!isEmpty) {
-        console.log(state);
+        updateHotMarker();
       }
     }
   });
 
   /**
-   * 添加标记
+   * 修改或新增热点标记
+   * operateFlag : true-新增；false-修改
    */
-  function addHotMarker() {
+  function addOrUpdateHotMarker(operateFlag) {
     if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-      let markerId = panoramaStore.getCurrHotMarkerId;
       let currMarker = panoramaStore.getCurrMarker;
-      markersPlugin.value.addMarker({
-        id: markerId,
-        position: currViewerPosition,
-        image: currMarker.markerWayValue,
+      let mk = {
+        id: currMarker.elementId,
+        position: {
+          yaw: currMarker.yaw,
+          pitch: currMarker.pitch,
+        },
+        // image: currMarker.markerWayValue,
         size: { width: currMarker.width, height: currMarker.height },
         anchor: 'center center',
         tooltip: {
@@ -2141,7 +2175,7 @@
           position: 'top center',
         },
         // style: {
-        //   // backgroundColor: 'rgba(1, 0, 0, 0.5)',
+        //   backgroundColor: 'rgba(1, 0, 0, 0.5)',
         //   border: '1px solid rgb(250 100 0)'
         // },
         scale: {
@@ -2151,17 +2185,77 @@
         visible: currMarker.visible,
         data: {
           generated: true,
-          isSave: false,
+          mk: currMarker,
         },
-      });
-      markersPlugin.value.showMarkerTooltip(markerId);
-      dragMarker(markerId);
+      };
+
+      if (currMarker.markerWay == 'SYSTEM_ICON' || currMarker.markerWay == 'IMAGE') {
+        mk.image = currMarker.markerWayValue;
+      } else if (currMarker.markerWay == 'TEXT') {
+        mk.html = '<div>' + currMarker.markerWayValue + '</div>';
+      } else if (currMarker.markerWay == 'VIDEO') {
+        mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
+      }
+
+      if (operateFlag){
+        markersPlugin.value.addMarker(mk);
+      } else {
+        markersPlugin.value.updateMarker(mk);
+      }
+      if (!currMarker.showTitle) {
+        markersPlugin.value.hideMarkerTooltip(currMarker.elementId);
+      } else {
+        markersPlugin.value.showMarkerTooltip(currMarker.elementId);
+      }
+
+      dragMarker(currMarker.elementId);
     }
   }
+  /**
+   * 添加标记
+   */
+  function addHotMarker() {
+    console.log('添加热点标记')
+    addOrUpdateHotMarker(true);
+  }
 
+  /**
+   * 修改热点标记
+   */
+  function updateHotMarker() {
+    console.log('修改热点标记')
+    addOrUpdateHotMarker(false);
+  }
+
+  /**
+   * 删除热点标记
+   */
   function delHotMarker() {
-    let markerId = panoramaStore.getCurrHotMarkerId;
-    markersPlugin.value.removeMarker(markerId);
+    console.log('删除了')
+    let currMarker = panoramaStore.getCurrMarker;
+    markersPlugin.value.removeMarker(currMarker.elementId);
+  }
+
+  /**
+   * events
+   * 标注类型变更
+   */
+  function markerWayChange(events) {
+    console.log('标注类型变更了')
+    //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
+    if (
+      (events.oldValue == 'SYSTEM_ICON' || events.oldValue == 'IMAGE') &&
+      (events.newValue == 'SYSTEM_ICON' || events.newValue == 'IMAGE')
+    ) {
+      updateHotMarker();
+    } else {
+      delHotMarker();
+      // let elementId = nextMarkerId();
+      // let currMarker = panoramaStore.getCurrMarker;
+      // currMarker.elementId = elementId;
+      // panoramaStore.setCurrMarker(currMarker);
+      addHotMarker();
+    }
   }
 
   //设置标记可拖拽
