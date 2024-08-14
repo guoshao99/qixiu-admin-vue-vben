@@ -2134,27 +2134,21 @@
   watch(
     currMarker,
     (newValue, oldValue) => {
-      console.log('监听热点改变了', newValue, oldValue);
+      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
+        console.log('watch监听热点改变了', newValue, oldValue);
+        markerValueChange(newValue, oldValue);
+      }
     },
     { deep: true },
   );
 
-  panoramaStore.$subscribe((mutation, state) => {
-    if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-      console.log(mutation, state);
-      //标注类型变更
-      if (mutation.events.key == 'markerWay') {
-        markerWayChange(mutation.events);
-        return;
-      }
-      let marker = state.currMarker;
-      for (let key in marker) {
-        if (key == mutation.events.key) {
-          updateHotMarker();
-        }
-      }
-    }
-  });
+  // panoramaStore.$subscribe((mutation, state) => {
+  //   if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
+  //     console.log('panoramaStore监听热点改变了', mutation, state);
+  //     //标注类型变更
+  //     // markerValueChange(mutation.events.newValue, mutation.events.oldValue);
+  //   }
+  // });
 
   /**
    * 修改或新增热点标记
@@ -2239,23 +2233,19 @@
   }
 
   /**
-   * events
-   * 标注类型变更
+   * newValue: Object, oldValue: Object
+   * 标注值变更执行
    */
-  function markerWayChange(events) {
+  function markerValueChange(newValue: Object, oldValue: Object) {
     console.log('标注类型变更了');
     //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
     if (
-      (events.oldValue == 'SYSTEM_ICON' || events.oldValue == 'IMAGE') &&
-      (events.newValue == 'SYSTEM_ICON' || events.newValue == 'IMAGE')
+      (oldValue.markerWay == 'SYSTEM_ICON' || oldValue.markerWay == 'IMAGE') &&
+      (newValue.markerWay == 'SYSTEM_ICON' || newValue.markerWay == 'IMAGE')
     ) {
       updateHotMarker();
     } else {
       delHotMarker();
-      // let elementId = nextMarkerId();
-      // let currMarker = panoramaStore.getCurrMarker;
-      // currMarker.elementId = elementId;
-      // panoramaStore.setCurrMarker(currMarker);
       addHotMarker();
     }
   }

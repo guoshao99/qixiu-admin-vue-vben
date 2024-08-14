@@ -1238,7 +1238,7 @@
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
   const [registerPanoListIndex, { openModal: openModalPanoListIndex }] = useModal();
 
-  const defaultMarker = ref({
+  const defaultMarker = {
     elementId: '',
     markerType: 'SCENE_CHANGE',
     title: ' ',
@@ -1261,7 +1261,7 @@
     telephone: '',
     contacts: '',
     popContent: '',
-  });
+  };
 
   //默认图标列表
   let vrDefaultLogos = reactive([]);
@@ -1274,8 +1274,9 @@
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
-      console.log('改变了',newValue , oldValue);
+      console.log('热点页面',newValue , oldValue);
       markerIsChange.value = true;
+      setStoreNewCurrMarker();
     },
     { deep: true },
   );
@@ -1300,14 +1301,15 @@
 
     rightFormInfoSwitchStatus.value = true;
 
-    Object.assign(currMarkerObj.value, defaultMarker.value);
+    Object.assign(currMarkerObj.value, defaultMarker);
     currMarkerObj.value.elementId = elementId;
 
     let position = panoramaStore.getViewerPosition;
     currMarkerObj.value.yaw = position.yaw;
     currMarkerObj.value.pitch = position.pitch;
 
-    panoramaStore.setCurrMarker(currMarkerObj.value);
+    setStoreNewCurrMarker();
+
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
@@ -1315,18 +1317,25 @@
   };
 
   /**
+   * 设置新的当前热点数据
+   */
+  function setStoreNewCurrMarker() {
+    const newCurrMarkerObj = { ...currMarkerObj.value };
+    panoramaStore.setCurrMarker(newCurrMarkerObj);
+  }
+  /**
    * 设置类型默认相关的图片
    */
   const setDefaultMarkerIcon = () => {
     const sceneIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
-    defaultMarker.value.markerWayValue = vrDefaultLogos[sceneIconIndex].logoUrl;
+    defaultMarker.markerWayValue = vrDefaultLogos[sceneIconIndex].logoUrl;
   };
 
   //重置设置
   const resetSetting = () => {
-    currMarkerObj.value.width = defaultMarker.value.width;
-    currMarkerObj.value.height = defaultMarker.value.height;
-    currMarkerObj.value.scale = defaultMarker.value.scale;
+    currMarkerObj.value.width = defaultMarker.width;
+    currMarkerObj.value.height = defaultMarker.height;
+    currMarkerObj.value.scale = defaultMarker.scale;
   };
 
   /**
