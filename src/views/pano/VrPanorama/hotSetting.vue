@@ -834,6 +834,7 @@
                           <div class="w-140 text-black-gray">还未设置目标场景</div>
                           <div class="mt-5 flex items-center">
                             <button
+                              @click.stop="handleModalPanoList"
                               class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                             >
                               选择场景
@@ -1184,6 +1185,8 @@
     </div>
     <!--素材库组件-->
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
+    <!--全景列表-->
+    <PanoList @register="registerPanoListIndex" @success="handleSelectPanoListSuccess" />
     <!---对话框 Modal-->
     <modalContextHolder />
   </div>
@@ -1191,6 +1194,7 @@
 <script lang="ts" setup>
   import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
+  import PanoList from './module/panoList.vue';
   import { useModal } from '/@/components/Modal';
   import { Sketch } from '/@/components/ColorPicker';
   import { rgbToHex, hexToRGBA } from '/@/utils/color';
@@ -1232,6 +1236,8 @@
 
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
+  const [registerPanoListIndex, { openModal: openModalPanoListIndex }] = useModal();
+
   const defaultMarker = ref({
     elementId: '',
     markerType: 'SCENE_CHANGE',
@@ -1262,18 +1268,14 @@
 
   //标记保存状态
   const markerIsChange = ref(false);
-  const panoramaData = ref({});
-  panoramaData.value = panoramaStore.getPanoramaData;
 
   const currMarkerObj = ref({});
 
   watch(
-    currMarkerObj.value,
+    currMarkerObj,
     (newValue, oldValue) => {
-      console.log('改变了');
+      console.log('改变了',newValue , oldValue);
       markerIsChange.value = true;
-      // currMarkerObj.value = newValue
-      panoramaStore.setCurrMarker(currMarkerObj.value);
     },
     { deep: true },
   );
@@ -1397,6 +1399,24 @@
   function handleSelectMateriaSuccess(rowsData) {
     let thumbnail = rowsData[0].thumbnail;
     currMarkerObj.value.markerWayValue = thumbnail;
+  }
+
+  /*
+   * 打开全景选择
+   */
+  function handleModalPanoList () {
+    openModalPanoListIndex(true, {
+      data: {
+        rowSelectType: 'radio',
+      },
+    });
+  }
+
+  /**
+   * 确定选择全景
+   */
+   function handleSelectPanoListSuccess(rowsData) {
+    console.log(rowsData)
   }
 
   //点击相关按钮 展示|隐藏表单

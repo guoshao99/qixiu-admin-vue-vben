@@ -1320,10 +1320,11 @@
     <!--分享页面-->
     <SharePage @register="registerSharePage" />
 
-
     <div id="lorem-content">
-        <img src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66b9ba30f7af5bb327bcd285.png" />
-  </div>
+      <img
+        src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66b9ba30f7af5bb327bcd285.png"
+      />
+    </div>
   </BasicModal>
 </template>
 <script lang="ts" setup>
@@ -2130,26 +2131,27 @@
     });
   }
 
-  // watch(
-  //   currMarker,
-  //   (newValue, oldValue) => {
-  //     console.log('监听热点改变了', newValue, oldValue);
-  //   },
-  //   { deep: true },
-  // );
+  watch(
+    currMarker,
+    (newValue, oldValue) => {
+      console.log('监听热点改变了', newValue, oldValue);
+    },
+    { deep: true },
+  );
 
   panoramaStore.$subscribe((mutation, state) => {
     if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-      let marker = state.currMarker;
-      console.log(mutation)
+      console.log(mutation, state);
       //标注类型变更
       if (mutation.events.key == 'markerWay') {
         markerWayChange(mutation.events);
         return;
       }
-      const isEmpty = Object.keys(marker).length === 0 && marker.constructor === Object;
-      if (!isEmpty) {
-        updateHotMarker();
+      let marker = state.currMarker;
+      for (let key in marker) {
+        if (key == mutation.events.key) {
+          updateHotMarker();
+        }
       }
     }
   });
@@ -2197,7 +2199,7 @@
         mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
       }
 
-      if (operateFlag){
+      if (operateFlag) {
         markersPlugin.value.addMarker(mk);
       } else {
         markersPlugin.value.updateMarker(mk);
@@ -2215,7 +2217,7 @@
    * 添加标记
    */
   function addHotMarker() {
-    console.log('添加热点标记')
+    console.log('添加热点标记');
     addOrUpdateHotMarker(true);
   }
 
@@ -2223,7 +2225,7 @@
    * 修改热点标记
    */
   function updateHotMarker() {
-    console.log('修改热点标记')
+    console.log('修改热点标记');
     addOrUpdateHotMarker(false);
   }
 
@@ -2231,7 +2233,7 @@
    * 删除热点标记
    */
   function delHotMarker() {
-    console.log('删除了')
+    console.log('删除了');
     let currMarker = panoramaStore.getCurrMarker;
     markersPlugin.value.removeMarker(currMarker.elementId);
   }
@@ -2241,7 +2243,7 @@
    * 标注类型变更
    */
   function markerWayChange(events) {
-    console.log('标注类型变更了')
+    console.log('标注类型变更了');
     //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
     if (
       (events.oldValue == 'SYSTEM_ICON' || events.oldValue == 'IMAGE') &&
