@@ -5,7 +5,7 @@
         <div class="flex">
           <div class="Title-fiRxjo kysLRI text-xl font-medium">热点</div>
           <div class="Tip-wfKVt cLnSgJ ml-10 self-end text-base text-sm text-black-gray">
-            {{getMarkersBySceneId.length}}/{{hotMarkerCreateCount}}
+            {{ getMarkersBySceneId.length }}/{{ hotMarkerCreateCount }}
           </div>
         </div>
         <div class="flex items-center">
@@ -109,6 +109,7 @@
                 </div>
                 <div class="ml-10">
                   <svg
+                    @click.stop="copyHotMarker"
                     width="16"
                     height="16"
                     xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -132,12 +133,6 @@
                 <div
                   class="relative flex h-25 items-center ml-10"
                   type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3461-label"
                 >
                   <svg
                     width="16"
@@ -216,7 +211,7 @@
           </div>
         </div>
         <svg
-          @click.stop="rightCloseFormInfoSwitchClick"
+          @click.stop="closeHotMarkerForm"
           width="16"
           height="16"
           xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -295,8 +290,6 @@
                     <div class="relative">
                       <div
                         id="headlessui-menu-button-242"
-                        aria-haspopup="true"
-                        aria-expanded="false"
                       >
                         <Select
                           v-model:value="currMarkerObj.markerType"
@@ -357,8 +350,8 @@
                     </div>
                     <div
                       v-show="
-                        currMarkerObj.markerWay == 'SYSTEM_ICON' ||
-                        currMarkerObj.markerWay == 'IMAGE'
+                        currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE
                       "
                       class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-70"
                     >
@@ -371,7 +364,7 @@
                     </div>
 
                     <div
-                      v-show="currMarkerObj.markerWay == 'TEXT'"
+                      v-show="currMarkerObj.markerWay == MarkerWay.TEXT"
                       class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-35"
                     >
                       <input
@@ -386,8 +379,8 @@
                     <div
                       class="mt-10 flex items-center justify-between"
                       v-show="
-                        currMarkerObj.markerWay == 'SYSTEM_ICON' ||
-                        currMarkerObj.markerWay == 'IMAGE'
+                        currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE
                       "
                     >
                       <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
@@ -396,12 +389,12 @@
                       <button
                         @click.stop="
                           handleModalMaterial(
-                            currMarkerObj.markerWay == 'SYSTEM_ICON' ? 'SYSTEM' : 'USER',
+                            currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ? 'SYSTEM' : 'USER',
                           )
                         "
                         class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                       >
-                        {{ currMarkerObj.markerWay == 'SYSTEM_ICON' ? '选择图标' : '选择素材' }}
+                        {{ currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ? '选择图标' : '选择素材' }}
                       </button>
                     </div>
                     <!-- <div class="mt-20 flex items-center justify-between mt-20"
@@ -411,8 +404,8 @@
                     /></div> -->
                     <button
                       v-show="
-                        currMarkerObj.markerWay == 'SYSTEM_ICON' ||
-                        currMarkerObj.markerWay == 'IMAGE'
+                        currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE
                       "
                       @click="handlerIconSetting"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
@@ -482,8 +475,6 @@
                     <div class="relative">
                       <div
                         id="headlessui-menu-button-246"
-                        aria-haspopup="true"
-                        aria-expanded="false"
                       >
                         <button
                           class="Button-jTjrsS fToPnQ w-full select-none flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
@@ -606,8 +597,6 @@
                         <button
                           class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                           id="headlessui-listbox-button-248"
-                          aria-haspopup="true"
-                          aria-expanded="false"
                           type="button"
                           >添加目标热点
                         </button>
@@ -643,8 +632,6 @@
                         <button
                           class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                           id="headlessui-listbox-button-250"
-                          aria-haspopup="true"
-                          aria-expanded="false"
                           type="button"
                           >添加目标图层
                         </button>
@@ -713,7 +700,7 @@
           完成设置
         </button>
         <button
-          @click.stop="rightCloseFormInfoSwitchClick"
+          @click.stop="closeHotMarkerForm"
           class="Button-jTjrsS fToPnQ mt-5 block w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
         >
           取消设置
@@ -827,7 +814,17 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch, defineExpose } from 'vue';
+  import {
+    ref,
+    nextTick,
+    h,
+    reactive,
+    defineProps,
+    computed,
+    watchEffect,
+    watch,
+    defineExpose,
+  } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
   import PanoList from './module/panoList.vue';
   import { useModal } from '/@/components/Modal';
@@ -853,7 +850,7 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
-  import { MenuEnum, MarkerAction } from '@/enums/panoramaEnum';
+  import { MarkerAction, MarkerWay } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
     rightFormInfoOpenOrFold,
@@ -866,9 +863,9 @@
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
-  const { getMarkersBySceneId, markerAction } = storeToRefs(panoramaStore);
+  const { getMarkersBySceneId, scene } = storeToRefs(panoramaStore);
 
-  const emit = defineEmits(['success', 'cancel', 'addMarker', 'delMarker', 'updateMarker']);
+  const emit = defineEmits(['success', 'cancel', 'addMarker', 'delMarker', 'updateMarker', 'copyMarker']);
 
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
@@ -913,6 +910,7 @@
     telephone: '',
     contacts: '',
     popContent: '',
+    action: MarkerAction.ADD,
   };
 
   //默认图标列表
@@ -920,15 +918,26 @@
 
   //标记保存状态
   const markerIsChange = ref(false);
-
+  const isFirst = ref(true);
   const currMarkerObj = ref({});
+  const currMarkerObjCopy = ref({});
 
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
-      console.log('hot改变')
-      markerIsChange.value = true;
+      console.log('hot改变');
+      markerIsChange.value = isFirst.value ? false : true;
       setStoreNewCurrMarker();
+      isFirst.value = false;
+    },
+    { deep: true },
+  );
+
+  watch(
+    scene,
+    (newValue, oldValue) => {
+      rightFormInfoSwitchStatus.value = false;
+      restData();
     },
     { deep: true },
   );
@@ -954,7 +963,6 @@
   }
 
   const addHotMarker = () => {
-    console.log(defaultMarker);
     restData();
 
     isAdd.value = true;
@@ -980,22 +988,37 @@
     emit('addMarker');
   };
 
+  function copyHotMarker(){
+
+    emit('copyMarker');
+  }
+
+  /**
+   * 取消热点设置
+   */
+  const cancelHotSetting = () => {
+    if (markerIsChange.value) {
+      currMarkerObj.value = { ...currMarkerObjCopy.value };
+    }
+    isFirst.value = true;
+    isAdd.value = false;
+    markerIsChange.value = false;
+    rightFormInfoSwitchStatus.value = false;
+    panoramaStore.setCurrMarker({});
+    emit('cancel');
+  };
+
   /**
    * 重置数据
    */
   function restData() {
     currMarkerObj.value = {};
+    currMarkerObjCopy.value = {};
     chooseScene.value = {};
     isAdd.value = false;
+    isFirst.value = true;
     markerIsChange.value = false;
   }
-
-  function handerSelectMarker() {
-    currMarkerObj.value = { ...panoramaStore.getCurrMarker };
-    rightFormInfoSwitchStatus.value = true;
-  }
-  // 暴露方法和属性给父组件
-  defineExpose({ handerSelectMarker });
 
   /**
    * 设置新的当前热点数据
@@ -1058,7 +1081,7 @@
     let markerType = currMarkerObj.value.markerType;
     //多增加一个条件  val == IMAGE 默认用户系统图，可以自己选择上传文件
     if (
-      (val == 'SYSTEM_ICON' || val == 'IMAGE') &&
+      (val == MarkerWay.SYSTEM_ICON || val == MarkerWay.IMAGE) &&
       (markerType == 'SCENE_CHANGE' || markerType == 'PRE_SCENE' || markerType == 'NEXT_SCENE')
     ) {
       let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
@@ -1109,8 +1132,8 @@
   }
 
   //点击相关按钮 展示|隐藏表单
-  function rightCloseFormInfoSwitchClick() {
-    if (markerIsChange.value) {
+  function closeHotMarkerForm() {
+    if (markerIsChange.value || isAdd.value) {
       modal.confirm({
         title: '提示',
         icon: h(ExclamationCircleOutlined),
@@ -1118,22 +1141,20 @@
         okText: '确定',
         cancelText: '取消',
         onOk() {
-          rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
-          markerIsChange.value = false;
           if (isAdd.value) {
-            isAdd.value = false;
+            rightFormInfoSwitchStatus.value = false;
+            markerIsChange.value = false;
             delHotMarker();
+            isAdd.value = false; // 放事件后面
             return;
           }
-          emit('cancel');
+          cancelHotSetting();
         },
         onCancel() {},
       });
       return;
     }
-    isAdd.value = false;
-    markerIsChange.value = false;
-    rightFormInfoSwitchStatus.value = rightFormInfoSwitchStatus.value ? false : true;
+    cancelHotSetting();
   }
 
   function handlerIconSetting() {
@@ -1148,17 +1169,17 @@
         return false;
       }
       if (
-        (markerObj.markerWay === 'SYSTEM_ICON' || markerObj.markerWay === 'IMAGE') &&
+        (markerObj.markerWay === MarkerWay.SYSTEM_ICON || markerObj.markerWay === MarkerWay.IMAGE) &&
         !markerObj.markerWayValue
       ) {
         createMessage.error('请选择热点图标');
         return false;
       }
-      if (markerObj.markerWay === 'TEXT' && !markerObj.markerWayValue) {
+      if (markerObj.markerWay === MarkerWay.TEXT && !markerObj.markerWayValue) {
         createMessage.error('请输入热点文本');
         return false;
       }
-      if (markerObj.markerWay === 'VIDEO' && !markerObj.markerWayValue) {
+      if (markerObj.markerWay === MarkerWay.VIDEO && !markerObj.markerWayValue) {
         createMessage.error('请选择视频');
         return false;
       }
@@ -1169,6 +1190,35 @@
     }
     return true;
   }
+
+  function handerSelectMarker() {
+    currMarkerObj.value = { ...panoramaStore.getCurrMarker };
+    currMarkerObjCopy.value = { ...panoramaStore.getCurrMarker };
+    const scene = panoramaStore.getSceneById(currMarkerObj.value.jumpSceneId);
+    if (scene) {
+      chooseScene.value = scene;
+    }
+    rightFormInfoSwitchStatus.value = true;
+    isAdd.value = false;
+    markerIsChange.value = false;
+    isFirst.value = true;
+  }
+
+  function isAddHot() {
+    return isAdd.value;
+  }
+
+  function isChangeHot() {
+    return markerIsChange.value;
+  }
+
+  function isOpenForm() {
+    return rightFormInfoSwitchStatus.value;
+  }
+
+  // 暴露方法和属性给父组件
+  defineExpose({ handerSelectMarker, isAddHot, isChangeHot, isOpenForm });
+
   /**
    * 保存
    */

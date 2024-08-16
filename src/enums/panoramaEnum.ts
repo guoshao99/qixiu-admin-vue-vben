@@ -27,3 +27,13 @@ export enum MarkerAction {
   SELECT = 'SELECT',
   CANCEL = 'CANCEL',
 }
+
+/**
+ * 标记方式
+ */
+export enum MarkerWay {
+  SYSTEM_ICON = 'SYSTEM_ICON',
+  IMAGE = 'IMAGE',
+  TEXT = 'TEXT',
+  VIDEO = 'VIDEO',
+}

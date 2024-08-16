@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { store } from '@/store';
-import { MenuEnum } from '@/enums/panoramaEnum';
+import { MenuEnum, MarkerWay } from '@/enums/panoramaEnum';
 
 interface PanoramaObject {
   panoramaData: {};
@@ -9,7 +9,7 @@ interface PanoramaObject {
   currMarker: {};
   viewerPosition: {};
   scene: {};
-  markerAction: '';
+  changeHotMarkerWay: '';
 }
 
 export const panoramaStore = defineStore({
@@ -21,7 +21,7 @@ export const panoramaStore = defineStore({
     currMarker: {},
     viewerPosition: {},
     scene: {},
-    markerAction: '',
+    changeHotMarkerWay: '',
   }),
   getters: {
     /**
@@ -78,7 +78,10 @@ export const panoramaStore = defineStore({
      * 获取当前选中场景的热点标记
      */
     getMarkersBySceneId(state) {
-      const markers = state.scene.markers;
+      if (!state.scene) {
+        return [];
+      }
+      const markers = state.scene?.markers;
       return markers.length > 0 ? markers : [];
     },
     /**
@@ -87,8 +90,7 @@ export const panoramaStore = defineStore({
      * @returns 热点标记对象
      */
     getMarkersByElementId: (state) => (elementId) => {
-      console.log('domId', elementId)
-      return state.scene.markers.find(item => item.elementId === elementId);
+      return state.scene?.markers.find(item => item.elementId === elementId);
     },
     /**
      * 当前场景的下标
@@ -105,11 +107,30 @@ export const panoramaStore = defineStore({
      * 当前场景所选标记下标-看情况使用
      */
     getMarkerIndex(state) {
-      const markerIndex = state.scene.markers.findIndex((item) => {
+      const markerIndex = state.scene?.markers.findIndex((item) => {
         return item.id == state.currMarker.id;
       });
       console.log('当前场景热点标记所选下标', markerIndex);
       return markerIndex;
+    },
+    /**
+     * 获取全部场景数据
+     */
+    getAllScene(state): Object {
+      return state.panoramaData.vrPanoramaScene;
+    },
+    /**
+     * 通过场景ID获取单个场景
+     */
+    getSceneById: (state) => (sceneId) => {
+      const scene = state.panoramaData.vrPanoramaScene.find(item => item.id === sceneId);
+      return scene;
+    },
+    /**
+     * 是否改变了热点标记类型
+     */
+    getChangeHotMarkerWay(state) {
+      return state.changeHotMarkerWay;
     },
   },
   actions: {
@@ -146,13 +167,14 @@ export const panoramaStore = defineStore({
      * @param scene 场景
      */
     setScene(scene) {
+      console.log('store 设置scene 值');
       this.scene = scene;
     },
     /**
-     * @param markerType 当前热点操作
+     * 当前热点标记方式操作
      */
-    setMarkerAction(markerAction) {
-      this.markerAction = markerAction;
+    setChangeHotMarkerWay(changeHotMarkerWay) {
+      this.changeHotMarkerWay = changeHotMarkerWay;
     },
   },
 });
