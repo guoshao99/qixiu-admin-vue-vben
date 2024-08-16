@@ -21,7 +21,6 @@
               <div class="Title-fiRxjo kysLRI text-xl font-medium">场景名称</div>
               <div class="relative flex items-center ml-10 h-30 w-150"
                 ><input
-                  v-model="panoramaData.vrPanoramaMarkers.length"
                   class="w-full h-full pl-10 rounded border focus:outline-none bg-white text-black pr-10"
                   placeholder="请输入关键字"
                 />
@@ -67,10 +66,12 @@
                           :key="sindex"
                         >
                           <div
+                            @click.stop="handlerChooseScene(scene)"
                             class="relative h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none cursor-pointer"
                           >
                             <img
-                              class="Image-bQSkvr hyFyhU h-full w-full rounded ring-2 ring-orange"
+                              :class="isInChoose(scene) ? 'ring-2 ring-orange' : ''"
+                              class="Image-bQSkvr hyFyhU h-full w-full rounded"
                               :src="scene.sceneCover"
                             />
                             <div
@@ -91,9 +92,11 @@
                       class="SceneModal__GroupLine-kQfXbs SceneModal__SubGroup-dcTYWC biJDUo geRHYp"
                     >
                       <div class="flex flex-wrap">
-                        <div class="mr-10 mt-10"
-                        v-for="(scene, sindex) in getByGroupScenes(item.id)"
-                          :key="sindex">
+                        <div
+                          class="mr-10 mt-10"
+                          v-for="(scene, sindex) in getByGroupScenes(item.id)"
+                          :key="sindex"
+                        >
                           <div
                             class="relative h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none cursor-pointer"
                           >
@@ -104,7 +107,7 @@
                             <div
                               class="absolute bottom-0 left-0 right-0 truncate rounded-b bg-black-black bg-opacity-50 px-2 text-center text-sm text-white"
                             >
-                              {{scene.sceneName}}
+                              {{ scene.sceneName }}
                             </div>
                             <!-- <img
                               src="data:image/png;base64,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"
@@ -168,7 +171,8 @@
 
   const emit = defineEmits(['success', 'register']);
   //表格默认多选，可传入rowType = radio 修改为单选
-  const rowSelection = reactive({ type: 'checkbox' });
+  const multiple = ref(true);
+  const rowsData = ref([]);
 
   const panoramaStore = usePanoramaStoreWithOut();
   const { panoramaData } = storeToRefs(panoramaStore);
@@ -176,9 +180,7 @@
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
     console.log(panoramaData.value.vrPanoramaGroup);
-    if (data.data.rowSelectType == 'radio') {
-      rowSelection.type = 'radio';
-    }
+    multiple.value = data.data.multiple ? true : false;
   });
 
   function getByGroupScenes(groupId) {
@@ -186,10 +188,45 @@
   }
 
   /**
+   * 选择场景
+   * @param scene 当前场景
+   */
+  function handlerChooseScene(scene) {
+    if (!multiple.value) {
+      rowsData.value[0] = scene;
+      return;
+    }
+
+    if (rowsData.value.length > 0) {
+      const index = rowsData.value.findIndex((obj) => {
+        return obj.id === scene.id;
+      });
+      if (index !== -1) {
+        rowsData.value.splice(index, 1);
+      }
+      return;
+    }
+    if (!isInChoose(scene)) {
+      rowsData.value.push(scene);
+    }
+  }
+
+  function isInChoose(scene) {
+    const isSceneInRowsData = rowsData.value.some((obj) => {
+      return obj.id === scene.id;
+    });
+    return isSceneInRowsData;
+  }
+
+  /**
    * 确定场景选择
    */
   function handleSceneSelectRows() {
-    emit('success');
+    if (rowsData.value.length == 0) {
+      createMessage.error('请选择目标场景');
+      return;
+    }
+    emit('success', rowsData.value);
     closeModal();
   }
 </script>

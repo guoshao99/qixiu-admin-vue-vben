@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { store } from '@/store';
-import { MenuEnum } from '@/enums/panoramaMenuEnum';
+import { MenuEnum } from '@/enums/panoramaEnum';
 
 interface PanoramaObject {
   panoramaData: {};
@@ -8,6 +8,8 @@ interface PanoramaObject {
   menuType: MenuEnum.GLOBAL_SETTING;
   currMarker: {};
   viewerPosition: {};
+  scene: {};
+  markerAction: '';
 }
 
 export const panoramaStore = defineStore({
@@ -18,6 +20,8 @@ export const panoramaStore = defineStore({
     menuType: MenuEnum.GLOBAL_SETTING,
     currMarker: {},
     viewerPosition: {},
+    scene: {},
+    markerAction: '',
   }),
   getters: {
     /**
@@ -27,6 +31,14 @@ export const panoramaStore = defineStore({
      */
     getPanoramaData(state): Object {
       return state.panoramaData;
+    },
+    /**
+     * 获取全景数据ID
+     * @param state
+     * @returns
+     */
+    getPanoramaId(state): Object {
+      return state.panoramaData.vrPanorama.id;
     },
     /**
      * 获取全景副本数据
@@ -56,6 +68,49 @@ export const panoramaStore = defineStore({
     getViewerPosition(state): Object {
       return state.viewerPosition;
     },
+    /**
+     * 当前选中的场景
+     */
+    getScene(state) {
+      return state.scene;
+    },
+    /**
+     * 获取当前选中场景的热点标记
+     */
+    getMarkersBySceneId(state) {
+      const markers = state.scene.markers;
+      return markers.length > 0 ? markers : [];
+    },
+    /**
+     * 获取当前选中场景的热点标记中的某个热点标记
+     * @param elementId 元素id
+     * @returns 热点标记对象
+     */
+    getMarkersByElementId: (state) => (elementId) => {
+      console.log('domId', elementId)
+      return state.scene.markers.find(item => item.elementId === elementId);
+    },
+    /**
+     * 当前场景的下标
+     */
+    getSceneIndex(state) {
+      const sceneIndex = state.panoramaData.vrPanoramaScene.findIndex(
+        (item) => item.id == state.scene.id,
+      );
+
+      console.log('当前场景下标', sceneIndex);
+      return sceneIndex;
+    },
+    /**
+     * 当前场景所选标记下标-看情况使用
+     */
+    getMarkerIndex(state) {
+      const markerIndex = state.scene.markers.findIndex((item) => {
+        return item.id == state.currMarker.id;
+      });
+      console.log('当前场景热点标记所选下标', markerIndex);
+      return markerIndex;
+    },
   },
   actions: {
     /**
@@ -78,13 +133,26 @@ export const panoramaStore = defineStore({
      * @param marker 当前标记
      */
     setCurrMarker(marker) {
-      this.currMarker = marker;
+      this.currMarker = { ...marker };
+      // this.currMarker = marker;
     },
     /**
      * @param position 坐标
      */
     setViewerPosition(position) {
       this.viewerPosition = position;
+    },
+    /**
+     * @param scene 场景
+     */
+    setScene(scene) {
+      this.scene = scene;
+    },
+    /**
+     * @param markerType 当前热点操作
+     */
+    setMarkerAction(markerAction) {
+      this.markerAction = markerAction;
     },
   },
 });

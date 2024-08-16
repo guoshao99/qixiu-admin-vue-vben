@@ -16,3 +16,14 @@ export enum MenuEnum {
   CONTRAST_SETTING = 'CONTRAST_SETTING',
   COMPASS_SETTING = 'COMPASS_SETTING',
 }
+
+/**
+ * 热点标记操作枚举
+ */
+export enum MarkerAction {
+  DELETE = 'DELETE',
+  ADD = 'ADD',
+  UPDATE = 'UPDATE',
+  SELECT = 'SELECT',
+  CANCEL = 'CANCEL',
+}

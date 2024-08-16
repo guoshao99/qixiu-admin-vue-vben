@@ -4,7 +4,9 @@
       <div class="mb-10 flex h-50 items-center justify-between rounded bg-black-#28 px-10">
         <div class="flex">
           <div class="Title-fiRxjo kysLRI text-xl font-medium">热点</div>
-          <div class="Tip-wfKVt cLnSgJ ml-10 self-end text-base text-sm text-black-gray">7/300</div>
+          <div class="Tip-wfKVt cLnSgJ ml-10 self-end text-base text-sm text-black-gray">
+            {{getMarkersBySceneId.length}}/{{hotMarkerCreateCount}}
+          </div>
         </div>
         <div class="flex items-center">
           <div class="mr-10">
@@ -68,6 +70,18 @@
       >
         添加热点
       </button>
+      <div
+        v-show="getMarkersBySceneId.length == 0"
+        class="Tip-wfKVt cLnSgJ mt-5 text-center text-base text-sm text-black-gray"
+      >
+        每个场景最多可添加{{ hotMarkerCreateCount }}个热点
+      </div>
+      <div
+        v-show="getMarkersBySceneId.length == 0"
+        class="Tip-wfKVt cLnSgJ mt-5 text-center text-base text-sm text-black-gray"
+      >
+        添加后支持上下拖拽调整热点顺序
+      </div>
       <div class="relative flex-1">
         <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
           <div
@@ -79,72 +93,20 @@
               margin-bottom: -17px;
             "
           >
-            <div class="relative">
+            <div class="relative" v-for="(item, index) in getMarkersBySceneId">
               <div
                 class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
               >
-                <div class="ItemIcon__SysIcon-jFAHrA mzudH"></div>
-                <div class="mx-10 truncate text-base text-white">场景切换</div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">场景切换</div>
-                <div class="ml-10">
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0"
-                  >
-                    <defs>
-                      <path
-                        d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                        id="duplicate_svg__a"
-                      />
-                    </defs>
-                    <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                      <mask id="duplicate_svg__b" fill="#fff">
-                        <use xlink:href="#duplicate_svg__a" />
-                      </mask>
-                      <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                      <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                    </g>
-                  </svg>
-                </div>
                 <div
-                  class="relative flex h-25 items-center ml-10"
-                  type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3460-label"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                  >
-                    <defs>
-                      <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                    </defs>
-                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                      <mask id="more_svg__b" fill="#fff">
-                        <use xlink:href="#more_svg__a" />
-                      </mask>
-                      <use fill="#FFF" xlink:href="#more_svg__a" />
-                      <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                    </g>
-                  </svg>
+                  class="ItemIcon__SysIcon-jFAHrA mzudH"
+                  :style="'background-image: url(' + item.markerWayValue + ');'"
+                ></div>
+                <div class="mx-10 truncate text-base text-white">
+                  {{ item.title }}
                 </div>
-              </div>
-            </div>
-            <div class="relative">
-              <div
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
-              >
-                <div class="ItemIcon__SysIcon-jFAHrA mzudH"></div>
-                <div class="mx-10 truncate text-base text-white">场景切换</div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">场景切换</div>
+                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">
+                  {{ getMarkerLabel(item.markerType) }}
+                </div>
                 <div class="ml-10">
                   <svg
                     width="16"
@@ -197,345 +159,6 @@
                 </div>
               </div>
             </div>
-            <div class="relative">
-              <div
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
-              >
-                <div class="ItemIcon__SysIcon-jFAHrA mzudH"></div>
-                <div class="mx-10 truncate text-base text-white">上一个</div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">上一场景</div>
-                <div class="ml-10">
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0"
-                  >
-                    <defs>
-                      <path
-                        d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                        id="duplicate_svg__a"
-                      />
-                    </defs>
-                    <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                      <mask id="duplicate_svg__b" fill="#fff">
-                        <use xlink:href="#duplicate_svg__a" />
-                      </mask>
-                      <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                      <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                    </g>
-                  </svg>
-                </div>
-                <div
-                  class="relative flex h-25 items-center ml-10"
-                  type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3462-label"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                  >
-                    <defs>
-                      <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                    </defs>
-                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                      <mask id="more_svg__b" fill="#fff">
-                        <use xlink:href="#more_svg__a" />
-                      </mask>
-                      <use fill="#FFF" xlink:href="#more_svg__a" />
-                      <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-            <div class="relative">
-              <div
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
-              >
-                <div class="ItemIcon__SysIcon-jFAHrA mzudH"></div>
-                <div class="mx-10 truncate text-base text-white">下一个</div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">下一场景</div>
-                <div class="ml-10">
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0"
-                  >
-                    <defs>
-                      <path
-                        d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                        id="duplicate_svg__a"
-                      />
-                    </defs>
-                    <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                      <mask id="duplicate_svg__b" fill="#fff">
-                        <use xlink:href="#duplicate_svg__a" />
-                      </mask>
-                      <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                      <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                    </g>
-                  </svg>
-                </div>
-                <div
-                  class="relative flex h-25 items-center ml-10"
-                  type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3463-label"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                  >
-                    <defs>
-                      <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                    </defs>
-                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                      <mask id="more_svg__b" fill="#fff">
-                        <use xlink:href="#more_svg__a" />
-                      </mask>
-                      <use fill="#FFF" xlink:href="#more_svg__a" />
-                      <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-            <div class="relative">
-              <div
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
-              >
-                <div class="ItemIcon__SysIcon-jFAHrA ZCcTD"></div>
-                <div class="mx-10 truncate text-base text-white">电话</div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">电话</div>
-                <div class="ml-10">
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0"
-                  >
-                    <defs>
-                      <path
-                        d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                        id="duplicate_svg__a"
-                      />
-                    </defs>
-                    <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                      <mask id="duplicate_svg__b" fill="#fff">
-                        <use xlink:href="#duplicate_svg__a" />
-                      </mask>
-                      <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                      <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                    </g>
-                  </svg>
-                </div>
-                <div
-                  class="relative flex h-25 items-center ml-10"
-                  type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3464-label"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                  >
-                    <defs>
-                      <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                    </defs>
-                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                      <mask id="more_svg__b" fill="#fff">
-                        <use xlink:href="#more_svg__a" />
-                      </mask>
-                      <use fill="#FFF" xlink:href="#more_svg__a" />
-                      <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-            <div class="relative">
-              <div
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
-              >
-                <div class="ItemIcon__SysIcon-jFAHrA jaHuUj"></div>
-                <div class="mx-10 truncate text-base text-white"></div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">视频</div>
-                <div class="ml-10">
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0"
-                  >
-                    <defs>
-                      <path
-                        d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                        id="duplicate_svg__a"
-                      />
-                    </defs>
-                    <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                      <mask id="duplicate_svg__b" fill="#fff">
-                        <use xlink:href="#duplicate_svg__a" />
-                      </mask>
-                      <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                      <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                    </g>
-                  </svg>
-                </div>
-                <div
-                  class="relative flex h-25 items-center ml-10"
-                  type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3465-label"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                  >
-                    <defs>
-                      <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                    </defs>
-                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                      <mask id="more_svg__b" fill="#fff">
-                        <use xlink:href="#more_svg__a" />
-                      </mask>
-                      <use fill="#FFF" xlink:href="#more_svg__a" />
-                      <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-            <div class="relative">
-              <div
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
-              >
-                <div class="ItemIcon__SysIcon-jFAHrA bUGsBF"></div>
-                <div class="mx-10 truncate text-base text-white">星光云VR</div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">超链接</div>
-                <div class="ml-10">
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0"
-                  >
-                    <defs>
-                      <path
-                        d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                        id="duplicate_svg__a"
-                      />
-                    </defs>
-                    <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                      <mask id="duplicate_svg__b" fill="#fff">
-                        <use xlink:href="#duplicate_svg__a" />
-                      </mask>
-                      <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                      <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                    </g>
-                  </svg>
-                </div>
-                <div
-                  class="relative flex h-25 items-center ml-10"
-                  type="button"
-                  role="button"
-                  aria-label="open menu"
-                  aria-haspopup="true"
-                  data-toggle="true"
-                  aria-expanded="false"
-                  aria-labelledby="downshift-3466-label"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="cursor-pointer select-none IconMore-iIkDoK kPwRId"
-                  >
-                    <defs>
-                      <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                    </defs>
-                    <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                      <mask id="more_svg__b" fill="#fff">
-                        <use xlink:href="#more_svg__a" />
-                      </mask>
-                      <use fill="#FFF" xlink:href="#more_svg__a" />
-                      <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                    </g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              position: absolute;
-              height: 6px;
-              right: 2px;
-              bottom: 2px;
-              left: 2px;
-              border-radius: 3px;
-            "
-          >
-            <div
-              style="
-                position: relative;
-                display: block;
-                height: 100%;
-                cursor: pointer;
-                border-radius: inherit;
-                background-color: rgba(0, 0, 0, 0.2);
-                width: 0px;
-              "
-            ></div>
-          </div>
-          <div
-            style="
-              position: absolute;
-              width: 6px;
-              right: 2px;
-              bottom: 2px;
-              top: 2px;
-              border-radius: 3px;
-            "
-          >
-            <div
-              style="
-                position: relative;
-                display: block;
-                width: 100%;
-                cursor: pointer;
-                border-radius: inherit;
-                background-color: rgba(0, 0, 0, 0.2);
-                height: 0px;
-              "
-            ></div>
           </div>
         </div>
       </div>
@@ -682,15 +305,12 @@
                           class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
                           allowClear
                         >
-                          <Select.Option value="NO_OPERATE">无操作</Select.Option>
-                          <Select.Option value="SCENE_CHANGE">场景切换</Select.Option>
-                          <Select.Option value="PRE_SCENE">上一场景</Select.Option>
-                          <Select.Option value="NEXT_SCENE">下一场景</Select.Option>
-                          <Select.Option value="HYPER_LINK">超链接</Select.Option>
-                          <Select.Option value="PHONE">电话</Select.Option>
-                          <Select.Option value="TEXT">文本</Select.Option>
-                          <Select.Option value="ARTICLE">文章</Select.Option>
-                          <Select.Option value="VIDEO">视频</Select.Option>
+                          <Select.Option
+                            :value="item.value"
+                            :key="index"
+                            v-for="(item, index) in hotMarkerTypes"
+                            >{{ item.label }}</Select.Option
+                          >
                         </Select>
                       </div>
                     </div>
@@ -774,7 +394,11 @@
                         {{ currMarkerObj.markerWay == 'SYSTEM_ICON' ? '精选图标库' : '用户素材' }}
                       </div>
                       <button
-                        @click.stop="handleModalMaterial(currMarkerObj.markerWay == 'SYSTEM_ICON' ? 'SYSTEM' : 'USER')"
+                        @click.stop="
+                          handleModalMaterial(
+                            currMarkerObj.markerWay == 'SYSTEM_ICON' ? 'SYSTEM' : 'USER',
+                          )
+                        "
                         class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                       >
                         {{ currMarkerObj.markerWay == 'SYSTEM_ICON' ? '选择图标' : '选择素材' }}
@@ -797,7 +421,10 @@
                     </button>
                   </div>
                 </div>
-                <div class="mb-10 rounded bg-black-#28 p-15">
+                <div
+                  class="mb-10 rounded bg-black-#28 p-15"
+                  v-show="currMarkerObj.markerType == 'SCENE_CHANGE'"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -826,12 +453,20 @@
                       <div class="absolute inset-3 flex items-center justify-center">
                         <div class="flex h-50 w-50 items-center justify-center bg-black-#28">
                           <img
+                            v-if="!chooseScene.sceneCover"
                             class="Image-bQSkvr hyFyhU h-16 w-16"
                             src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAhFBMVEUAAAD///+/v7+ZmZmqqqqioqKZmZmcnJyXl5eVlZWTk5OXl5eWlpaSkpKTk5ORkZGTk5OSkpKTk5OQkJCRkZGSkpKRkZGRkZGRkZGRkZGQkJCRkZGRkZGRkZGRkZGQkJCRkZGRkZGRkZGQkJCRkZGQkJCRkZGRkZGRkZGRkZGRkZGQkJA7idEbAAAAK3RSTlMAAgQFCQsPEhYYGiAiIyg6QEZJbHJ1hJWWo6astcLDz9DT2t3j5OXq7vr8xg3n7QAAAIRJREFUOMtjYBgEQJsAoJcCfO4jXoGQiooQXgUq2toqJCkQ4MJvBY+GMjc+R7IoaGur8qErYEcokAQJq6Mp4FCSZoXKC2MLKDZ5bW1FXjCTXxOLAhY5EEtDEMjkVMMS1MwyEL6WKAOTLJa4YJSCi0iJY4ssCQKxKUYgukUGQZLDq2AQAAC7jlvXlat1SgAAAABJRU5ErkJggg=="
                           />
+                          <img
+                            v-if="chooseScene.sceneCover"
+                            class="Image-bQSkvr hyFyhU h-50 w-50"
+                            :src="chooseScene.sceneCover"
+                          />
                         </div>
                         <div class="ml-10 flex flex-col items-start">
-                          <div class="w-140 text-black-gray">还未设置目标场景</div>
+                          <div class="w-140 text-black-gray truncate">{{
+                            chooseScene.sceneName ? chooseScene.sceneName : '还未设置目标场景'
+                          }}</div>
                           <div class="mt-5 flex items-center">
                             <button
                               @click.stop="handleModalPanoList"
@@ -1192,7 +827,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch } from 'vue';
+  import { ref, nextTick, h, reactive, defineProps, computed, watchEffect, watch, defineExpose } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
   import PanoList from './module/panoList.vue';
   import { useModal } from '/@/components/Modal';
@@ -1218,7 +853,7 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
-  import { MenuEnum } from '@/enums/panoramaMenuEnum';
+  import { MenuEnum, MarkerAction } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
     rightFormInfoOpenOrFold,
@@ -1231,6 +866,7 @@
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
+  const { getMarkersBySceneId, markerAction } = storeToRefs(panoramaStore);
 
   const emit = defineEmits(['success', 'cancel', 'addMarker', 'delMarker', 'updateMarker']);
 
@@ -1238,18 +874,34 @@
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
   const [registerPanoListIndex, { openModal: openModalPanoListIndex }] = useModal();
 
+  const hotMarkerCreateCount = 30;
+  const hotMarkerTypes = ref([
+    { value: 'SCENE_CHANGE', label: '场景切换' },
+    { value: 'PRE_SCENE', label: '上一场景' },
+    { value: 'NEXT_SCENE', label: '下一场景' },
+    { value: 'HYPER_LINK', label: '超链接' },
+    { value: 'PHONE', label: '电话' },
+    { value: 'TEXT', label: '文本' },
+    { value: 'ARTICLE', label: '文章' },
+    { value: 'VIDEO', label: '视频' },
+    { value: 'NO_OPERATE', label: '无操作' },
+  ]);
+
   const defaultMarker = {
+    id: null,
+    panoramaId: panoramaStore.getPanoramaId,
     elementId: '',
+    sceneId: panoramaStore.getScene.id,
     markerType: 'SCENE_CHANGE',
-    title: ' ',
+    title: '',
     showTitle: true,
     titleColor: '',
     titleBg: '',
     visible: true,
     markerWayValue: '',
     markerWay: 'SYSTEM_ICON',
-    width: 40,
-    height: 40,
+    width: 60,
+    height: 60,
     scale: 100,
     yaw: 0,
     pitch: 0,
@@ -1274,7 +926,7 @@
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
-      console.log('热点页面',newValue , oldValue);
+      console.log('hot改变')
       markerIsChange.value = true;
       setStoreNewCurrMarker();
     },
@@ -1284,6 +936,7 @@
   const isAdd = ref(false);
   const rightFormInfoSwitchStatus = ref(false);
   const iconSettingShow = ref(false);
+  const chooseScene = ref({});
 
   initData();
   async function initData() {
@@ -1292,7 +945,18 @@
     });
   }
 
+  /**
+   * 获取热点类型标签名称
+   */
+  function getMarkerLabel(val) {
+    const types = hotMarkerTypes.value.filter((item) => item.value == val);
+    return types.length > 0 ? types[0].label : '';
+  }
+
   const addHotMarker = () => {
+    console.log(defaultMarker);
+    restData();
+
     isAdd.value = true;
 
     setDefaultMarkerIcon();
@@ -1317,11 +981,27 @@
   };
 
   /**
+   * 重置数据
+   */
+  function restData() {
+    currMarkerObj.value = {};
+    chooseScene.value = {};
+    isAdd.value = false;
+    markerIsChange.value = false;
+  }
+
+  function handerSelectMarker() {
+    currMarkerObj.value = { ...panoramaStore.getCurrMarker };
+    rightFormInfoSwitchStatus.value = true;
+  }
+  // 暴露方法和属性给父组件
+  defineExpose({ handerSelectMarker });
+
+  /**
    * 设置新的当前热点数据
    */
   function setStoreNewCurrMarker() {
-    const newCurrMarkerObj = { ...currMarkerObj.value };
-    panoramaStore.setCurrMarker(newCurrMarkerObj);
+    panoramaStore.setCurrMarker(currMarkerObj.value);
   }
   /**
    * 设置类型默认相关的图片
@@ -1343,7 +1023,6 @@
    */
   const delHotMarker = () => {
     emit('delMarker');
-    panoramaStore.setCurrMarker({});
     rightFormInfoSwitchStatus.value = false;
   };
 
@@ -1413,10 +1092,10 @@
   /*
    * 打开全景选择
    */
-  function handleModalPanoList () {
+  function handleModalPanoList() {
     openModalPanoListIndex(true, {
       data: {
-        rowSelectType: 'radio',
+        multiple: false,
       },
     });
   }
@@ -1424,8 +1103,9 @@
   /**
    * 确定选择全景
    */
-   function handleSelectPanoListSuccess(rowsData) {
-    console.log(rowsData)
+  function handleSelectPanoListSuccess(rowsData) {
+    chooseScene.value = rowsData[0];
+    currMarkerObj.value.jumpSceneId = rowsData[0].id;
   }
 
   //点击相关按钮 展示|隐藏表单
@@ -1460,10 +1140,42 @@
     iconSettingShow.value = iconSettingShow.value ? false : true;
   }
 
+  function validForm() {
+    let markerObj = currMarkerObj.value;
+    if (markerObj.markerType === 'SCENE_CHANGE') {
+      if (!markerObj.jumpSceneId) {
+        createMessage.error('请选择目标场景');
+        return false;
+      }
+      if (
+        (markerObj.markerWay === 'SYSTEM_ICON' || markerObj.markerWay === 'IMAGE') &&
+        !markerObj.markerWayValue
+      ) {
+        createMessage.error('请选择热点图标');
+        return false;
+      }
+      if (markerObj.markerWay === 'TEXT' && !markerObj.markerWayValue) {
+        createMessage.error('请输入热点文本');
+        return false;
+      }
+      if (markerObj.markerWay === 'VIDEO' && !markerObj.markerWayValue) {
+        createMessage.error('请选择视频');
+        return false;
+      }
+    }
+    if (!markerObj.title) {
+      createMessage.error('请输入热点标题');
+      return false;
+    }
+    return true;
+  }
   /**
    * 保存
    */
   function savePanoramaInfoClick() {
+    if (!validForm()) {
+      return;
+    }
     emit('success');
     rightFormInfoSwitchStatus.value = false;
   }
