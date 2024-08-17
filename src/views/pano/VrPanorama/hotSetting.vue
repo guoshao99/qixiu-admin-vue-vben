@@ -865,7 +865,15 @@
   const panoramaStore = usePanoramaStoreWithOut();
   const { getMarkersBySceneId, scene } = storeToRefs(panoramaStore);
 
-  const emit = defineEmits(['success', 'cancel', 'addMarker', 'delMarker', 'updateMarker', 'copyMarker']);
+  const emit = defineEmits([
+    'success',
+    'cancel',
+    'addMarker',
+    'delMarker',
+    'updateMarker',
+    'copyMarker',
+    'changeMarkerWay',
+  ]);
 
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
@@ -925,7 +933,7 @@
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
-      console.log('hot改变');
+      console.log('hot改变', newValue, oldValue);
       markerIsChange.value = isFirst.value ? false : true;
       setStoreNewCurrMarker();
       isFirst.value = false;
@@ -1089,6 +1097,7 @@
     } else {
       currMarkerObj.value.markerWayValue = '';
     }
+    emit('changeMarkerWay');
   }
 
   /**
@@ -1216,8 +1225,30 @@
     return rightFormInfoSwitchStatus.value;
   }
 
+  /**
+   * 获取热点标记新旧对象
+   */
+  function getMarkerObj() {
+    const markerWayObj = {
+      newValue: currMarkerObj.value,
+      oldValue: panoramaStore.getCurrMarker,
+    };
+    return markerWayObj;
+  }
+
+  /**
+   * 获取副本数据和当前数据
+   */
+  function getOriginAndCurrMarker() {
+    const markerObj = {
+      newValue: currMarkerObj.value,
+      oldValue: currMarkerObjCopy.value,
+    };
+    return markerObj;
+  }
+
   // 暴露方法和属性给父组件
-  defineExpose({ handerSelectMarker, isAddHot, isChangeHot, isOpenForm });
+  defineExpose({ handerSelectMarker, isAddHot, isChangeHot, isOpenForm, getOriginAndCurrMarker });
 
   /**
    * 保存

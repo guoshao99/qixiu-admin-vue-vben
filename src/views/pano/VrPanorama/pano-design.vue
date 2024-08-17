@@ -2166,6 +2166,7 @@
           okText: '确定',
           cancelText: '取消',
           onOk() {
+            restCurrUpdateHotMarker();
             getCurrentMarker();
             return;
           },
@@ -2185,7 +2186,7 @@
           okText: '确定',
           cancelText: '取消',
           onOk() {
-            delHotMarker();
+            delMarkerPLuginHotMarker();
             getCurrentMarker();
             return;
           },
@@ -2207,6 +2208,21 @@
     panoramaStore.setCurrMarker(mk);
     //调用子组件方法，没用监听
     hotSettingRef.value.handerSelectMarker();
+  }
+
+  /**
+   * 重置当前修改的热点标记
+   */
+  function restCurrUpdateHotMarker() {
+    const markerObj = hotSettingRef.value.getOriginAndCurrMarker();
+    console.log('重置标记点', markerObj)
+    // markerValueChange(markerObj.newValue, markerObj.oldValue);
+    //直接删除后新增标记
+    delMarkerPLuginHotMarker();
+    if (markerObj.oldValue.action) {
+      console.log('存在旧的数据')
+      addOrUpdateHotMarker({ flag: true, marker: markerObj.oldValue });
+    }
   }
 
   /**
@@ -2279,18 +2295,23 @@
 
   /**
    * 修改或新增热点标记
-   * operateFlag : true-新增；false-修改
+   * operateObj : 操作对象 flag: true-新增；false-修改
+   * marker: 热点标记对象，不传递获取当前store中的
    */
-  async function addOrUpdateHotMarker(operateFlag) {
+  async function addOrUpdateHotMarker(operateObj: Object) {
     if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
       let currMarker = { ...panoramaStore.getCurrMarker };
+      if (operateObj.marker) {
+        currMarker = { ...operateObj.marker };
+      }
       console.log('修改或新增热点标记', currMarker)
-      if (operateFlag) {
+      if (operateObj.flag && currMarker.action == 'ADD') {
+        console.log('ID不存在')
         currMarker.id = await getId();
       }
       let mk = setMarker(currMarker);
 
-      if (operateFlag) {
+      if (operateObj.flag) {
         markersPlugin.value.addMarker(mk);
       } else {
         markersPlugin.value.updateMarker(mk);
@@ -2307,7 +2328,7 @@
    */
   function addHotMarker() {
     console.log('添加热点标记');
-    addOrUpdateHotMarker(true);
+    addOrUpdateHotMarker({ flag: true });
   }
 
   /**
@@ -2315,7 +2336,7 @@
    */
   function updateHotMarker() {
     console.log('修改热点标记');
-    addOrUpdateHotMarker(false);
+    addOrUpdateHotMarker({ flag: false });
   }
 
   /**
@@ -2326,19 +2347,28 @@
   }
 
   /**
-   * 删除热点标记
+   * 删除MarkerPLugin中的热点标记和场景下的热点标记
    */
   function delHotMarker() {
     console.log('删除热点标记', hotSettingRef.value.isAddHot());
     let currMarker = panoramaStore.getCurrMarker;
     markersPlugin.value.removeMarker(currMarker.elementId);
     //新增热点标注未保存的情况下不删除场景里面的数据
-    if (!hotSettingRef.value.isAddHot()) {
+    if (!hotSettingRef.value.isAddHot() && currMarker.action == 'UPDATE') {
       deletedMarkerIds.value.push(currMarker.id);
       let sceneMarkerIndex = panoramaStore.getMarkerIndex;
       let sceneIndex = panoramaStore.getSceneIndex;
       panoramaData.value.vrPanoramaScene[sceneIndex].markers.splice(sceneMarkerIndex, 1);
     }
+  }
+
+  /**
+   * 删除MarkerPLugin中的热点标记
+   */
+  function delMarkerPLuginHotMarker() {
+    console.log('删除MarkerPLugin热点标记', hotSettingRef.value.isAddHot());
+    let currMarker = panoramaStore.getCurrMarker;
+    markersPlugin.value.removeMarker(currMarker.elementId);
   }
 
   function cancelHotMarker() {
@@ -2353,16 +2383,30 @@
     console.log('热点标注值变更了-旧的值', oldValue);
     //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
     if (newValue.action == MarkerAction.UPDATE) {
-      if (
-        ((oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE) &&
-          (newValue.markerWay == MarkerWay.SYSTEM_ICON || newValue.markerWay == MarkerWay.IMAGE)) ||
-        Object.keys(oldValue).length === 0
-      ) {
+      const isOldImage =
+        oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE;
+      const isNewImage =
+        newValue.markerWay == MarkerWay.SYSTEM_ICON || newValue.markerWay == MarkerWay.IMAGE;
+      const isNullObj = Object.keys(oldValue).length === 0;
+      const isNewText = newValue.markerWay == MarkerWay.TEXT;
+      const isOldText = oldValue.markerWay == MarkerWay.TEXT;
+      const isNewVideo = newValue.markerWay == MarkerWay.VIDEO;
+      const isOldVideo = oldValue.markerWay == MarkerWay.VIDEO;
+
+      if (isOldImage && isNewImage) {
         updateHotMarker();
-        return;
+        console.log(1)
+      } else if ((isOldImage && isNewImage) || isNullObj) {
+        updateHotMarker();
+        console.log(2)
+      } else if ((isNewText && isOldText) || (isNewVideo && isOldVideo) || (isOldImage && isNewImage)){
+        updateHotMarker();
+        console.log(3)
+      } else {
+        delMarkerPLuginHotMarker();
+        addHotMarker();
+        console.log(4)
       }
-      delHotMarker();
-      addHotMarker();
     }
   }
 
