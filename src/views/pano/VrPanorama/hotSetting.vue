@@ -109,7 +109,7 @@
                   <Tooltip placement="bottom">
                     <template #title>复制</template>
                     <svg
-                      @click.stop="copyHotMarker"
+                      @click.stop="copyHotMarker(item)"
                       width="16"
                       height="16"
                       xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -960,6 +960,8 @@
         console.log('首次不执行');
         return;
       }
+      console.log('newValue',newValue)
+      console.log('currMarkerObj',currMarkerObj.value)
       setStoreNewCurrMarker();
       isFirst.value = false;
     },
@@ -1022,10 +1024,11 @@
   };
 
   function handerHotMarkerUpdate(marker) {
+    console.log('点击修改',marker)
     handerSelectMarker(marker);
   }
 
-  function copyHotMarker() {
+  function copyHotMarker(item) {
     emit('copyMarker');
   }
 
@@ -1060,6 +1063,7 @@
    * 设置新的当前热点数据
    */
   function setStoreNewCurrMarker() {
+    console.log('设置新的当前热点数据',currMarkerObj.value)
     panoramaStore.setCurrMarker(currMarkerObj.value);
   }
   /**
@@ -1270,15 +1274,16 @@
    */
   function handerSelectMarker(marker) {
     if (marker) {
-      marker.action = MarkerAction.UPDATE;
+      console.log('hot页面点击修改')
       currMarkerObj.value = { ...marker };
       currMarkerObjCopy.value = { ...marker };
     } else {
+      console.log('父页面点击修改')
       currMarkerObj.value = { ...panoramaStore.getCurrMarker };
-      currMarkerObj.value.action = MarkerAction.UPDATE;
       currMarkerObjCopy.value = { ...panoramaStore.getCurrMarker };
     }
-
+    currMarkerObj.value.action = MarkerAction.UPDATE;
+    console.log('进入方法', currMarkerObj.value)
     const scene = panoramaStore.getSceneById(currMarkerObj.value.jumpSceneId);
     if (scene) {
       chooseScene.value = scene;
