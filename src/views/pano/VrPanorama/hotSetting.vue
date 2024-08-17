@@ -955,6 +955,11 @@
     (newValue, oldValue) => {
       console.log('hot改变', newValue, oldValue);
       markerIsChange.value = isFirst.value ? false : true;
+      //第一次进入或者是新增的情况不执行
+      if (isFirst.value && newValue.action == MarkerAction.ADD) {
+        console.log('首次不执行');
+        return;
+      }
       setStoreNewCurrMarker();
       isFirst.value = false;
     },
@@ -1270,6 +1275,7 @@
       currMarkerObjCopy.value = { ...marker };
     } else {
       currMarkerObj.value = { ...panoramaStore.getCurrMarker };
+      currMarkerObj.value.action = MarkerAction.UPDATE;
       currMarkerObjCopy.value = { ...panoramaStore.getCurrMarker };
     }
 
