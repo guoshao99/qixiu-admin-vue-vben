@@ -42,6 +42,7 @@ export const iconClasss = [
   '.IconOn-hohULD',
   '.IconClose-cPStkx',
   '.IconReset-bflkAe',
+  '.highlight',
 ];
 
 /**

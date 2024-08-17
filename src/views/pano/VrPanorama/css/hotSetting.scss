@@ -10,3 +10,14 @@
     flex-shrink: 0;
 }
 
+.dashed-line{
+    border: 1px dashed gray;
+}
+
+.marker-list{
+    position: absolute;
+    inset: 0px;
+    overflow: scroll;
+    margin-right: -6px;
+    margin-bottom: -17px;
+}

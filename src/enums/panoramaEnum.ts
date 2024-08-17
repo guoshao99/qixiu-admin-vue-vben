@@ -26,6 +26,7 @@ export enum MarkerAction {
   UPDATE = 'UPDATE',
   SELECT = 'SELECT',
   CANCEL = 'CANCEL',
+  VISIBLE = 'VISIBLE',
 }
 
 /**

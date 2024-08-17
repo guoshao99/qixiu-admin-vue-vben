@@ -2353,8 +2353,8 @@
     console.log('删除热点标记', hotSettingRef.value.isAddHot());
     let currMarker = panoramaStore.getCurrMarker;
     markersPlugin.value.removeMarker(currMarker.elementId);
-    //新增热点标注未保存的情况下不删除场景里面的数据
-    if (!hotSettingRef.value.isAddHot() && currMarker.action == 'UPDATE') {
+    //新增热点标注未保存的情况下不删除场景里面的数据 newValue.action == MarkerAction.UPDATE
+    if (!hotSettingRef.value.isAddHot()) {
       deletedMarkerIds.value.push(currMarker.id);
       let sceneMarkerIndex = panoramaStore.getMarkerIndex;
       let sceneIndex = panoramaStore.getSceneIndex;
@@ -2407,6 +2407,8 @@
         addHotMarker();
         console.log(4)
       }
+    } else if (newValue.action == MarkerAction.DELETE) {
+      delHotMarker();
     }
   }
 
