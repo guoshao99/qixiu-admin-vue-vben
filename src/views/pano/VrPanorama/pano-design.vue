@@ -2300,9 +2300,11 @@
    */
   async function addOrUpdateHotMarker(operateObj: Object) {
     if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-      let currMarker = { ...panoramaStore.getCurrMarker };
+      let currMarker = null;
       if (operateObj.marker) {
         currMarker = { ...operateObj.marker };
+      } else {
+        currMarker = { ...panoramaStore.getCurrMarker };
       }
       if (operateObj.flag && (currMarker.action == 'ADD' || currMarker.action == 'COPY')) {
         currMarker.id = await getId();
@@ -2386,34 +2388,51 @@
   function markerValueChange(newValue: Object, oldValue: Object) {
     //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
     if (newValue.action == MarkerAction.UPDATE) {
-      console.log('热点标注值变更了-新的值', newValue);
-      console.log('热点标注值变更了-旧的值', oldValue);
-      const isOldImage =
-        oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE;
-      const isNewImage =
-        newValue.markerWay == MarkerWay.SYSTEM_ICON || newValue.markerWay == MarkerWay.IMAGE;
-      const isNullObj = Object.keys(oldValue).length === 0;
-      const isNewText = newValue.markerWay == MarkerWay.TEXT;
-      const isOldText = oldValue.markerWay == MarkerWay.TEXT;
-      const isNewVideo = newValue.markerWay == MarkerWay.VIDEO;
-      const isOldVideo = oldValue.markerWay == MarkerWay.VIDEO;
-
-      if (isOldImage && isNewImage) {
-        updateHotMarker();
-        console.log(1)
-      } else if ((isOldImage && isNewImage) || isNullObj) {
-        updateHotMarker();
-        console.log(2)
-      } else if ((isNewText && isOldText) || (isNewVideo && isOldVideo) || (isOldImage && isNewImage)){
-        updateHotMarker();
-        console.log(3)
-      } else {
-        delMarkerPLuginHotMarker();
-        addHotMarker();
-        console.log(4)
-      }
+      console.log('值改变进入修改标记');
+      commonOperateMarker(newValue, oldValue);
     } else if (newValue.action == MarkerAction.DELETE) {
+      console.log('删除标记');
       delHotMarker();
+    } else if (newValue.action == MarkerAction.ADD) {
+      const isFirst = hotSettingRef.value.getIsFirst();
+      console.log('进入了ADD方法', isFirst)
+      if (isFirst) {
+        return;
+      }
+      console.log('新增标记，进入修改');
+      commonOperateMarker(newValue, oldValue);
+    }
+  }
+
+  /**
+   * 通用操作标记方法
+   */
+  function commonOperateMarker(newValue: Object, oldValue: Object) {
+    console.log('通用操作标记方法-新的值', newValue);
+    console.log('通用操作标记方法-旧的值', oldValue);
+    const isOldImage =
+      oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE;
+    const isNewImage =
+      newValue.markerWay == MarkerWay.SYSTEM_ICON || newValue.markerWay == MarkerWay.IMAGE;
+    const isNullObj = Object.keys(oldValue).length === 0;
+    const isNewText = newValue.markerWay == MarkerWay.TEXT;
+    const isOldText = oldValue.markerWay == MarkerWay.TEXT;
+    const isNewVideo = newValue.markerWay == MarkerWay.VIDEO;
+    const isOldVideo = oldValue.markerWay == MarkerWay.VIDEO;
+
+    if (isOldImage && isNewImage) {
+      updateHotMarker();
+      console.log(1);
+    } else if ((isOldImage && isNewImage) || isNullObj) {
+      updateHotMarker();
+      console.log(2);
+    } else if ((isNewText && isOldText) || (isNewVideo && isOldVideo) || (isOldImage && isNewImage)){
+      updateHotMarker();
+      console.log(3);
+    } else {
+      delMarkerPLuginHotMarker();
+      addHotMarker();
+      console.log(4);
     }
   }
 

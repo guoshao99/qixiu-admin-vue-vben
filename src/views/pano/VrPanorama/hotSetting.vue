@@ -935,6 +935,7 @@
     contacts: '',
     popContent: '',
     action: MarkerAction.ADD,
+    isFirst: true,
   };
 
   nextTick(() => {
@@ -946,6 +947,7 @@
 
   //标记保存状态
   const markerIsChange = ref(false);
+  //控制是否第一次进入相关事件
   const isFirst = ref(true);
   const currMarkerObj = ref({});
   const currMarkerObjCopy = ref({});
@@ -1340,9 +1342,22 @@
     };
     return markerObj;
   }
+  /**
+   * 是否第一次进入事件
+   */
+  function getIsFirst() {
+    return isFirst.value;
+  }
 
   // 暴露方法和属性给父组件
-  defineExpose({ handerSelectMarker, isAddHot, isChangeHot, isOpenForm, getOriginAndCurrMarker });
+  defineExpose({
+    handerSelectMarker,
+    isAddHot,
+    isChangeHot,
+    isOpenForm,
+    getOriginAndCurrMarker,
+    getIsFirst,
+  });
 
   /**
    * 保存
