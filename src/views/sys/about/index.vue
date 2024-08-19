@@ -9,6 +9,14 @@
         </span>
       </div>
     </template>
+    <div style="background-color: white">
+      <div style="padding: 10px; font-weight: bold; font-size: 18px">微信公众号：</div>
+      <Image :width="200" :src="accountImg" />
+    </div>
+    <div style="background-color: white">
+      <div style="padding: 10px; font-weight: bold; font-size: 18px">个人微信：</div>
+      <Image :width="200" :src="wxCode" />
+    </div>
     <Description @register="infoRegister" class="enter-y" />
     <Description @register="register" class="my-4 enter-y" />
     <Description @register="registerDev" class="enter-y" />
@@ -16,10 +24,13 @@
 </template>
 <script lang="ts" setup>
   import { h } from 'vue';
-  import { Tag } from 'ant-design-vue';
+  import { Tag, Image } from 'ant-design-vue';
   import { PageWrapper } from '@/components/Page';
   import { Description, DescItem, useDescription } from '@/components/Description';
   import { GITHUB_URL, SITE_URL, DOC_URL } from '@/settings/siteSetting';
+
+  import accountImg from '@/assets/images/account.jpg';
+  import wxCode from '@/assets/images/wx-code.jpg';
 
   const { pkg, lastBuildTime } = __APP_INFO__;
 
