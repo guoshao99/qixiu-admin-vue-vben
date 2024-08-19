@@ -1363,6 +1363,14 @@
     return isFirst.value;
   }
 
+  /**
+   * 场景切换重置
+   */
+  function handerSwitchReset() {
+    rightFormInfoSwitchStatus.value = false;
+    restData();
+  }
+
   // 暴露方法和属性给父组件
   defineExpose({
     handerSelectMarker,
@@ -1371,6 +1379,7 @@
     isOpenForm,
     getOriginAndCurrMarker,
     getIsFirst,
+    handerSwitchReset,
   });
 
   /**

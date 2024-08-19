@@ -1601,6 +1601,7 @@
       currentSceneImage.value = '';
       panoramaStore.setScene(null);
     }
+    hotSettingRef.value.handerSwitchReset();
 
     viewerDestroy();
     initPanoramaViewer();
@@ -1678,6 +1679,7 @@
             (pItem) => pItem.groupId == twoGroupId,
           );
           panoramaStore.setScene(panoSceneData.value[0]);
+          hotSettingRef.value.handerSwitchReset();
         }
       }
     }
@@ -1801,6 +1803,7 @@
       //只有一条数据时重新初始化
       currentSceneImage.value = panoSceneData.value[0].sceneImage;
       panoramaStore.setScene(panoSceneData.value[0]);
+      hotSettingRef.value.handerSwitchReset();
       restViewer();
     }
   }
@@ -1917,6 +1920,7 @@
     panoSceneSelectIndex.value = index;
     currentSceneImage.value = item.sceneImage;
     panoramaStore.setScene(item);
+    hotSettingRef.value.handerSwitchReset();
     viewerDestroy();
     initPanoramaViewer();
   }
