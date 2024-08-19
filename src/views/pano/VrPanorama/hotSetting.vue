@@ -1072,7 +1072,7 @@
     isAdd.value = false;
     markerIsChange.value = false;
     rightFormInfoSwitchStatus.value = false;
-    panoramaStore.setCurrMarker({});
+    panoramaStore.setCurrMarker(currMarkerObj.value);
     emit('cancel');
   };
 
