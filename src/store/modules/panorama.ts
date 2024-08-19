@@ -10,6 +10,10 @@ interface PanoramaObject {
   viewerPosition: {};
   scene: {};
   changeHotMarkerWay: '';
+  dragPosition: {
+    pitch: 0,
+    yaw: 0,
+  };
 }
 
 export const panoramaStore = defineStore({
@@ -22,6 +26,10 @@ export const panoramaStore = defineStore({
     viewerPosition: {},
     scene: {},
     changeHotMarkerWay: '',
+    dragPosition: {
+      pitch: 0,
+      yaw: 0,
+    },
   }),
   getters: {
     /**
@@ -132,6 +140,9 @@ export const panoramaStore = defineStore({
     getChangeHotMarkerWay(state) {
       return state.changeHotMarkerWay;
     },
+    getDragPosition(state) {
+      return state.dragPosition;
+    },
   },
   actions: {
     /**
@@ -175,6 +186,12 @@ export const panoramaStore = defineStore({
      */
     setChangeHotMarkerWay(changeHotMarkerWay) {
       this.changeHotMarkerWay = changeHotMarkerWay;
+    },
+    /**
+     * 拖动时坐标
+     */
+    setDragPosition(position) {
+      this.dragPosition = position;
     },
   },
 });

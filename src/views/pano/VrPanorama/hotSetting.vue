@@ -879,7 +879,7 @@
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
-  const { getMarkersBySceneId, scene } = storeToRefs(panoramaStore);
+  const { getMarkersBySceneId, scene, dragPosition } = storeToRefs(panoramaStore);
 
   const emit = defineEmits([
     'success',
@@ -971,11 +971,25 @@
     { deep: true },
   );
 
+  // watch(
+  //   scene,
+  //   (newValue, oldValue) => {
+  //     console.log('场景改变了')
+  //     rightFormInfoSwitchStatus.value = false;
+  //     restData();
+  //   },
+  //   { deep: true },
+  // );
+
   watch(
-    scene,
+    dragPosition,
     (newValue, oldValue) => {
-      rightFormInfoSwitchStatus.value = false;
-      restData();
+      if (isAdd.value) {
+        console.log('热点标记被拖动');
+        console.log(newValue, oldValue);
+        currMarkerObj.value.pitch = newValue.pitch;
+        currMarkerObj.value.yaw = newValue.yaw;
+      }
     },
     { deep: true },
   );
@@ -984,7 +998,7 @@
   const rightFormInfoSwitchStatus = ref(false);
   const iconSettingShow = ref(false);
   const chooseScene = ref({});
-  
+
   initData();
   async function initData() {
     listAllVrDefaultLogoApi().then((result) => {
@@ -1368,6 +1382,7 @@
     }
     emit('success');
     rightFormInfoSwitchStatus.value = false;
+    restData();
   }
 </script>
 <style scoped>

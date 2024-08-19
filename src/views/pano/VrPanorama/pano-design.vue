@@ -1339,7 +1339,7 @@
   import { redSceneGroupSvgEvent, nextMarkerId } from './minix/common';
 
   const panoramaStore = usePanoramaStoreWithOut();
-  const { currMarker, scene } = storeToRefs(panoramaStore);
+  const { currMarker } = storeToRefs(panoramaStore);
 
   //热点标记组件ref
   const hotSettingRef = ref<any>();
@@ -2443,14 +2443,26 @@
           markersPlugin.value.updateMarker({
             id: markerId,
             position: { pitch: pitch, yaw: yaw },
+            // data: {
+            //   generated: true,
+            //   mk: currMarker,
+            // },
           });
-
-          if (!hotSettingRef.value.isAddHot()) {
+          if (hotSettingRef.value.isAddHot()) {
+            console.log('当前拖动的旧数据', currMarker.config.data.mk.pitch)
+            //子组件通过监听获取当前坐标更新数据
+            panoramaStore.setDragPosition({ pitch: pitch, yaw: yaw });
+            // let mkObj = currMarker.config.data.mk;
+            // mkObj.pitch = pitch;
+            // mkObj.yaw = yaw;
+            // panoramaStore.setCurrMarker(mkObj);
+          } else {
             //更新当前热点标记位置和panoramaData的数据
             let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
             console.log(sceneMarkers);
             sceneMarkers.pitch = pitch;
             sceneMarkers.yaw = yaw;
+            sceneMarkers.action = MarkerAction.UPDATE;
             panoramaStore.setCurrMarker(sceneMarkers);
             let currSceneMarkerIndex = panoramaStore.getMarkerIndex;
             let sceneIndex = panoramaStore.getSceneIndex;
