@@ -2413,7 +2413,7 @@
   }
 
   function handerSwitchReset() {
-    if (MenuEnum.HOT_SETTING == panoFunMenuSelType.value) {
+    if (MenuEnum.HOT_SETTING == panoFunMenuSelType.value && !hotSettingRef.value) {
       hotSettingRef.value.handerSwitchReset();
     }
   }
