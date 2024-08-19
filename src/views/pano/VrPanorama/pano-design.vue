@@ -1601,7 +1601,7 @@
       currentSceneImage.value = '';
       panoramaStore.setScene(null);
     }
-    hotSettingRef.value.handerSwitchReset();
+    handerSwitchReset();
 
     viewerDestroy();
     initPanoramaViewer();
@@ -1679,7 +1679,7 @@
             (pItem) => pItem.groupId == twoGroupId,
           );
           panoramaStore.setScene(panoSceneData.value[0]);
-          hotSettingRef.value.handerSwitchReset();
+          handerSwitchReset();
         }
       }
     }
@@ -1803,7 +1803,7 @@
       //只有一条数据时重新初始化
       currentSceneImage.value = panoSceneData.value[0].sceneImage;
       panoramaStore.setScene(panoSceneData.value[0]);
-      hotSettingRef.value.handerSwitchReset();
+      handerSwitchReset();
       restViewer();
     }
   }
@@ -1920,7 +1920,7 @@
     panoSceneSelectIndex.value = index;
     currentSceneImage.value = item.sceneImage;
     panoramaStore.setScene(item);
-    hotSettingRef.value.handerSwitchReset();
+    handerSwitchReset();
     viewerDestroy();
     initPanoramaViewer();
   }
@@ -2409,6 +2409,12 @@
       delMarkerPLuginHotMarker();
       addHotMarker();
       console.log(4);
+    }
+  }
+
+  function handerSwitchReset() {
+    if (MenuEnum.HOT_SETTING == panoFunMenuSelType.value) {
+      hotSettingRef.value.handerSwitchReset();
     }
   }
 
