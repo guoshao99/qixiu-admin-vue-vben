@@ -85,7 +85,6 @@
                   <template #title>{{ item.prompt }}</template>
                   <div class="mb-5" @click="funMenuClick(item, index)" :data-index="index">
                     <a
-                      aria-current="page"
                       class="relative flex w-40 flex-col items-center justify-center rounded py-5"
                       :class="
                         panoFunMenuSelIndex == index
@@ -103,7 +102,6 @@
                 </Tooltip>
                 <!-- <div class="mb-5">
                   <a
-                    aria-current="page"
                     class="relative flex w-40 flex-col items-center justify-center rounded py-5 bg-blue text-white"
                     ><img
                       :src="getImageUrl('global.png')"
@@ -757,13 +755,7 @@
                             <div class="truncate">{{ item.groupName }}</div>
                             <div
                               class="ml-5 flex-shrink-0"
-                              type="button"
-                              role="button"
-                              aria-label="open menu"
-                              aria-haspopup="true"
                               data-toggle="true"
-                              aria-expanded="false"
-                              aria-labelledby="downshift-0-label"
                             >
                               <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                 <template #content>
@@ -771,18 +763,15 @@
                                     <div
                                       @click.stop="addOrEditSceneGroupClick(1, index)"
                                       class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                      role="option"
                                       >修改分组
                                     </div>
                                     <div
                                       @click.stop="showGroupDeleteConfirm(1, index)"
                                       class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                      role="option"
                                       >删除分组
                                     </div>
                                     <!-- <div
                                       class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                      role="option"
                                       >一键排序
                                     </div> -->
                                   </div>
@@ -930,13 +919,7 @@
                               <div class="truncate">{{ item.groupName }}</div>
                               <div
                                 class="ml-5 flex-shrink-0"
-                                type="button"
-                                role="button"
-                                aria-label="open menu"
-                                aria-haspopup="true"
                                 data-toggle="true"
-                                aria-expanded="false"
-                                aria-labelledby="downshift-72-label"
                               >
                                 <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                   <template #content>
@@ -944,18 +927,15 @@
                                       <div
                                         @click.stop="addOrEditSceneGroupClick(2, index)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                        role="option"
                                         >修改分组
                                       </div>
                                       <div
                                         @click.stop="showGroupDeleteConfirm(2, index)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                        role="option"
                                         >删除分组
                                       </div>
                                       <div
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                        role="option"
                                         >一键排序
                                       </div>
                                     </div>
@@ -1119,12 +1099,7 @@
                               <div
                                 class="absolute top-4 right-4 rounded bg-black-black bg-opacity-50 hover:bg-blue hover:opacity-100"
                                 type="button"
-                                role="button"
-                                aria-label="open menu"
-                                aria-haspopup="true"
                                 data-toggle="true"
-                                aria-expanded="false"
-                                aria-labelledby="downshift-2-label"
                               >
                                 <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                   <template #content>
@@ -1132,18 +1107,15 @@
                                       <div
                                         @click.stop="showUpdatePanoInfo(item)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                        role="option"
                                         >修改场景
                                       </div>
                                       <div
                                         @click.stop="handleSceneDeleteClick(item)"
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                        role="option"
                                         >删除场景
                                       </div>
                                       <!-- <div
                                         class="flex h-30 cursor-pointer items-center justify-center px-10 hover:bg-white-light"
-                                        role="option"
                                         >复制场景
                                       </div> -->
                                     </div>
