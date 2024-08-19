@@ -958,6 +958,7 @@
       //第一次进入或者是新增的情况不执行
       if (isFirst.value && newValue.action == MarkerAction.ADD) {
         console.log('首次不执行');
+        isFirst.value = false;
         return;
       }
       console.log('newValue',newValue)
@@ -1028,7 +1029,19 @@
     handerSelectMarker(marker);
   }
 
+  /**
+   * 复制热点标记
+   * 设置该值的情况会在父组件监听值的变化，
+   * 可以通过事件emit或者 action 类型进行处理业务
+   */
   function copyHotMarker(item) {
+    const itemCopy = { ...item };
+    itemCopy.action = MarkerAction.COPY;
+    itemCopy.elementId = nextMarkerId();
+    itemCopy.id = null;
+    itemCopy.pitch = parseFloat(itemCopy.pitch) - 0.1;
+    itemCopy.yaw = parseFloat(itemCopy.yaw) - 0.1;
+    panoramaStore.setCurrMarker(itemCopy);
     emit('copyMarker');
   }
 

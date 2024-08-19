@@ -2216,7 +2216,6 @@
   function restCurrUpdateHotMarker() {
     const markerObj = hotSettingRef.value.getOriginAndCurrMarker();
     console.log('重置标记点', markerObj)
-    // markerValueChange(markerObj.newValue, markerObj.oldValue);
     //直接删除后新增标记
     delMarkerPLuginHotMarker();
     if (markerObj.oldValue.action) {
@@ -2295,7 +2294,8 @@
 
   /**
    * 修改或新增热点标记
-   * operateObj : 操作对象 flag: true-新增；false-修改
+   * operateObj
+   * {flag: true-新增；false-修改, marker: 热点标记对象, saveToScene: boolean保存至场景}
    * marker: 热点标记对象，不传递获取当前store中的
    */
   async function addOrUpdateHotMarker(operateObj: Object) {
@@ -2304,22 +2304,26 @@
       if (operateObj.marker) {
         currMarker = { ...operateObj.marker };
       }
-      console.log('修改或新增热点标记', currMarker)
-      if (operateObj.flag && currMarker.action == 'ADD') {
-        console.log('ID不存在')
+      if (operateObj.flag && (currMarker.action == 'ADD' || currMarker.action == 'COPY')) {
         currMarker.id = await getId();
       }
       let mk = setMarker(currMarker);
 
       if (operateObj.flag) {
+        console.log('新增标记', mk)
         markersPlugin.value.addMarker(mk);
       } else {
+        console.log('修改标记', currMarker)
         markersPlugin.value.updateMarker(mk);
       }
       if (!currMarker.showTitle) {
         markersPlugin.value.hideMarkerTooltip(currMarker.elementId);
       } else {
         markersPlugin.value.showMarkerTooltip(currMarker.elementId);
+      }
+      if (operateObj.saveToScene) {
+        const sceneIndex = panoramaStore.getSceneIndex;
+        panoramaData.value.vrPanoramaScene[sceneIndex].markers.push(currMarker);
       }
     }
   }
@@ -2342,8 +2346,9 @@
   /**
    * 复制热点标记
    */
-  function copyHotMarker() {
+  async function copyHotMarker() {
     console.log('复制热点标记');
+    addOrUpdateHotMarker({ flag: true, saveToScene: true });
   }
 
   /**
@@ -2379,10 +2384,10 @@
    * 标注值变更执行
    */
   function markerValueChange(newValue: Object, oldValue: Object) {
-    console.log('热点标注值变更了-新的值', newValue);
-    console.log('热点标注值变更了-旧的值', oldValue);
     //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
     if (newValue.action == MarkerAction.UPDATE) {
+      console.log('热点标注值变更了-新的值', newValue);
+      console.log('热点标注值变更了-旧的值', oldValue);
       const isOldImage =
         oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE;
       const isNewImage =
@@ -2412,7 +2417,7 @@
     }
   }
 
-  //设置标记可拖拽
+  //设置标记可移动
   function dragMarker(markerId) {
     nextTick(() => {
       let currMarker = markersPlugin.value.getMarker(markerId);
@@ -2449,13 +2454,13 @@
             position: { pitch: pitch, yaw: yaw },
           });
 
-          //更新当前热点标记位置和panoramaData的数据
-          let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
-          console.log(sceneMarkers);
-          sceneMarkers.pitch = pitch;
-          sceneMarkers.yaw = yaw;
-          panoramaStore.setCurrMarker(sceneMarkers);
           if (!hotSettingRef.value.isAddHot()) {
+            //更新当前热点标记位置和panoramaData的数据
+            let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
+            console.log(sceneMarkers);
+            sceneMarkers.pitch = pitch;
+            sceneMarkers.yaw = yaw;
+            panoramaStore.setCurrMarker(sceneMarkers);
             let currSceneMarkerIndex = panoramaStore.getMarkerIndex;
             let sceneIndex = panoramaStore.getSceneIndex;
             panoramaData.value.vrPanoramaScene[sceneIndex].markers[currSceneMarkerIndex].pitch =
