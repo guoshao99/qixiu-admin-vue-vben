@@ -46,6 +46,21 @@ export const iconClasss = [
 ];
 
 /**
+ * 热点类型下拉列表
+ */
+export const hotMarkerTypes = [
+  { value: 'SCENE_CHANGE', label: '场景切换' },
+  { value: 'PRE_SCENE', label: '上一场景' },
+  { value: 'NEXT_SCENE', label: '下一场景' },
+  { value: 'HYPER_LINK', label: '超链接' },
+  { value: 'PHONE', label: '电话' },
+  { value: 'TEXT', label: '文本' },
+  { value: 'ARTICLE', label: '文章' },
+  { value: 'VIDEO', label: '视频' },
+  { value: 'NO_OPERATE', label: '无操作' },
+];
+
+/**
  * 底部-场景分组，加号左右箭头 svg ...鼠标进出事件
  */
 export function sceneGroupSvgEvent(className: String) {

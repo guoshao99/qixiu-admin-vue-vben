@@ -569,6 +569,201 @@
                     </div> -->
                   </div>
                 </div>
+                <div
+                  v-show="currMarkerObj.markerType == MarkerType.HYPER_LINK"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
+                    <div class="flex-direction flex">
+                      <div>超链接设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="mt-10">
+                      <div class="relative h-115">
+                        <a-textarea
+                          @change="linkChange"
+                          v-model:value="currMarkerObj.link"
+                          class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                          placeholder="请输入链接地址"
+                          :maxlength="500"
+                        />
+                        <div
+                          class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                        >
+                          {{ linkLength }} /500
+                        </div>
+                      </div>
+                      <div class="mt-20 mb-10">链接打开方式：</div>
+                      <div class="relative">
+                        <Select
+                          v-model:value="currMarkerObj.linkOpenMethod"
+                          placeholder="链接打开方式"
+                          class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                          allowClear
+                        >
+                          <Select.Option value="NEW_WINDOW">新窗口打开</Select.Option>
+                          <Select.Option value="THIS_WINDOW">本窗口打开</Select.Option>
+                          <!-- <Select.Option value="POPUP_WINDOW">弹出层打开</Select.Option> -->
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  v-show="currMarkerObj.markerType == MarkerType.PHONE"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
+                    <div class="flex-direction flex">
+                      <div>联系人设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative h-30">
+                      <input
+                        v-model="currMarkerObj.contacts"
+                        class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                        placeholder="请输入联系人名称"
+                        maxLength="50"
+                        type="text"
+                      />
+                    </div>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative h-30">
+                      <input
+                        v-model="currMarkerObj.telephone"
+                        class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                        placeholder="请输入联系人电话"
+                        maxLength="50"
+                        type="text"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div
+                  v-show="currMarkerObj.markerType == MarkerType.TEXT"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
+                    <div class="flex-direction flex">
+                      <div>文本设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div class="relative h-115">
+                      <a-textarea
+                        @change="linkChange"
+                        v-model:value="currMarkerObj.popContent"
+                        class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                        placeholder="请输入文本内容"
+                        :maxlength="1000"
+                      />
+                      <div
+                        class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                      >
+                        {{ currMarkerObj.popContent?.length }} /1000
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  v-show="currMarkerObj.markerType == MarkerType.ARTICLE"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
+                    <div class="flex-direction flex">
+                      <div>文章设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <!-- <div class="relative h-115">
+                      <a-textarea
+                        @change="linkChange"
+                        v-model:value="currMarkerObj.popContent"
+                        class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                        placeholder="请输入文本内容"
+                        :maxlength="1000"
+                      />
+                      <div
+                        class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                      >
+                        {{ currMarkerObj.popContent?.length }} /1000
+                      </div>
+                    </div> -->
+                    <button
+                      @click="handlerSettingArticle"
+                      class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                    >
+                      新建文章
+                    </button>
+                  </div>
+                </div>
               </div>
               <div class="hidden">
                 <div
@@ -866,7 +1061,7 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
-  import { MarkerAction, MarkerWay } from '@/enums/panoramaEnum';
+  import { MarkerAction, MarkerWay, LinkOpenType, MarkerType } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
     rightFormInfoOpenOrFold,
@@ -874,6 +1069,7 @@
     nextMarkerId,
     checkedChildren,
     unCheckedChildren,
+    hotMarkerTypes,
   } from './minix/common';
 
   const { createMessage } = useMessage();
@@ -896,30 +1092,19 @@
   const [registerPanoListIndex, { openModal: openModalPanoListIndex }] = useModal();
 
   const hotMarkerCreateCount = 30;
-  const hotMarkerTypes = ref([
-    { value: 'SCENE_CHANGE', label: '场景切换' },
-    { value: 'PRE_SCENE', label: '上一场景' },
-    { value: 'NEXT_SCENE', label: '下一场景' },
-    { value: 'HYPER_LINK', label: '超链接' },
-    { value: 'PHONE', label: '电话' },
-    { value: 'TEXT', label: '文本' },
-    { value: 'ARTICLE', label: '文章' },
-    { value: 'VIDEO', label: '视频' },
-    { value: 'NO_OPERATE', label: '无操作' },
-  ]);
 
   const defaultMarker = {
     id: null,
     panoramaId: panoramaStore.getPanoramaId,
-    elementId: '',
+    elementId: null,
     sceneId: panoramaStore.getScene.id,
     markerType: 'SCENE_CHANGE',
     title: '',
     showTitle: true,
-    titleColor: '',
-    titleBg: '',
+    titleColor: null,
+    titleBg: null,
     visible: true,
-    markerWayValue: '',
+    markerWayValue: null,
     markerWay: 'SYSTEM_ICON',
     width: 60,
     height: 60,
@@ -929,11 +1114,12 @@
     rpm: 4,
     videoAutoplay: false,
     jumpSceneId: null,
-    linkOpenMethod: '',
-    link: '',
-    telephone: '',
-    contacts: '',
-    popContent: '',
+    linkOpenMethod: null,
+    link: null,
+    telephone: null,
+    contacts: null,
+    popContent: null,
+    articleTitle: null,
     action: MarkerAction.ADD,
     isFirst: true,
   };
@@ -998,6 +1184,8 @@
   const rightFormInfoSwitchStatus = ref(false);
   const iconSettingShow = ref(false);
   const chooseScene = ref({});
+  
+  const linkLength = ref(0);
 
   initData();
   async function initData() {
@@ -1010,7 +1198,7 @@
    * 获取热点类型标签名称
    */
   function getMarkerLabel(val) {
-    const types = hotMarkerTypes.value.filter((item) => item.value == val);
+    const types = hotMarkerTypes.filter((item) => item.value == val);
     return types.length > 0 ? types[0].label : '';
   }
 
@@ -1156,21 +1344,28 @@
   function handlerMarkerTypeChange(val) {
     let iconIndex = -1;
     let logoType = '';
-    if (val == 'NO_OPERATE') {
+
+    if (val == MarkerType.NO_OPERATE) {
       logoType = 'NO_ACTION';
-    } else if (val == 'SCENE_CHANGE' || val == 'PRE_SCENE' || val == 'NEXT_SCENE') {
+    } else if (
+      val == MarkerType.SCENE_CHANGE ||
+      val == MarkerType.PRE_SCENE ||
+      val == MarkerType.NEXT_SCENE
+    ) {
       logoType = 'SCENE_CHANGE';
-    } else if (val == 'HYPER_LINK') {
+    } else if (val == MarkerType.HYPER_LINK) {
       logoType = 'LINK';
-    } else if (val == 'PHONE') {
+      currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
+    } else if (val == MarkerType.PHONE) {
       logoType = 'PHONE';
-    } else if (val == 'TEXT') {
+    } else if (val == MarkerType.TEXT) {
       logoType = 'TEXT';
-    } else if (val == 'ARTICLE') {
+    } else if (val == MarkerType.ARTICLE) {
       logoType = 'ARTICLE';
-    } else if (val == 'VIDEO') {
+    } else if (val == MarkerType.VIDEO) {
       logoType = 'VIDEO';
     }
+    currMarkerObj.value.popContent = null;
     iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
     currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
   }
@@ -1267,9 +1462,21 @@
     iconSettingShow.value = iconSettingShow.value ? false : true;
   }
 
+  function linkChange(e) {
+    linkLength.value = e.target.value.length;
+  }
+
+  function handlerSettingArticle() {
+    createMessage.warning('极速开发中...');
+  }
+
+  /**
+   * 表单验证
+   */
   function validForm() {
     let markerObj = currMarkerObj.value;
-    if (markerObj.markerType === 'SCENE_CHANGE') {
+    const markerType = markerObj.markerType;
+    if (markerObj.markerType === MarkerType.SCENE_CHANGE) {
       if (!markerObj.jumpSceneId) {
         createMessage.error('请选择目标场景');
         return false;
@@ -1291,10 +1498,52 @@
         return false;
       }
     }
+
     if (!markerObj.title) {
       createMessage.error('请输入热点标题');
       return false;
     }
+
+    if (markerType === MarkerType.HYPER_LINK) {
+      if (!markerObj.link) {
+        createMessage.error('请输入链接网址');
+        return false;
+      }
+      if (!markerObj.linkOpenMethod) {
+        createMessage.error('请选择链接打开方式');
+        return false;
+      }
+    }
+
+    if (markerType === MarkerType.PHONE) {
+      if (!markerObj.contacts) {
+        createMessage.error('请输入联系人名称');
+        return false;
+      }
+      if (!markerObj.telephone) {
+        createMessage.error('请输入联系人电话');
+        return false;
+      }
+    }
+
+    if (markerType === MarkerType.TEXT) {
+      if (!markerObj.popContent) {
+        createMessage.error('请输入文本内容');
+        return false;
+      }
+    }
+
+    if (markerType === MarkerType.ARTICLE) {
+      if (!markerObj.articleTitle) {
+        createMessage.error('请输入文章标题');
+        return false;
+      }
+      if (!markerObj.popContent) {
+        createMessage.error('请输入文章内容');
+        return false;
+      }
+    }
+
     return true;
   }
 
