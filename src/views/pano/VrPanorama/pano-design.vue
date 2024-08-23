@@ -2214,6 +2214,11 @@
       markersPlugin.value.setMarkers(mks);
       markersPlugin.value.showAllTooltips();
       console.log('初始化场景热点标记');
+    } else {
+      //不在热点标记菜单的情况下隐藏全部热点
+      markersPlugin.value.getMarkers().forEach((item) => {
+        markersPlugin.value.hideMarker(item.config.id);
+      });
     }
   }
 
