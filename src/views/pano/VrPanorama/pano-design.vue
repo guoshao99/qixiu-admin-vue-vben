@@ -2115,6 +2115,14 @@
       { once: true },
     );
 
+    viewer.container.addEventListener('mousedown', function(event) {
+      viewer.config.mousemove = true;
+    });
+
+    viewer.container.addEventListener('mouseup', function(event) {
+      viewer.config.mousemove = false;
+    });
+
     //当视图偏航和/或俯仰改变时触发。
     viewer.addEventListener('position-updated', ({ position }) => {
       currViewerPosition.yaw = position.yaw;
@@ -2443,7 +2451,7 @@
         },
         drag: function (event, ui) {
           event.stopPropagation();
-
+        // 阻止全景图的默认拖拽行为
           const { clientX, clientY } = event.originalEvent;
           const boundingRect = viewer.container.getBoundingClientRect();
 
