@@ -98,9 +98,11 @@
                           :key="sindex"
                         >
                           <div
+                            @click.stop="handlerChooseScene(scene)"
                             class="relative h-80 w-80 flex-shrink-0 rounded border-2 border-transparent focus:outline-none cursor-pointer"
                           >
                             <img
+                              :class="isInChoose(scene) ? 'ring-2 ring-orange' : ''"
                               class="Image-bQSkvr hyFyhU h-full w-full rounded"
                               :src="scene.sceneCover"
                             />
@@ -192,6 +194,7 @@
    * @param scene 当前场景
    */
   function handlerChooseScene(scene) {
+    console.log(9999)
     if (!multiple.value) {
       rowsData.value[0] = scene;
       return;
