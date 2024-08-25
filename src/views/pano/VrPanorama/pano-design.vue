@@ -2296,8 +2296,10 @@
       } else {
         currMarker = { ...panoramaStore.getCurrMarker };
       }
+      //可优化在触发时传入ID
       if (operateObj.flag && (currMarker.action == 'ADD' || currMarker.action == 'COPY')) {
         currMarker.id = await getId();
+        hotSettingRef.value.handerSetHotMarkerUniqueId(currMarker.id);
       }
       let mk = setMarker(currMarker);
 

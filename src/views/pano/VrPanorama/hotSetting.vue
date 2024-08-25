@@ -1620,6 +1620,16 @@
     restData();
   }
 
+  /**
+   * 场景切换重置
+   */
+  function handerSetHotMarkerUniqueId(uniqueId) {
+    if (isAddHot() && !currMarkerObj.value.id) {
+      currMarkerObj.value.id = uniqueId;
+      console.log('赋值ID了', currMarkerObj.value);
+    }
+  }
+
   // 暴露方法和属性给父组件
   defineExpose({
     handerSelectMarker,
@@ -1629,6 +1639,7 @@
     getOriginAndCurrMarker,
     getIsFirst,
     handerSwitchReset,
+    handerSetHotMarkerUniqueId,
   });
 
   /**
