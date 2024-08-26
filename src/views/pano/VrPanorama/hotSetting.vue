@@ -1060,6 +1060,7 @@
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
+  import { idListApi } from '@/api/pano/VrPanoramaApi';
   import { storeToRefs } from 'pinia';
   import { MarkerAction, MarkerWay, LinkOpenType, MarkerType } from '@/enums/panoramaEnum';
   import {
@@ -1071,6 +1072,7 @@
     unCheckedChildren,
     hotMarkerTypes,
   } from './minix/common';
+  import { setMarker } from './minix/hotMarker';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1128,6 +1130,9 @@
     redSceneGroupSvgEvent();
   });
 
+  //热点标记插件
+  const markersPluginObj = ref(null);
+
   //默认图标列表
   let vrDefaultLogos = reactive([]);
 
@@ -1152,6 +1157,7 @@
       console.log('newValue',newValue)
       console.log('currMarkerObj',currMarkerObj.value)
       setStoreNewCurrMarker();
+
       isFirst.value = false;
     },
     { deep: true },
@@ -1186,9 +1192,13 @@
   const chooseScene = ref({});
   
   const linkLength = ref(0);
+  //后端提供的ID列表，每次请求都会是新的ID
+  const panoIdData = ref([]);
 
   initData();
   async function initData() {
+    markersPluginObj.value = panoramaStore.getMarkersPluginObj;
+
     listAllVrDefaultLogoApi().then((result) => {
       vrDefaultLogos = result;
     });
@@ -1200,6 +1210,18 @@
   function getMarkerLabel(val) {
     const types = hotMarkerTypes.filter((item) => item.value == val);
     return types.length > 0 ? types[0].label : '';
+  }
+
+  /**
+   * 获取id,用后及删
+   */
+  async function getId() {
+    if (panoIdData.value.length <= 0) {
+      panoIdData.value = await idListApi();
+    }
+    let id = panoIdData.value[0].id;
+    panoIdData.value.splice(0, 1);
+    return id;
   }
 
   const addHotMarker = () => {
@@ -1227,6 +1249,38 @@
     });
     emit('addMarker');
   };
+
+  /**
+   * 修改或新增热点标记
+   * operateObj
+   * {flag: true-新增；false-修改, marker: 热点标记对象, saveToScene: boolean保存至场景}
+   * marker: 热点标记对象，不传递获取当前currMarkerObj
+   */
+  // async function addOrUpdateHotMarker(operateObj: Object) {
+  //   let currMarker = currMarkerObj.value;
+  //   //可优化在触发时传入ID
+  //   if (operateObj.flag && (currMarker.action == 'ADD' || currMarker.action == 'COPY')) {
+  //     currMarker.id = await getId();
+  //     currMarkerObj.value.id = currMarker.id;
+  //   }
+  //   let mk = setMarker(currMarker);
+  //   if (operateObj.flag) {
+  //     console.log('新增标记', mk)
+  //     markersPluginObj.value.addMarker(mk);
+  //   } else {
+  //     console.log('修改标记', currMarker)
+  //     markersPluginObj.value.updateMarker(mk);
+  //   }
+  //   if (!currMarker.showTitle) {
+  //     markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+  //   } else {
+  //     markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+  //   }
+  //   if (operateObj.saveToScene) {
+  //     const sceneIndex = panoramaStore.getSceneIndex;
+  //     panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(currMarker);
+  //   }
+  // }
 
   function handerHotMarkerUpdate(marker) {
     console.log('点击修改',marker)

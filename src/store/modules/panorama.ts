@@ -11,9 +11,10 @@ interface PanoramaObject {
   scene: {};
   changeHotMarkerWay: '';
   dragPosition: {
-    pitch: 0,
-    yaw: 0,
+    pitch: 0;
+    yaw: 0;
   };
+  markersPluginObj: null;
 }
 
 export const panoramaStore = defineStore({
@@ -30,6 +31,7 @@ export const panoramaStore = defineStore({
       pitch: 0,
       yaw: 0,
     },
+    markersPluginObj: null,
   }),
   getters: {
     /**
@@ -143,6 +145,9 @@ export const panoramaStore = defineStore({
     getDragPosition(state) {
       return state.dragPosition;
     },
+    getMarkersPluginObj(state) {
+      return state.markersPluginObj;
+    },
   },
   actions: {
     /**
@@ -192,6 +197,12 @@ export const panoramaStore = defineStore({
      */
     setDragPosition(position) {
       this.dragPosition = position;
+    },
+    /**
+     * 当前场景热点标记插件对象
+     */
+    setMarkersPluginObj(mp) {
+      this.markersPluginObj = mp;
     },
   },
 });

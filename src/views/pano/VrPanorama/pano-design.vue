@@ -1337,6 +1337,7 @@
   import { storeToRefs } from 'pinia';
   import { MenuEnum, MarkerAction, MarkerWay } from '@/enums/panoramaEnum';
   import { redSceneGroupSvgEvent, nextMarkerId } from './minix/common';
+  import { setMarker } from './minix/hotMarker';
 
   const panoramaStore = usePanoramaStoreWithOut();
   const { currMarker } = storeToRefs(panoramaStore);
@@ -2111,6 +2112,7 @@
         currViewerPosition.pitch = position.pitch;
         panoramaStore.setViewerPosition(currViewerPosition);
         initSceneHotMarker();
+        panoramaStore.setMarkersPluginObj(markersPlugin.value);
       },
       { once: true },
     );
@@ -2218,6 +2220,7 @@
       let mks = [];
       currSceneMarkers.forEach((item) => {
         let mk = setMarker(item);
+        dragMarker(item.elementId);
         mks.push(mk);
       });
       markersPlugin.value.setMarkers(mks);
@@ -2241,46 +2244,6 @@
     { deep: true },
   );
 
-  function setMarker(currMarker: Object) {
-    let mk = {
-      id: currMarker.elementId,
-      position: {
-        yaw: currMarker.yaw,
-        pitch: currMarker.pitch,
-      },
-      // image: currMarker.markerWayValue,
-      size: { width: currMarker.width, height: currMarker.height },
-      anchor: 'center center',
-      tooltip: {
-        content: currMarker.title,
-        position: 'top center',
-      },
-      // style: {
-      //   backgroundColor: 'rgba(1, 0, 0, 0.5)',
-      //   border: '1px solid rgb(250 100 0)'
-      // },
-      scale: {
-        //最小缩放比例，最大缩放比例
-        zoom: [currMarker.scale / 100, 1],
-      },
-      visible: currMarker.visible,
-      data: {
-        generated: true,
-        mk: currMarker,
-      },
-    };
-
-    if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
-      mk.image = currMarker.markerWayValue;
-    } else if (currMarker.markerWay == MarkerWay.TEXT) {
-      mk.html = '<div>' + currMarker.markerWayValue + '</div>';
-    } else if (currMarker.markerWay == MarkerWay.VIDEO) {
-      mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
-    }
-
-    dragMarker(currMarker.elementId);
-    return mk;
-  }
 
   /**
    * 修改或新增热点标记
@@ -2302,7 +2265,7 @@
         hotSettingRef.value.handerSetHotMarkerUniqueId(currMarker.id);
       }
       let mk = setMarker(currMarker);
-
+      dragMarker(currMarker.elementId);
       if (operateObj.flag) {
         console.log('新增标记', mk)
         markersPlugin.value.addMarker(mk);
