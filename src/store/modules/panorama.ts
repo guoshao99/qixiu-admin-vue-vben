@@ -11,6 +11,7 @@ interface PanoramaObject {
   scene: {};
   changeHotMarkerWay: '';
   dragPosition: {
+    elementId: null,
     pitch: 0;
     yaw: 0;
   };
@@ -28,6 +29,7 @@ export const panoramaStore = defineStore({
     scene: {},
     changeHotMarkerWay: '',
     dragPosition: {
+      elementId: null,
       pitch: 0,
       yaw: 0,
     },

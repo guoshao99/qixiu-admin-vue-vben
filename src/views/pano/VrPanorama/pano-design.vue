@@ -1227,11 +1227,8 @@
           />
           <HotSetting
             @success="saveSetting"
-            @cancel="cancelHotMarker"
-            @add-marker="addHotMarker"
             @del-marker="delHotMarker"
-            @update-marker="updateHotMarker"
-            @copy-marker="copyHotMarker"
+            @drag-marker="dragMarker"
             ref="hotSettingRef"
             v-if="
               panoramaData.vrPanorama &&
@@ -1442,8 +1439,6 @@
 
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
-    console.log('子组件打印从父组件传递过来的值');
-    console.log(data.data.id);
     // 主键ID
     recordId = data.data?.id || null;
     await initData();
@@ -1781,7 +1776,6 @@
    * 确定选择场景
    */
   async function handleSelectMateriaSuccess(rowsData) {
-    console.log('选择的数据', rowsData);
     let groupId = getSelectGroupId();
     //thumbnail,directUrl ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
@@ -1918,7 +1912,6 @@
 
   //底部-场景图点击事件
   function handleSceneClick(item, index) {
-    console.log(index);
     panoSceneSelectIndex.value = index;
     currentSceneImage.value = item.sceneImage;
     panoramaStore.setScene(item);
@@ -2112,6 +2105,7 @@
         currViewerPosition.pitch = position.pitch;
         panoramaStore.setViewerPosition(currViewerPosition);
         initSceneHotMarker();
+        console.log('重新初始化viewer', markersPlugin.value);
         panoramaStore.setMarkersPluginObj(markersPlugin.value);
       },
       { once: true },
@@ -2138,8 +2132,8 @@
     });
 
     markersPlugin.value.addEventListener('select-marker', ({ marker }) => {
-      const currMarker = panoramaStore.getCurrMarker;
-      if (hotSettingRef.value.isOpenForm() && currMarker.elementId === marker.id) {
+      const currMarker = hotSettingRef.value.getOriginAndCurrMarker();
+      if (hotSettingRef.value.isOpenForm() && marker.id === currMarker.newValue.elementId) {
         return;
       }
       //是否改变数据
@@ -2193,7 +2187,7 @@
     let mk = currentMarker.config.data.mk;
     mk.action = MarkerAction.UPDATE;
     panoramaStore.setCurrMarker(mk);
-    //调用子组件方法，没用监听
+    console.log('点击了',mk)
     hotSettingRef.value.handerSelectMarker();
   }
 
@@ -2207,7 +2201,7 @@
     delMarkerPLuginHotMarker();
     if (markerObj.oldValue.action) {
       console.log('存在旧的数据')
-      addOrUpdateHotMarker({ flag: true, marker: markerObj.oldValue });
+      hotSettingRef.value.addOrUpdateHotMarker({ flag: true, marker: markerObj.oldValue });
     }
   }
 
@@ -2234,86 +2228,12 @@
     }
   }
 
-  watch(
-    currMarker,
-    (newValue, oldValue) => {
-      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-        markerValueChange(newValue, oldValue);
-      }
-    },
-    { deep: true },
-  );
-
-
-  /**
-   * 修改或新增热点标记
-   * operateObj
-   * {flag: true-新增；false-修改, marker: 热点标记对象, saveToScene: boolean保存至场景}
-   * marker: 热点标记对象，不传递获取当前store中的
-   */
-  async function addOrUpdateHotMarker(operateObj: Object) {
-    if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-      let currMarker = null;
-      if (operateObj.marker) {
-        currMarker = { ...operateObj.marker };
-      } else {
-        currMarker = { ...panoramaStore.getCurrMarker };
-      }
-      //可优化在触发时传入ID
-      if (operateObj.flag && (currMarker.action == 'ADD' || currMarker.action == 'COPY')) {
-        currMarker.id = await getId();
-        hotSettingRef.value.handerSetHotMarkerUniqueId(currMarker.id);
-      }
-      let mk = setMarker(currMarker);
-      dragMarker(currMarker.elementId);
-      if (operateObj.flag) {
-        console.log('新增标记', mk)
-        markersPlugin.value.addMarker(mk);
-      } else {
-        console.log('修改标记', currMarker)
-        markersPlugin.value.updateMarker(mk);
-      }
-      if (!currMarker.showTitle) {
-        markersPlugin.value.hideMarkerTooltip(currMarker.elementId);
-      } else {
-        markersPlugin.value.showMarkerTooltip(currMarker.elementId);
-      }
-      if (operateObj.saveToScene) {
-        const sceneIndex = panoramaStore.getSceneIndex;
-        panoramaData.value.vrPanoramaScene[sceneIndex].markers.push(currMarker);
-      }
-    }
-  }
-  /**
-   * 添加标记
-   */
-  function addHotMarker() {
-    console.log('添加热点标记');
-    addOrUpdateHotMarker({ flag: true });
-  }
-
-  /**
-   * 修改热点标记
-   */
-  function updateHotMarker() {
-    console.log('修改热点标记');
-    addOrUpdateHotMarker({ flag: false });
-  }
-
-  /**
-   * 复制热点标记
-   */
-  async function copyHotMarker() {
-    console.log('复制热点标记');
-    addOrUpdateHotMarker({ flag: true, saveToScene: true });
-  }
-
   /**
    * 删除MarkerPLugin中的热点标记和场景下的热点标记
    */
   function delHotMarker() {
-    console.log('删除热点标记', hotSettingRef.value.isAddHot());
     let currMarker = panoramaStore.getCurrMarker;
+    console.log('删除', markersPlugin.value.getMarkers())
     markersPlugin.value.removeMarker(currMarker.elementId);
     //新增热点标注未保存的情况下不删除场景里面的数据 newValue.action == MarkerAction.UPDATE
     if (!hotSettingRef.value.isAddHot()) {
@@ -2328,67 +2248,8 @@
    * 删除MarkerPLugin中的热点标记
    */
   function delMarkerPLuginHotMarker() {
-    console.log('删除MarkerPLugin热点标记', hotSettingRef.value.isAddHot());
     let currMarker = panoramaStore.getCurrMarker;
     markersPlugin.value.removeMarker(currMarker.elementId);
-  }
-
-  function cancelHotMarker() {
-    console.log('取消热点标记设置');
-  }
-  /**
-   * newValue: Object, oldValue: Object
-   * 标注值变更执行
-   */
-  function markerValueChange(newValue: Object, oldValue: Object) {
-    //旧值是图标的情况下改成其它的类型,做修改，否则删除后再新增
-    if (newValue.action == MarkerAction.UPDATE) {
-      console.log('值改变进入修改标记');
-      commonOperateMarker(newValue, oldValue);
-    } else if (newValue.action == MarkerAction.DELETE) {
-      console.log('删除标记');
-      delHotMarker();
-    } else if (newValue.action == MarkerAction.ADD) {
-      const isFirst = hotSettingRef.value.getIsFirst();
-      console.log('进入了ADD方法', isFirst)
-      if (isFirst) {
-        return;
-      }
-      console.log('新增标记，进入修改');
-      commonOperateMarker(newValue, oldValue);
-    }
-  }
-
-  /**
-   * 通用操作标记方法
-   */
-  function commonOperateMarker(newValue: Object, oldValue: Object) {
-    console.log('通用操作标记方法-新的值', newValue);
-    console.log('通用操作标记方法-旧的值', oldValue);
-    const isOldImage =
-      oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE;
-    const isNewImage =
-      newValue.markerWay == MarkerWay.SYSTEM_ICON || newValue.markerWay == MarkerWay.IMAGE;
-    const isNullObj = Object.keys(oldValue).length === 0;
-    const isNewText = newValue.markerWay == MarkerWay.TEXT;
-    const isOldText = oldValue.markerWay == MarkerWay.TEXT;
-    const isNewVideo = newValue.markerWay == MarkerWay.VIDEO;
-    const isOldVideo = oldValue.markerWay == MarkerWay.VIDEO;
-
-    if (isOldImage && isNewImage) {
-      updateHotMarker();
-      console.log(1);
-    } else if ((isOldImage && isNewImage) || isNullObj) {
-      updateHotMarker();
-      console.log(2);
-    } else if ((isNewText && isOldText) || (isNewVideo && isOldVideo) || (isOldImage && isNewImage)){
-      updateHotMarker();
-      console.log(3);
-    } else {
-      delMarkerPLuginHotMarker();
-      addHotMarker();
-      console.log(4);
-    }
   }
 
   function handerSwitchReset() {
@@ -2411,7 +2272,6 @@
         cursorAt: { top: 56, left: 56 }, //鼠标光标的偏移
         iframeFix: true, //捕捉鼠标移动,cursorAt 选项结合使用时
         start: function (event, ui) {
-          console.log('Drag started');
           event.stopPropagation();
         },
         drag: function (event, ui) {
@@ -2428,27 +2288,20 @@
             y: viewerY,
           });
 
+          currMarker.config.data.mk.pitch = pitch;
+          currMarker.config.data.mk.yaw = yaw;
           // 立即更新标记位置
           markersPlugin.value.updateMarker({
             id: markerId,
             position: { pitch: pitch, yaw: yaw },
-            // data: {
-            //   generated: true,
-            //   mk: currMarker,
-            // },
           });
+
+          panoramaStore.setDragPosition({ elementId: markerId, pitch: pitch, yaw: yaw });
           if (hotSettingRef.value.isAddHot()) {
-            console.log('当前拖动的旧数据', currMarker.config.data.mk.pitch)
             //子组件通过监听获取当前坐标更新数据
-            panoramaStore.setDragPosition({ pitch: pitch, yaw: yaw });
-            // let mkObj = currMarker.config.data.mk;
-            // mkObj.pitch = pitch;
-            // mkObj.yaw = yaw;
-            // panoramaStore.setCurrMarker(mkObj);
           } else {
             //更新当前热点标记位置和panoramaData的数据
             let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
-            console.log(sceneMarkers);
             sceneMarkers.pitch = pitch;
             sceneMarkers.yaw = yaw;
             sceneMarkers.action = MarkerAction.UPDATE;
@@ -2550,7 +2403,6 @@
    * 全景-保存编辑
    */
   function savePanoramaInfoClick() {
-    console.log(markersPlugin.value.getMarkers());
     if (deletedGroupIds.value.length > 0) {
       panoramaData.value.deletedGroupIds = deletedGroupIds.value;
     }

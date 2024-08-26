@@ -1,7 +1,7 @@
 import { MenuEnum, MarkerAction, MarkerWay } from '@/enums/panoramaEnum';
 
 export function setMarker(currMarker: Object) {
-  let mk = {
+  const mk = {
     id: currMarker.elementId,
     position: {
       yaw: currMarker.yaw,
@@ -40,4 +40,3 @@ export function setMarker(currMarker: Object) {
   // dragMarker(currMarker.elementId);
   return mk;
 }
-

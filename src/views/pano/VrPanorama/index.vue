@@ -94,7 +94,7 @@
       ]),
     });
   };
-  updatePrompt('info');
+  // updatePrompt('info');
 
   // 全景设计弹窗
   const [registerDesign, { openModal }] = useModal();
