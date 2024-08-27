@@ -52,7 +52,7 @@ export const hotMarkerTypes = [
   { value: 'SCENE_CHANGE', label: '场景切换' },
   { value: 'PRE_SCENE', label: '上一场景' },
   { value: 'NEXT_SCENE', label: '下一场景' },
-  { value: 'HYPER_LINK', label: '超链接' },
+  { value: 'LINK', label: '超链接' },
   { value: 'PHONE', label: '电话' },
   { value: 'TEXT', label: '文本' },
   { value: 'ARTICLE', label: '文章' },
