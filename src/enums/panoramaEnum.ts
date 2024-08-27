@@ -64,3 +64,11 @@ export enum MarkerType {
   VIDEO = 'VIDEO',
   NO_OPERATE = 'NO_OPERATE',
 }
+
+/**
+ * 全景字段枚举 下划线式键名
+ */
+export enum DictUnderline {
+  pano_link = 'pano_link',
+  site_domain = 'site_domain',
+}

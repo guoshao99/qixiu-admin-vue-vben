@@ -1332,7 +1332,7 @@
   import 'jquery-ui-dist/jquery-ui';
   import { nanoid } from 'nanoid';
   import { storeToRefs } from 'pinia';
-  import { MenuEnum, MarkerAction, MarkerWay } from '@/enums/panoramaEnum';
+  import { MenuEnum, MarkerAction, MarkerWay, DictUnderline } from '@/enums/panoramaEnum';
   import { redSceneGroupSvgEvent, nextMarkerId } from './minix/common';
   import { setMarker } from './minix/hotMarker';
 
@@ -1513,12 +1513,15 @@
       createMessage.error('全景参数错误');
       return;
     }
-    const dictList = await listByUnderCaseKeySysDataDictApi(['pano_link', 'site_domain']);
+    const dictList = await listByUnderCaseKeySysDataDictApi([
+      DictUnderline.pano_link,
+      DictUnderline.site_domain,
+    ]);
     dictList.forEach((item) => {
-      if (item.underCaseKey === 'pano_link') {
+      if (item.underCaseKey === DictUnderline.pano_link) {
         panoLink.value = item.value.replace('{recordId}', recordId);
       }
-      if (item.underCaseKey === 'site_domain') {
+      if (item.underCaseKey === DictUnderline.site_domain) {
         siteDomain.value = item.value;
       }
     });

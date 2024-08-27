@@ -73,6 +73,7 @@
   import VrPanoDesign from './pano-design.vue';
   import { notification } from 'ant-design-vue';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
+  import { DictUnderline } from '@/enums/panoramaEnum';
 
   const updatePrompt = (type: string) => {
     notification[type]({
@@ -143,7 +144,10 @@
   async function handleRetrieveView(record: Recordable) {
     let panoLink = null;
     let siteDomain = null;
-    const dictList = await listByUnderCaseKeySysDataDictApi(['pano_link', 'site_domain']);
+    const dictList = await listByUnderCaseKeySysDataDictApi([
+      DictUnderline.pano_link,
+      DictUnderline.site_domain,
+    ]);
     dictList.forEach((item) => {
       if (item.underCaseKey === 'pano_link') {
         panoLink = item.value.replace('{recordId}', record.id);

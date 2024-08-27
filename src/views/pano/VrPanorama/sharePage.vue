@@ -169,6 +169,7 @@
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import MaterialIndex from '@/views/material/index.vue';
   import staticLogo from '@/assets/images/logo.png';
+  import { DictUnderline } from '@/enums/panoramaEnum';
 
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
@@ -197,12 +198,15 @@
     const defaultLogoObj = await getOneByTypeVrDefaultLogoApi('DEFAULT_LOGO');
     logoObj.value.src = defaultLogoObj?.logoUrl || staticLogo;
 
-    const dictList = await listByUnderCaseKeySysDataDictApi(['pano_link', 'site_domain']);
+    const dictList = await listByUnderCaseKeySysDataDictApi([
+      DictUnderline.pano_link,
+      DictUnderline.site_domain,
+    ]);
     dictList.forEach((item) => {
-      if (item.underCaseKey === 'pano_link') {
+      if (item.underCaseKey === DictUnderline.pano_link) {
         panoLink.value = item.value.replace('{recordId}', recordId);
       }
-      if (item.underCaseKey === 'site_domain') {
+      if (item.underCaseKey === DictUnderline.site_domain) {
         siteDomain.value = item.value;
       }
     });
