@@ -72,3 +72,54 @@ export enum DictUnderline {
   pano_link = 'pano_link',
   site_domain = 'site_domain',
 }
+
+/**
+ * 文件媒体类型
+ */
+export enum MediaType {
+  IMAGE = 'image',
+  VIDEO = 'video',
+  AUDIO = 'audio',
+}
+
+/**
+ * 文件类别
+ */
+export enum FileClassified {
+  PANORAMA = 'panorama',
+  IMAGE = 'image',
+  AUDIO = 'audio',
+  VIDEO = 'video',
+}
+
+/**
+ * 视频来源
+ */
+export enum VideoSource {
+  LOCAL = 'LOCAL',
+  LINK = 'LINK',
+}
+
+/**
+ * 视频来源
+ */
+export enum RowSelectType {
+  RADIO = 'radio',
+  CHECKBOX = 'checkbox',
+}
+
+/**
+ * 素材业务类型
+ */
+export enum MateriaBusType {
+  HOT_MARKER_ICON = 'HOT_MARKER_ICON',
+  HOT_MARKER_VIDEO = 'HOT_MARKER_VIDEO',
+}
+
+/**
+ * 素材用户类型
+ */
+export enum MateriaUserType {
+  SYSTEM = 'SYSTEM',
+  USER = 'USER',
+}

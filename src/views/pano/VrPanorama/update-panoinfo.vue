@@ -161,7 +161,7 @@
       data: {
         // categoryType: 'USER',
         rowSelectType: 'radio',
-        queryClassified: 'mp3',
+        queryClassified: 'audio',
       },
     });
   }
@@ -177,7 +177,7 @@
     } else if (classified == 'panorama') {
       sceneInfoData.sceneImage = rowsData[0].directUrl;
       sceneInfoData.sceneCover = sceneInfoData.sceneCover || rowsData[0].thumbnail;
-    } else if (classified == 'mp3') {
+    } else if (classified == 'audio') {
       sceneInfoData.audio = rowsData[0].directUrl;
       sceneInfoData.audioName = rowsData[0].originalFilename;
     }

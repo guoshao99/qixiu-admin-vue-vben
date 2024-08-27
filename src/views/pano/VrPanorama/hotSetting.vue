@@ -355,7 +355,7 @@
                           <Select.Option value="SYSTEM_ICON">系统图标</Select.Option>
                           <Select.Option value="TEXT">文本</Select.Option>
                           <Select.Option value="IMAGE">图片</Select.Option>
-                          <Select.Option value="VIDEO">视频</Select.Option>
+                          <!-- <Select.Option value="VIDEO">视频</Select.Option> -->
                         </Select>
                       </div>
                     </div>
@@ -398,11 +398,7 @@
                         {{ currMarkerObj.markerWay == 'SYSTEM_ICON' ? '精选图标库' : '用户素材' }}
                       </div>
                       <button
-                        @click.stop="
-                          handleModalMaterial(
-                            currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ? 'SYSTEM' : 'USER',
-                          )
-                        "
+                        @click.stop="handleModalMaterial(MateriaBusType.HOT_MARKER_ICON)"
                         class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                       >
                         {{
@@ -764,6 +760,85 @@
                     </button>
                   </div>
                 </div>
+                <div 
+                  v-show="currMarkerObj.markerType == MarkerType.VIDEO"
+                  class="mb-10 rounded bg-black-#28 p-15">
+                  <div
+                    @click.stop="rightOpenOrShrink($event)"
+                    class="flex cursor-pointer select-none items-center justify-between"
+                  >
+                    <div class="flex-direction flex">
+                      <div>视频设置</div>
+                    </div>
+                    <svg
+                      width="16"
+                      height="16"
+                      xmlns:xlink="http://www.w3.org/1999/xlink"
+                      class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                      viewBox="0 0 1024 1024"
+                    >
+                      <defs />
+                      <path
+                        fill="#909090"
+                        d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                      />
+                    </svg>
+                  </div>
+                  <div class="mt-20">
+                    <div
+                      class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2 mb-20"
+                      ><div
+                        @click.stop="handerVideoSource(VideoSource.LOCAL)"
+                        :class="currMarkerObj.videoSource === VideoSource.LOCAL ? 'bg-blue text-white hover:bg-blue-active' : 'text-black-gray hover:text-white'"
+                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded "
+                        >本地上传</div
+                      ><div
+                        @click.stop="handerVideoSource(VideoSource.LINK)"
+                        :class="currMarkerObj.videoSource === VideoSource.LINK ? 'bg-blue text-white hover:bg-blue-active' : 'text-black-gray hover:text-white'"
+                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded "
+                        >第三方视频</div
+                      ></div
+                    >
+                    <!---本地上传-->
+                    <div v-if="currMarkerObj.videoSource === VideoSource.LOCAL">
+                      <button
+                        v-if="currMarkerObj.videoSource === VideoSource.LOCAL"
+                        @click.stop="handleModalMaterial(MateriaBusType.HOT_MARKER_VIDEO)"
+                        class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base">
+                        上传视频
+                      </button>
+                      <div class="mt-20 mb-10 flex"
+                        ><div>视频文件：</div><div class="ml-10 self-end text-black-gray"></div
+                      ></div>
+                      <div
+                        class="relative mb-10 flex h-35 select-none items-center rounded bg-black-border px-10">
+                        
+                        <div class="mx-5 flex-grow truncate text-base text-white">
+                          {{ currMarkerObj.videoName || '请上传视频'}}
+                        </div>
+                      </div>
+                      <div class="mt-20 mb-10 flex Tip-wfKVt cLnSgJ text-sm text-black-gray">
+                        支持格式：MP4,文件体积不超过100MB
+                      </div>
+                    </div>
+                    <!---输入链接-->
+                    <div v-if="currMarkerObj.videoSource === VideoSource.LINK">
+                      <div class="mb-10">视频地址：</div>
+                      <div class="relative h-115">
+                        <textarea
+                          v-model="currMarkerObj.videoUrl"
+                          class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                          placeholder="粘贴视频网站中的“通用代码”即可正常使用，如果不能正常观看，把代码中的http改为https，即可正常观看"
+                          maxlength="500"
+                        ></textarea
+                        ><div
+                          class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                          >{{ currMarkerObj.videoUrl?.length || 0 }}/500</div
+                        ></div
+                      >
+                    </div>
+                  </div>
+                </div>
               </div>
               <div class="hidden">
                 <div
@@ -1052,6 +1127,7 @@
     Dropdown,
     Menu,
     MenuItem,
+    TabPane,
   } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
@@ -1061,7 +1137,18 @@
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
-  import { MarkerAction, MarkerWay, LinkOpenType, MarkerType } from '@/enums/panoramaEnum';
+  import {
+    MarkerAction,
+    MarkerWay,
+    LinkOpenType,
+    MarkerType,
+    VideoSource,
+    MediaType,
+    FileClassified,
+    MateriaBusType,
+    MateriaUserType,
+    RowSelectType,
+  } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
     rightFormInfoOpenOrFold,
@@ -1091,6 +1178,7 @@
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
   const [registerPanoListIndex, { openModal: openModalPanoListIndex }] = useModal();
+  const materiaBusType = ref(null);
 
   const hotMarkerCreateCount = 30;
 
@@ -1123,6 +1211,9 @@
     articleTitle: null,
     action: MarkerAction.ADD,
     isFirst: true,
+    videoUrl: null,
+    videoSource: VideoSource.LOCAL,
+    videoName: null,
   };
 
   nextTick(() => {
@@ -1421,6 +1512,7 @@
     panoramaStore.setCurrMarker(currMarkerObj.value);
     emit('delMarker');
     rightFormInfoSwitchStatus.value = false;
+    restData();
   };
 
   //目前无作用，防止冒泡事件
@@ -1522,13 +1614,24 @@
   /**
    * 打开素材库
    */
-  function handleModalMaterial(categoryType: string) {
+  function handleModalMaterial(busType) {
+    let data = {};
+    if (MateriaBusType.HOT_MARKER_ICON === busType) {
+      data = {
+        queryClassified: FileClassified.IMAGE,
+        rowSelectType: RowSelectType.RADIO,
+        categoryType: MateriaUserType.USER,
+      };
+    } else if (MateriaBusType.HOT_MARKER_VIDEO === busType) {
+      data = {
+        queryClassified: FileClassified.VIDEO,
+        rowSelectType: RowSelectType.RADIO,
+        categoryType: MateriaUserType.USER,
+      };
+    }
+    materiaBusType.value = busType;
     openModalMaterialIndex(true, {
-      data: {
-        queryClassified: 'image',
-        rowSelectType: 'radio',
-        categoryType: categoryType,
-      },
+      data: data,
     });
   }
 
@@ -1536,8 +1639,15 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    let thumbnail = rowsData[0].thumbnail;
-    currMarkerObj.value.markerWayValue = thumbnail;
+    console.log(rowsData)
+    if (materiaBusType.value == MateriaBusType.HOT_MARKER_ICON) {
+      let thumbnail = rowsData[0].thumbnail;
+      currMarkerObj.value.markerWayValue = thumbnail;
+    } else if (materiaBusType.value == MateriaBusType.HOT_MARKER_VIDEO) {
+      let row = rowsData[0];
+      currMarkerObj.value.videoUrl = row.directUrl;
+      currMarkerObj.value.videoName = row.originalFilename;
+    }
   }
 
   /*
@@ -1599,6 +1709,13 @@
 
   function handlerSettingArticle() {
     createMessage.warning('极速开发中...');
+  }
+
+  function handerVideoSource(source){
+    console.log(source)
+    currMarkerObj.value.videoSource = source;
+    currMarkerObj.value.videoUrl = null;
+    currMarkerObj.value.videoName = null;
   }
 
   /**
@@ -1671,6 +1788,21 @@
       }
       if (!markerObj.popContent) {
         createMessage.error('请输入文章内容');
+        return false;
+      }
+    }
+
+    if (markerType === MarkerType.VIDEO) {
+      if (!markerObj.videoUrl && markerObj.videoSource === VideoSource.LOCAL) {
+        createMessage.error('请上传视频');
+        return false;
+      }
+      if (!markerObj.videoUrl && markerObj.videoSource === VideoSource.LINK) {
+        createMessage.error('请输入视频地址');
+        return false;
+      }
+      if (!markerObj.videoUrl.startsWith('http') && markerObj.videoSource === VideoSource.LINK) {
+        createMessage.error('视频地址格式有误,请输入http或者https的地址');
         return false;
       }
     }

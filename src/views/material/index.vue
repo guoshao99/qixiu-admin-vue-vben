@@ -137,7 +137,7 @@
 
   const { createMessage } = useMessage();
   //文件格式
-  const fileAccept = ref(['jpg', 'jpeg', 'png', 'gif', 'mp3', 'doc', 'pdf']);
+  const fileAccept = ref(['jpg', 'jpeg', 'png', 'gif', 'mp3', 'mp4', 'doc', 'pdf']);
   //获取本地图片
   function getImageUrl(url) {
     if (url.startsWith('http') || url.startsWith('https')) {
@@ -223,8 +223,10 @@
     let classified = uploadParams.classified;
     if (classified == 'image' || classified == 'panorama') {
       fileAccept.value = ['jpg', 'jpeg', 'png', 'gif'];
-    } else if (classified == 'mp3') {
+    } else if (classified == 'audio') {
       fileAccept.value = ['mp3'];
+    } else if (classified == 'video') {
+      fileAccept.value = ['mp4'];
     }
   }
   /**
