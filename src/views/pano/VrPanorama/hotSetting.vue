@@ -570,7 +570,7 @@
                   </div>
                 </div>
                 <div
-                  v-show="currMarkerObj.markerType == MarkerType.HYPER_LINK"
+                  v-show="currMarkerObj.markerType == MarkerType.LINK"
                   class="mb-10 rounded bg-black-#28 p-15"
                 >
                   <div
@@ -1055,12 +1055,11 @@
   } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
-  import { savePanoramaInfoApi } from '@/api/pano/VrPanoramaApi';
+  import { savePanoramaInfoApi, idListApi } from '@/api/pano/VrPanoramaApi';
   import { listAllVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
-  import { idListApi } from '@/api/pano/VrPanoramaApi';
   import { storeToRefs } from 'pinia';
   import { MarkerAction, MarkerWay, LinkOpenType, MarkerType } from '@/enums/panoramaEnum';
   import {
@@ -1086,7 +1085,6 @@
     'delMarker',
     'updateMarker',
     'copyMarker',
-    'changeMarkerWay',
     'dragMarker',
   ]);
 
@@ -1145,18 +1143,15 @@
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
-      console.log('hot改变旧值：', oldCurrMarkerObj.value);
-      console.log('hot改变新值：', newValue);
-      console.log('hot改变新值：', isFirst.value);
       markerIsChange.value = isFirst.value ? false : true;
-      //第一次进入或者是新增的情况不执行
+
+      markerValueChange(newValue, oldCurrMarkerObj.value);
+      oldCurrMarkerObj.value = { ...newValue };
+      setStoreNewCurrMarker();
       if (isFirst.value) {
-        console.log('首次不执行');
         isFirst.value = false;
         return;
       }
-      markerValueChange(newValue, oldCurrMarkerObj.value);
-      oldCurrMarkerObj.value = { ...newValue };
       isFirst.value = false;
     },
     { deep: true },
@@ -1186,7 +1181,6 @@
 
   initData();
   async function initData() {
-
     listAllVrDefaultLogoApi().then((result) => {
       vrDefaultLogos = result;
     });
@@ -1258,15 +1252,24 @@
       if (!operateObj.marker) {
         currMarkerObj.value.id = currMarker.id;
       }
-      emit('dragMarker', currMarker.elementId);
+      console.log('进入了新增或者复制');
     }
+
+    if (
+      (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) &&
+      !currMarker.markerWayValue.startsWith('http')
+    ) {
+      currMarker.markerWayValue = getMarkerImage(currMarker.markerType);
+    }
+
     let mk = setMarker(currMarker);
     if (operateObj.flag) {
-      console.log('新增标记', mk)
-      console.log('新增标记后的markersPluginObj', markersPluginObj.value)
+      console.log('新增标记', mk);
+      console.log('新增标记 数据', markersPluginObj.value.getMarkers());
       markersPluginObj.value.addMarker(mk);
+      emit('dragMarker', currMarker.elementId);
     } else {
-      console.log('修改标记', mk)
+      console.log('修改标记', mk);
       markersPluginObj.value.updateMarker(mk);
     }
     if (!currMarker.showTitle) {
@@ -1289,9 +1292,6 @@
     if (newValue.action == MarkerAction.UPDATE) {
       console.log('值改变进入修改标记');
       commonOperateMarker(newValue, oldValue);
-    } else if (newValue.action == MarkerAction.DELETE) {
-      console.log('删除标记');
-      delHotMarker();
     } else if (newValue.action == MarkerAction.ADD) {
       if (isFirst.value) {
         return;
@@ -1323,7 +1323,11 @@
     } else if ((isOldImage && isNewImage) || isNullObj) {
       addOrUpdateHotMarker({ flag: false });
       console.log(2);
-    } else if ((isNewText && isOldText) || (isNewVideo && isOldVideo) || (isOldImage && isNewImage)){
+    } else if (
+      (isNewText && isOldText) ||
+      (isNewVideo && isOldVideo) ||
+      (isOldImage && isNewImage)
+    ) {
       addOrUpdateHotMarker({ flag: false });
       console.log(3);
     } else {
@@ -1341,7 +1345,7 @@
   }
 
   function handerHotMarkerUpdate(marker) {
-    console.log('点击修改',marker)
+    console.log('点击修改', marker);
     handerSelectMarker(marker);
   }
 
@@ -1391,7 +1395,7 @@
    * 设置新的当前热点数据
    */
   function setStoreNewCurrMarker() {
-    console.log('设置新的当前热点数据',currMarkerObj.value)
+    console.log('设置新的当前热点数据', currMarkerObj.value);
     panoramaStore.setCurrMarker(currMarkerObj.value);
   }
   /**
@@ -1413,7 +1417,7 @@
    * 删除当前标记
    */
   const delHotMarker = () => {
-    console.log('执行delHotMarker')
+    console.log('执行delHotMarker');
     panoramaStore.setCurrMarker(currMarkerObj.value);
     emit('delMarker');
     rightFormInfoSwitchStatus.value = false;
@@ -1438,7 +1442,6 @@
     item.visible = item.visible == 0 ? 1 : 0;
     currMarkerObj.value = item;
     addOrUpdateHotMarker({ flag: false });
-
   }
 
   /**
@@ -1450,35 +1453,53 @@
   }
 
   /**
-   * 热点类型改变事件
+   * 获取logo类型
    */
-  function handlerMarkerTypeChange(val) {
-    let iconIndex = -1;
+  function getLogoType(val) {
     let logoType = '';
-
     if (val == MarkerType.NO_OPERATE) {
-      logoType = 'NO_ACTION';
+      logoType = MarkerType.NO_OPERATE;
     } else if (
       val == MarkerType.SCENE_CHANGE ||
       val == MarkerType.PRE_SCENE ||
       val == MarkerType.NEXT_SCENE
     ) {
-      logoType = 'SCENE_CHANGE';
-    } else if (val == MarkerType.HYPER_LINK) {
-      logoType = 'LINK';
-      currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
+      logoType = MarkerType.SCENE_CHANGE;
+    } else if (val == MarkerType.LINK) {
+      logoType = MarkerType.LINK;
     } else if (val == MarkerType.PHONE) {
-      logoType = 'PHONE';
+      logoType = MarkerType.PHONE;
     } else if (val == MarkerType.TEXT) {
-      logoType = 'TEXT';
+      logoType = MarkerType.TEXT;
     } else if (val == MarkerType.ARTICLE) {
-      logoType = 'ARTICLE';
+      logoType = MarkerType.ARTICLE;
     } else if (val == MarkerType.VIDEO) {
-      logoType = 'VIDEO';
+      logoType = MarkerType.VIDEO;
     }
+    return logoType;
+  }
+  /**
+   * 热点类型改变事件
+   */
+  function handlerMarkerTypeChange(val) {
+    let logoType = getLogoType(val);
+    currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
     currMarkerObj.value.popContent = null;
-    iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
+    const iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
     currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+  }
+
+  /**
+   * 根据类型获取标记图片
+   */
+  function getMarkerImage(logoVal) {
+    let logoType = getLogoType(logoVal);
+    const iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
+    if (iconIndex <= -1) {
+      createMessage.error('默认图标不存在,请完善');
+      return null;
+    }
+    return vrDefaultLogos[iconIndex].logoUrl;
   }
 
   /**
@@ -1496,7 +1517,6 @@
     } else {
       currMarkerObj.value.markerWayValue = '';
     }
-    emit('changeMarkerWay');
   }
 
   /**
@@ -1615,7 +1635,7 @@
       return false;
     }
 
-    if (markerType === MarkerType.HYPER_LINK) {
+    if (markerType === MarkerType.LINK) {
       if (!markerObj.link) {
         createMessage.error('请输入链接网址');
         return false;
@@ -1663,16 +1683,16 @@
    */
   function handerSelectMarker(marker) {
     if (marker) {
-      console.log('hot页面点击修改')
+      console.log('hot页面点击修改');
       currMarkerObj.value = { ...marker };
       currMarkerObjCopy.value = { ...marker };
     } else {
-      console.log('父页面点击修改')
+      console.log('父页面点击修改');
       currMarkerObj.value = { ...panoramaStore.getCurrMarker };
       currMarkerObjCopy.value = { ...panoramaStore.getCurrMarker };
     }
     currMarkerObj.value.action = MarkerAction.UPDATE;
-    console.log('进入方法', currMarkerObj.value)
+    console.log('进入方法', currMarkerObj.value);
     const scene = panoramaStore.getSceneById(currMarkerObj.value.jumpSceneId);
     if (scene) {
       chooseScene.value = scene;
@@ -1714,6 +1734,20 @@
     restData();
   }
 
+  /**
+   * 重置当前修改的热点标记
+   */
+  function restCurrUpdateHotMarker() {
+    if (currMarkerObj.value.markerWay === currMarkerObjCopy.value.markerWay) {
+      console.log('重置当前修改的对象')
+      addOrUpdateHotMarker({ flag: false, marker: currMarkerObjCopy.value });
+      return;
+    }
+    console.log('重置当前修改的对象-删除-新增')
+    delMarkerPLuginHotMarker();
+    addOrUpdateHotMarker({ flag: true, marker: currMarkerObjCopy.value });
+  }
+
   // 暴露方法和属性给父组件
   defineExpose({
     handerSelectMarker,
@@ -1723,6 +1757,8 @@
     getOriginAndCurrMarker,
     handerSwitchReset,
     addOrUpdateHotMarker,
+    restCurrUpdateHotMarker,
+    delMarkerPLuginHotMarker,
   });
 
   /**
