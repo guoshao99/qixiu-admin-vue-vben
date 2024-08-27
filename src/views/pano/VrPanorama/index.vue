@@ -20,10 +20,10 @@
         <TableAction
           :actions="[
             {
-              tooltip: '详情',
+              tooltip: '预览',
               ifShow: hasPermission('VrPanorama:retrieve'),
               icon: 'ant-design:eye-outlined',
-              onClick: handleRetrieveDetail.bind(null, record),
+              onClick: handleRetrieveView.bind(null, record),
             },
             {
               tooltip: '编辑',
@@ -72,6 +72,7 @@
   import VrPanoramaUpdateDrawer from './update-drawer.vue';
   import VrPanoDesign from './pano-design.vue';
   import { notification } from 'ant-design-vue';
+  import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
 
   const updatePrompt = (type: string) => {
     notification[type]({
@@ -134,6 +135,25 @@
    */
   function handleRetrieveDetail(record: Recordable) {
     openDetailDrawer(true, { record });
+  }
+
+  /**
+   * 单击预览按钮事件
+   */
+  async function handleRetrieveView(record: Recordable) {
+    let panoLink = null;
+    let siteDomain = null;
+    const dictList = await listByUnderCaseKeySysDataDictApi(['pano_link', 'site_domain']);
+    dictList.forEach((item) => {
+      if (item.underCaseKey === 'pano_link') {
+        panoLink = item.value.replace('{recordId}', record.id);
+      }
+      if (item.underCaseKey === 'site_domain') {
+        siteDomain = item.value;
+      }
+    });
+    panoLink = siteDomain + panoLink;
+    window.open(panoLink, '_blank');
   }
 
   /**
