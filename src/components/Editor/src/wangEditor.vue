@@ -7,7 +7,7 @@
       :mode="mode"
     />
     <Editor
-      style="min-height: 100px; overflow-y: hidden; text-align: left"
+      style="min-height: 500px; overflow-y: hidden; text-align: left"
       v-model="valueHtml"
       :defaultConfig="editorConfig"
       :mode="mode"
@@ -23,7 +23,8 @@
   import { uploadApi } from '@/api/sys/upload';
   // 初始值
   const props = defineProps({
-    value: String,
+    content: String,
+    default: null,
   });
   const emits = defineEmits(['update:value']);
   // const emits = defineEmits([''])
@@ -36,7 +37,7 @@
   onMounted(() => {
     nextTick(() => {
       // 界面节点更新完以后再修改值。
-      valueHtml.value = props.value;
+      valueHtml.value = props.content;
     });
   });
   // 工具栏配置
@@ -67,7 +68,7 @@
       'undo', // 撤销
       'redo', // 重做
       'clearStyle', // 清除格式
-      'fullScreen', // 全屏
+      // 'fullScreen', // 全屏
     ],
   };
   const editorConfig = {
@@ -108,7 +109,7 @@
     emits('update:value', info.children, valueHtml.value);
   };
   watch(
-    () => props.value,
+    () => props.content,
     (value) => {
       // 父组件获取初始值
       valueHtml.value = value;

@@ -738,25 +738,19 @@
                     </svg>
                   </div>
                   <div class="mt-20">
-                    <!-- <div class="relative h-115">
-                      <a-textarea
-                        @change="linkChange"
-                        v-model:value="currMarkerObj.popContent"
-                        class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
-                        placeholder="请输入文本内容"
-                        :maxlength="1000"
+                    <div class="relative h-30">
+                      <input
+                        v-model="currMarkerObj.articleTitle"
+                        class="w-full h-full pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark text-white pr-10"
+                        placeholder="文章标题"
+                        maxlength="100"
                       />
-                      <div
-                        class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
-                      >
-                        {{ currMarkerObj.popContent?.length }} /1000
-                      </div>
-                    </div> -->
+                    </div>
                     <button
                       @click="handlerSettingArticle"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                     >
-                      新建文章
+                      文章设置
                     </button>
                   </div>
                 </div>
@@ -1088,6 +1082,30 @@
         <!-- 图标高级设置 end-->
       </div>
     </div>
+    <Modal
+      title="文章设置"
+      :visible="visibleArticleModal"
+      :centered="true"
+      width="50%"
+      :destroyOnClose="true"
+      :maskClosable="false"
+      @ok="handlerSaveArticle"
+      @cancel="handlerCancelArticle"
+    >
+      <div class="pb-20">
+        <div class="form-row">
+          <label>文章标题</label>
+          <input
+            type="text"
+            class="pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black"
+            v-model="tempArticle.articleTitle"
+          />
+        </div>
+        <div class="form-row">
+          <WangEditor :content="tempArticle.popContent" @update:value="editorUpdateValue" />
+        </div>
+      </div>
+    </Modal>
     <!--素材库组件-->
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
     <!--全景列表-->
@@ -1127,7 +1145,8 @@
     Dropdown,
     Menu,
     MenuItem,
-    TabPane,
+    Form,
+    FormItem
   } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
@@ -1159,6 +1178,8 @@
     hotMarkerTypes,
   } from './minix/common';
   import { setMarker } from './minix/hotMarker';
+  import { WangEditor } from '@/components/Editor';
+
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1269,6 +1290,11 @@
   const linkLength = ref(0);
   //后端提供的ID列表，每次请求都会是新的ID
   const panoIdData = ref([]);
+  const visibleArticleModal = ref(false);
+  const tempArticle = ref({
+    articleTitle: null,
+    popContent: null,
+  });
 
   initData();
   async function initData() {
@@ -1708,11 +1734,26 @@
   }
 
   function handlerSettingArticle() {
-    createMessage.warning('极速开发中...');
+    visibleArticleModal.value = true;
+    tempArticle.value.popContent = currMarkerObj.value.popContent;
+    tempArticle.value.articleTitle = currMarkerObj.value.articleTitle;
+  }
+
+  function handlerSaveArticle() {
+    visibleArticleModal.value = false;
+    currMarkerObj.value.popContent = tempArticle.value.popContent;
+    currMarkerObj.value.articleTitle = tempArticle.value.articleTitle;
+  }
+
+  function handlerCancelArticle() {
+    visibleArticleModal.value = false;
+  }
+
+  function editorUpdateValue(info, value) {
+    tempArticle.value.popContent = value;
   }
 
   function handerVideoSource(source){
-    console.log(source)
     currMarkerObj.value.videoSource = source;
     currMarkerObj.value.videoUrl = null;
     currMarkerObj.value.videoName = null;
