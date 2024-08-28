@@ -68,6 +68,8 @@
     "@vben/hooks": "workspace:*",
     "@vue/shared": "^3.4.19",
     "@vueuse/core": "^10.7.2",
+    "@wangeditor/editor": "^5.1.23",
+    "@wangeditor/editor-for-vue": "^5.1.12",
     "@zxcvbn-ts/core": "^3.0.4",
     "ant-design-vue": "^4.1.2",
     "axios": "^1.6.7",
