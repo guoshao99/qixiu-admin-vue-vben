@@ -1782,6 +1782,8 @@
     let groupId = getSelectGroupId();
     //thumbnail,directUrl ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
+    let sceneLength = panoSceneData.value.length == 0;
+
     await rowsData.forEach(async (rec) => {
       let sceneId = await getId();
       panoramaData.value.vrPanoramaScene.push({
@@ -1798,7 +1800,7 @@
 
     let scenes = panoramaData.value.vrPanoramaScene;
     panoSceneData.value = scenes.filter((item) => item.groupId === groupId);
-    let sceneLength = panoSceneData.value.length == 1;
+
     if (sceneLength) {
       //只有一条数据时重新初始化x
       currentSceneImage.value = panoSceneData.value[0].sceneImage;
