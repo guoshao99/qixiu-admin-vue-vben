@@ -94,7 +94,7 @@ export const panoramaStore = defineStore({
         return [];
       }
       const markers = state.scene?.markers;
-      return markers.length > 0 ? markers : [];
+      return markers?.length > 0 ? markers : [];
     },
     /**
      * 获取当前选中场景的热点标记中的某个热点标记

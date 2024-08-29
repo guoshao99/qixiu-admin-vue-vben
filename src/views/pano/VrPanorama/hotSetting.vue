@@ -8,7 +8,7 @@
             {{ getMarkersBySceneId.length }}/{{ hotMarkerCreateCount }}
           </div>
         </div>
-        <div class="flex items-center">
+        <!-- <div class="flex items-center">
           <div class="mr-10">
             <svg
               width="16"
@@ -62,7 +62,7 @@
           <div class="hidden ml-10">
             <div></div>
           </div>
-        </div>
+        </div> -->
       </div>
       <button
         @click.stop="addHotMarker"
@@ -1099,6 +1099,7 @@
             type="text"
             class="pl-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-white text-black"
             v-model="tempArticle.articleTitle"
+            placeholder="请输入文章标题"
           />
         </div>
         <div class="form-row">
@@ -1201,7 +1202,7 @@
   const [registerPanoListIndex, { openModal: openModalPanoListIndex }] = useModal();
   const materiaBusType = ref(null);
 
-  const hotMarkerCreateCount = 30;
+  const hotMarkerCreateCount = 50;
 
   const defaultMarker = {
     id: null,
@@ -1740,6 +1741,14 @@
   }
 
   function handlerSaveArticle() {
+    if (!tempArticle.value.articleTitle) {
+      createMessage.error('请输入文章标题');
+      return;
+    }
+    if (!tempArticle.value.popContent) {
+      createMessage.error('请输入文章内容');
+      return;
+    }
     visibleArticleModal.value = false;
     currMarkerObj.value.popContent = tempArticle.value.popContent;
     currMarkerObj.value.articleTitle = tempArticle.value.articleTitle;
