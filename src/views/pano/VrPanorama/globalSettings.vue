@@ -673,7 +673,7 @@
                         <div
                           class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                         >
-                          0/500</div
+                          {{ panoramaData.vrPanorama.title.length }}/500</div
                         >
                       </div>
                     </div>
@@ -796,7 +796,7 @@
                         <div
                           class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                         >
-                          0/500</div
+                          {{ panoramaData.vrPanorama.keyword.length }}/500</div
                         >
                       </div>
                     </div>
@@ -832,7 +832,7 @@
                         <div
                           class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                         >
-                          0/4000</div
+                          {{ panoramaData.vrPanorama.introduction.length }}/4000</div
                         >
                       </div>
                     </div>
