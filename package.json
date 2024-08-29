@@ -99,6 +99,7 @@
     "unocss": "^0.58.5",
     "vditor": "^3.9.9",
     "vue": "^3.4.19",
+    "vue-draggable-plus": "^0.5.3",
     "vue-i18n": "^9.9.1",
     "vue-json-pretty": "^2.3.0",
     "vue-router": "^4.2.5",

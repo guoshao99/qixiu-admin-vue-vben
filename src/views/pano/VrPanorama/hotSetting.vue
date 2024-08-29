@@ -85,88 +85,94 @@
       <div class="relative flex-1">
         <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
           <div class="marker-list">
-            <div
-              @click.stop="handerHotMarkerUpdate(item)"
-              :key="index"
-              class="relative"
-              v-for="(item, index) in getMarkersBySceneId"
+            <VueDraggable
+              ref="markerVueDraggable"
+              v-model="getMarkersBySceneId"
+              @end="onEndDragMarker"
             >
               <div
-                :class="item.visible == 0 ? 'dashed-line' : ''"
-                class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
+                @click.stop="handerHotMarkerUpdate(item)"
+                :key="index"
+                class="relative"
+                v-for="(item, index) in getMarkersBySceneId"
               >
                 <div
-                  class="ItemIcon__SysIcon-jFAHrA mzudH"
-                  :style="'background-image: url(' + item.markerWayValue + ');'"
-                ></div>
-                <div class="mx-10 truncate text-base text-white">
-                  {{ item.title }}
-                </div>
-                <div class="ml-auto flex-shrink-0 text-sm text-black-gray">
-                  {{ getMarkerLabel(item.markerType) }}
-                </div>
-                <div class="ml-10">
-                  <Tooltip placement="bottom">
-                    <template #title>复制</template>
-                    <svg
-                      @click.stop="copyHotMarker(item)"
-                      width="16"
-                      height="16"
-                      xmlns:xlink="http://www.w3.org/1999/xlink"
-                      class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0 highlight"
-                    >
-                      <defs>
-                        <path
-                          d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
-                          id="duplicate_svg__a"
-                        />
-                      </defs>
-                      <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
-                        <mask id="duplicate_svg__b" fill="#fff">
-                          <use xlink:href="#duplicate_svg__a" />
-                        </mask>
-                        <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
-                        <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
-                      </g>
-                    </svg>
-                  </Tooltip>
-                </div>
-                <div class="relative flex h-25 items-center ml-10" type="button">
-                  <Dropdown :trigger="['hover', 'click']">
-                    <template #overlay>
-                      <Menu @click="handleDropdownMenuClick">
-                        <MenuItem :key="item" :role="MarkerAction.VISIBLE">
-                          <a href="javascript:;">
-                            {{ item.visible == 1 ? '隐藏' : '显示' }}
-                          </a>
-                        </MenuItem>
-                        <MenuItem :key="item" :role="MarkerAction.DELETE">
-                          <a href="javascript:;">删除</a>
-                        </MenuItem>
-                      </Menu>
-                    </template>
-                    <svg
-                      @click.stop="showMenuItemClick"
-                      width="16"
-                      height="16"
-                      xmlns:xlink="http://www.w3.org/1999/xlink"
-                      class="cursor-pointer select-none IconMore-iIkDoK kPwRId highlight"
-                    >
-                      <defs>
-                        <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
-                      </defs>
-                      <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
-                        <mask id="more_svg__b" fill="#fff">
-                          <use xlink:href="#more_svg__a" />
-                        </mask>
-                        <use fill="#FFF" xlink:href="#more_svg__a" />
-                        <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
-                      </g>
-                    </svg>
-                  </Dropdown>
+                  :class="item.visible == 0 ? 'dashed-line' : ''"
+                  class="mb-10 flex h-35 w-full cursor-pointer items-center rounded bg-black-#34 px-10"
+                >
+                  <div
+                    class="ItemIcon__SysIcon-jFAHrA mzudH"
+                    :style="'background-image: url(' + item.markerWayValue + ');'"
+                  ></div>
+                  <div class="mx-10 truncate text-base text-white">
+                    {{ item.title }}
+                  </div>
+                  <div class="ml-auto flex-shrink-0 text-sm text-black-gray">
+                    {{ getMarkerLabel(item.markerType) }}
+                  </div>
+                  <div class="ml-10">
+                    <Tooltip placement="bottom">
+                      <template #title>复制</template>
+                      <svg
+                        @click.stop="copyHotMarker(item)"
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconDuplicate-hiMiKE neTdn shrink-0 highlight"
+                      >
+                        <defs>
+                          <path
+                            d="M14 2v12H2v-1h11V2h1zm-2-2v12H0V0h12zm-2 2H2v8h8V2zM7 3v2h2v2H7v2H5V7H3V5h2V3h2z"
+                            id="duplicate_svg__a"
+                          />
+                        </defs>
+                        <g transform="translate(1 1)" fill="none" fill-rule="evenodd">
+                          <mask id="duplicate_svg__b" fill="#fff">
+                            <use xlink:href="#duplicate_svg__a" />
+                          </mask>
+                          <use fill="#D8D8D8" xlink:href="#duplicate_svg__a" />
+                          <path fill="#909090" mask="url(#duplicate_svg__b)" d="M-6-5h25v25H-6z" />
+                        </g>
+                      </svg>
+                    </Tooltip>
+                  </div>
+                  <div class="relative flex h-25 items-center ml-10" type="button">
+                    <Dropdown :trigger="['hover', 'click']">
+                      <template #overlay>
+                        <Menu @click="handleDropdownMenuClick">
+                          <MenuItem :key="item" :role="MarkerAction.VISIBLE">
+                            <a href="javascript:;">
+                              {{ item.visible == 1 ? '隐藏' : '显示' }}
+                            </a>
+                          </MenuItem>
+                          <MenuItem :key="item" :role="MarkerAction.DELETE">
+                            <a href="javascript:;">删除</a>
+                          </MenuItem>
+                        </Menu>
+                      </template>
+                      <svg
+                        @click.stop="showMenuItemClick"
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconMore-iIkDoK kPwRId highlight"
+                      >
+                        <defs>
+                          <path d="M2 0v2H0V0h2zm4 0v2H4V0h2zm4 0v2H8V0h2z" id="more_svg__a" />
+                        </defs>
+                        <g transform="translate(3 7)" fill="none" fill-rule="evenodd">
+                          <mask id="more_svg__b" fill="#fff">
+                            <use xlink:href="#more_svg__a" />
+                          </mask>
+                          <use fill="#FFF" xlink:href="#more_svg__a" />
+                          <path fill="#909090" mask="url(#more_svg__b)" d="M-8-11h25v25H-8z" />
+                        </g>
+                      </svg>
+                    </Dropdown>
+                  </div>
                 </div>
               </div>
-            </div>
+            </VueDraggable>
           </div>
         </div>
       </div>
@@ -1180,12 +1186,13 @@
   } from './minix/common';
   import { setMarker } from './minix/hotMarker';
   import { WangEditor } from '@/components/Editor';
-
+  import { VueDraggable } from 'vue-draggable-plus';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
-  const { getMarkersBySceneId, dragPosition, markersPluginObj } = storeToRefs(panoramaStore);
+  const { getMarkersBySceneId, dragPosition, markersPluginObj, getMarkerIndexByElementId } =
+    storeToRefs(panoramaStore);
 
   const emit = defineEmits([
     'success',
@@ -1274,8 +1281,6 @@
     dragPosition,
     (newValue, oldValue) => {
       if (currMarkerObj.value.elementId === newValue.elementId) {
-        console.log('热点标记被拖动');
-        console.log(newValue, oldValue);
         currMarkerObj.value.pitch = newValue.pitch;
         currMarkerObj.value.yaw = newValue.yaw;
       }
@@ -1370,7 +1375,6 @@
       if (!operateObj.marker) {
         currMarkerObj.value.id = currMarker.id;
       }
-      console.log('进入了新增或者复制');
     }
 
     if (
@@ -1383,7 +1387,6 @@
     let mk = setMarker(currMarker);
     if (operateObj.flag) {
       console.log('新增标记', mk);
-      console.log('新增标记 数据', markersPluginObj.value.getMarkers());
       markersPluginObj.value.addMarker(mk);
       emit('dragMarker', currMarker.elementId);
     } else {
@@ -1463,8 +1466,13 @@
   }
 
   function handerHotMarkerUpdate(marker) {
-    console.log('点击修改', marker);
     handerSelectMarker(marker);
+  }
+
+  function onEndDragMarker(event: DraggableEvent) {
+    const temp = getMarkersBySceneId.value[event.oldDraggableIndex];
+    getMarkersBySceneId.value[event.oldDraggableIndex] = getMarkersBySceneId.value[event.newDraggableIndex];
+    getMarkersBySceneId.value[event.newDraggableIndex] = temp;
   }
 
   /**
@@ -1513,7 +1521,6 @@
    * 设置新的当前热点数据
    */
   function setStoreNewCurrMarker() {
-    console.log('设置新的当前热点数据', currMarkerObj.value);
     panoramaStore.setCurrMarker(currMarkerObj.value);
   }
   /**
@@ -1546,7 +1553,6 @@
   function showMenuItemClick() {}
 
   function handleDropdownMenuClick(e) {
-    console.log(e);
     if (e.item.role == MarkerAction.DELETE) {
       delHotMarkerByItem(e.key);
     } else if (e.item.role == MarkerAction.VISIBLE) {
@@ -1666,7 +1672,6 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    console.log(rowsData)
     if (materiaBusType.value == MateriaBusType.HOT_MARKER_ICON) {
       let thumbnail = rowsData[0].thumbnail;
       currMarkerObj.value.markerWayValue = thumbnail;
@@ -1874,7 +1879,6 @@
       currMarkerObjCopy.value = { ...panoramaStore.getCurrMarker };
     }
     currMarkerObj.value.action = MarkerAction.UPDATE;
-    console.log('进入方法', currMarkerObj.value);
     const scene = panoramaStore.getSceneById(currMarkerObj.value.jumpSceneId);
     if (scene) {
       chooseScene.value = scene;
@@ -1921,11 +1925,9 @@
    */
   function restCurrUpdateHotMarker() {
     if (currMarkerObj.value.markerWay === currMarkerObjCopy.value.markerWay) {
-      console.log('重置当前修改的对象')
       addOrUpdateHotMarker({ flag: false, marker: currMarkerObjCopy.value });
       return;
     }
-    console.log('重置当前修改的对象-删除-新增')
     delMarkerPLuginHotMarker();
     addOrUpdateHotMarker({ flag: true, marker: currMarkerObjCopy.value });
   }
@@ -1950,6 +1952,18 @@
     if (!validForm()) {
       return;
     }
+
+    //新增的数据保存至场景里面
+    const sceneIndex = panoramaStore.getSceneIndex;
+    const marker = currMarkerObj.value;
+    if (isAdd.value) {
+      panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(marker);
+    } else {
+      //修改数据
+      const markerIndex = getMarkerIndexByElementId(marker.elementId);
+      panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers[markerIndex] = marker;
+    }
+
     emit('success');
     rightFormInfoSwitchStatus.value = false;
     restData();

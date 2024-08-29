@@ -1337,7 +1337,7 @@
   import { setMarker } from './minix/hotMarker';
 
   const panoramaStore = usePanoramaStoreWithOut();
-  const { currMarker } = storeToRefs(panoramaStore);
+  const { currMarker, getMarkersBySceneId } = storeToRefs(panoramaStore);
 
   //热点标记组件ref
   const hotSettingRef = ref<any>();
@@ -1915,7 +1915,6 @@
 
   //底部-场景图点击事件
   function handleSceneClick(item, index) {
-    console.log(5656566565)
     panoSceneSelectIndex.value = index;
     currentSceneImage.value = item.sceneImage;
     panoramaStore.setScene(item);
@@ -2109,7 +2108,6 @@
         currViewerPosition.pitch = position.pitch;
         panoramaStore.setViewerPosition(currViewerPosition);
         initSceneHotMarker();
-        console.log('重新初始化viewer', markersPlugin.value);
         panoramaStore.setMarkersPluginObj(markersPlugin.value);
       },
       { once: true },
@@ -2191,7 +2189,6 @@
     let mk = currentMarker.config.data.mk;
     mk.action = MarkerAction.UPDATE;
     panoramaStore.setCurrMarker(mk);
-    console.log('点击了',mk)
     hotSettingRef.value.handerSelectMarker();
   }
 
@@ -2223,7 +2220,6 @@
    */
   function delHotMarker() {
     let currMarker = panoramaStore.getCurrMarker;
-    console.log('删除', markersPlugin.value.getMarkers())
     markersPlugin.value.removeMarker(currMarker.elementId);
     //新增热点标注未保存的情况下不删除场景里面的数据 newValue.action == MarkerAction.UPDATE
     if (!hotSettingRef.value.isAddHot()) {
@@ -2234,7 +2230,6 @@
     }
   }
 
-
   function handerSwitchReset() {
     if (MenuEnum.HOT_SETTING == panoFunMenuSelType.value && hotSettingRef.value) {
       hotSettingRef.value.handerSwitchReset();
@@ -2243,7 +2238,6 @@
 
   //设置标记可移动
   function dragMarker(markerId) {
-    console.log('调用热点标记移动')
     nextTick(() => {
       let currMarker = markersPlugin.value.getMarker(markerId);
       let markerElement = currMarker.element;
@@ -2402,15 +2396,15 @@
     }
 
     //热点标记
-    const markers = markersPlugin.value.getMarkers();
-    if (markers.length > 0) {
-      let vrPanoramaMarker = [];
-      markers.forEach((item) => {
-        vrPanoramaMarker.push(item.config.data.mk);
-      });
-      let sceneIndex = panoramaStore.getSceneIndex;
-      panoramaData.value.vrPanoramaScene[sceneIndex].markers = vrPanoramaMarker;
-    }
+    // const markers = markersPlugin.value.getMarkers();
+    // if (markers.length > 0) {
+    //   let vrPanoramaMarker = [];
+    //   markers.forEach((item) => {
+    //     vrPanoramaMarker.push(item.config.data.mk);
+    //   });
+    //   let sceneIndex = panoramaStore.getSceneIndex;
+    //   panoramaData.value.vrPanoramaScene[sceneIndex].markers = vrPanoramaMarker;
+    // }
 
     saveBtnFlag.value = true;
     savePanoramaInfoApi(panoramaData.value)

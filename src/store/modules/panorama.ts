@@ -105,6 +105,17 @@ export const panoramaStore = defineStore({
       return state.scene?.markers.find(item => item.elementId === elementId);
     },
     /**
+     * 通过elementId获取热点标记下标
+     * @param elementId 元素id
+     * @returns 热点标记下标
+     */
+    getMarkerIndexByElementId: (state) => (elementId) => {
+      const markerIndex = state.scene?.markers.findIndex((item) => {
+        return item.elementId == elementId;
+      });
+      return markerIndex;
+    },
+    /**
      * 当前场景的下标
      */
     getSceneIndex(state) {
@@ -112,7 +123,6 @@ export const panoramaStore = defineStore({
         (item) => item.id == state.scene.id,
       );
 
-      console.log('当前场景下标', sceneIndex);
       return sceneIndex;
     },
     /**
@@ -122,7 +132,6 @@ export const panoramaStore = defineStore({
       const markerIndex = state.scene?.markers.findIndex((item) => {
         return item.id == state.currMarker.id;
       });
-      console.log('当前场景热点标记所选下标', markerIndex);
       return markerIndex;
     },
     /**
@@ -185,7 +194,6 @@ export const panoramaStore = defineStore({
      * @param scene 场景
      */
     setScene(scene) {
-      console.log('store 设置scene 值');
       this.scene = scene;
     },
     /**
