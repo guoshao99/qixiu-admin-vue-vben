@@ -1792,6 +1792,7 @@
         sceneCover: rec.thumbnail,
         sceneImage: rec.directUrl,
         sceneName: rec.originalFilename,
+        markers: [],
       });
     });
 
@@ -2275,16 +2276,16 @@
           });
 
           panoramaStore.setDragPosition({ elementId: markerId, pitch: pitch, yaw: yaw });
-          //更新当前热点标记位置和panoramaData的数据
-          let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
-          sceneMarkers.pitch = pitch;
-          sceneMarkers.yaw = yaw;
-          sceneMarkers.action = MarkerAction.UPDATE;
-          panoramaStore.setCurrMarker(sceneMarkers);
 
           if (hotSettingRef.value.isAddHot()) {
             //子组件通过监听获取当前坐标更新数据
           } else {
+            //更新当前热点标记位置和panoramaData的数据
+            let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
+            sceneMarkers.pitch = pitch;
+            sceneMarkers.yaw = yaw;
+            sceneMarkers.action = MarkerAction.UPDATE;
+            panoramaStore.setCurrMarker(sceneMarkers);
             let currSceneMarkerIndex = panoramaStore.getMarkerIndex;
             let sceneIndex = panoramaStore.getSceneIndex;
             panoramaData.value.vrPanoramaScene[sceneIndex].markers[currSceneMarkerIndex].pitch =

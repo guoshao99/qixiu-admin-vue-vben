@@ -1191,8 +1191,7 @@
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
-  const { getMarkersBySceneId, dragPosition, markersPluginObj, getMarkerIndexByElementId } =
-    storeToRefs(panoramaStore);
+  const { getMarkersBySceneId, dragPosition, markersPluginObj, scene } = storeToRefs(panoramaStore);
 
   const emit = defineEmits([
     'success',
@@ -1215,7 +1214,7 @@
     id: null,
     panoramaId: panoramaStore.getPanoramaId,
     elementId: null,
-    sceneId: panoramaStore.getScene.id,
+    sceneId: null,
     markerType: 'SCENE_CHANGE',
     title: '',
     showTitle: true,
@@ -1342,7 +1341,7 @@
 
     Object.assign(currMarkerObj.value, defaultMarker);
     currMarkerObj.value.elementId = elementId;
-
+    currMarkerObj.value.sceneId = scene.value.id;
     let position = panoramaStore.getViewerPosition;
     currMarkerObj.value.yaw = position.yaw;
     currMarkerObj.value.pitch = position.pitch;
@@ -1955,12 +1954,14 @@
 
     //新增的数据保存至场景里面
     const sceneIndex = panoramaStore.getSceneIndex;
+    console.log('当前场景下标', sceneIndex)
     const marker = currMarkerObj.value;
+    console.log(panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex])
     if (isAdd.value) {
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(marker);
     } else {
       //修改数据
-      const markerIndex = getMarkerIndexByElementId(marker.elementId);
+      const markerIndex = panoramaStore.getMarkerIndexByElementId(marker.elementId);
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers[markerIndex] = marker;
     }
 
