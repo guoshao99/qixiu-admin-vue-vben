@@ -1466,6 +1466,10 @@
 
   function handerHotMarkerUpdate(marker) {
     handerSelectMarker(marker);
+    //移动视图以面对特定标记。
+    markersPluginObj.value.gotoMarker(marker.elementId, '8rpm').then(() => {
+      // console.log(999)
+    });
   }
 
   function onEndDragMarker(event: DraggableEvent) {
