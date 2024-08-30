@@ -24,6 +24,7 @@ export class VAxios {
   private readonly options: CreateAxiosOptions;
 
   constructor(options: CreateAxiosOptions) {
+    options.timeout = 60 * 1000;
     this.options = options;
     this.axiosInstance = axios.create(options);
     this.setupInterceptors();
