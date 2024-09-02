@@ -300,7 +300,7 @@
                   style="position: absolute; inset: 0px"
                 >
                   <div class="absolute inset-0 viewer-container" id="krp">
-                    <div id="panoramaViewer" class="canvas-box" v-show="currentSceneImage"> </div>
+                    <div id="panoramaViewer" class="canvas-box" v-show="panoSceneData.length"> </div>
                   </div>
                   <!---字幕-->
                   <!-- <div class="absolute top-0 left-0 right-0">
@@ -702,7 +702,7 @@
               </div>
               <div
                 class="flex h-full items-center justify-center text-xl"
-                v-show="!currentSceneImage"
+                v-show="!panoSceneData.length"
               >
                 请选择或添加一个场景
               </div>
@@ -1321,9 +1321,9 @@
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
   import { Viewer, events } from '@photo-sphere-viewer/core';
+  import { EquirectangularTilesAdapter } from '@photo-sphere-viewer/equirectangular-tiles-adapter';
   import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
   import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
-  import { VirtualTourPlugin } from '@photo-sphere-viewer/virtual-tour-plugin';
   import '@photo-sphere-viewer/core/index.css';
   import '@photo-sphere-viewer/markers-plugin/index.css';
   import { hexToRGBA } from '/@/utils/color';
@@ -1415,7 +1415,6 @@
   const panoTwoGroupSelectIndex = ref(0);
   //底部-全景场景选中下标
   const panoSceneSelectIndex = ref(0);
-  const currentSceneImage = ref('');
   const deletedSceneIds = ref([]);
   const showSceneEffect = ref(false);
 
@@ -1486,8 +1485,6 @@
           groupId = data.vrPanoramaGroup[0].id;
         }
         panoSceneData.value = data.vrPanoramaScene.filter((item) => item.groupId == groupId);
-        currentSceneImage.value =
-          panoSceneData.value.length > 0 ? panoSceneData.value[0].sceneImage : null;
 
         panoramaStore.setScene(panoSceneData.value.length > 0 ? panoSceneData.value[0] : null);
       }
@@ -1594,16 +1591,13 @@
     panoSceneSelectIndex.value = 0;
     //处理全景业务
     if (panoSceneData.value.length > 0) {
-      currentSceneImage.value = panoSceneData.value[0].sceneImage;
       panoramaStore.setScene(panoSceneData.value[0]);
     } else {
-      currentSceneImage.value = '';
       panoramaStore.setScene(null);
     }
     handerSwitchReset();
 
-    viewerDestroy();
-    initPanoramaViewer();
+    restViewer();
   }
   //底部-分组svg点击事件
   function handleGroupSvgClick(item, index) {
@@ -1780,6 +1774,7 @@
    */
   async function handleSelectMateriaSuccess(rowsData) {
     let groupId = getSelectGroupId();
+    console.log(rowsData)
     //thumbnail,directUrl ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
     let sceneLength = panoSceneData.value.length == 0;
@@ -1792,9 +1787,14 @@
         audioLoopPlay: true,
         groupId: groupId,
         sceneCover: rec.thumbnail,
-        sceneImage: rec.directUrl,
+        sceneImage: rec.previewUrl,
         sceneName: rec.originalFilename,
         markers: [],
+        objectId: rec.objectId,
+        width: rec.width,
+        height: rec.height,
+        rows: rec.rows,
+        cols: rec.cols,
       });
     });
 
@@ -1803,7 +1803,6 @@
 
     if (sceneLength) {
       //只有一条数据时重新初始化x
-      currentSceneImage.value = panoSceneData.value[0].sceneImage;
       panoramaStore.setScene(panoSceneData.value[0]);
       handerSwitchReset();
       restViewer();
@@ -1848,7 +1847,6 @@
         if (currSceneId == item.id) {
           panoSceneSelectIndex.value = 0;
           let firstSceneObj = panoSceneData.value.length > 0 ? panoSceneData.value[0] : null;
-          currentSceneImage.value = firstSceneObj?.sceneImage;
           restViewer();
         } else {
           if (delSceneDataIndex < currIndex) {
@@ -1881,7 +1879,6 @@
     let groupId = getSelectGroupId();
     panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
     let sceneObj = panoSceneData.value[panoSceneSelectIndex.value];
-    currentSceneImage.value = sceneObj?.sceneImage;
     restViewer();
   }
 
@@ -1911,7 +1908,6 @@
     //判断当前场景是否选中的情况，选择则更新场景
     let updateSceneObj = panoSceneData.value[panoSceneSelectIndex.value];
     if (updateSceneObj.id == callbackData.id) {
-      currentSceneImage.value = updateSceneObj.sceneImage;
       restViewer();
     }
   }
@@ -1919,11 +1915,9 @@
   //底部-场景图点击事件
   function handleSceneClick(item, index) {
     panoSceneSelectIndex.value = index;
-    currentSceneImage.value = item.sceneImage;
     panoramaStore.setScene(item);
     handerSwitchReset();
-    viewerDestroy();
-    initPanoramaViewer();
+    restViewer();
   }
 
   //拖动元素开始  begin
@@ -2034,9 +2028,36 @@
 
   // 全景图展示 begin
   function initPanoramaViewer() {
+    console.log('初始化viewer')
+    let sceneInfo = null;
+    if (panoSceneData.value.length > 0) {
+      sceneInfo = panoSceneData.value[panoSceneSelectIndex.value];
+    }
+
+    if (!sceneInfo) {
+      // createMessage.error('获取场景信息失败');
+      return;
+    }
+    const lastSlashIndex = sceneInfo.sceneImage.lastIndexOf('/');
+    const panoCutBase = sceneInfo.sceneImage.slice(0, lastSlashIndex);
+    console.log('初始化viewer', sceneInfo)
     viewer = new Viewer({
       container: document.querySelector('#panoramaViewer'),
-      panorama: currentSceneImage.value,
+      adapter: [
+        EquirectangularTilesAdapter,
+        {
+          baseBlur: true,
+          interpolateBackground: true,
+      }],
+      panorama: {
+        width: sceneInfo.width,
+        cols: sceneInfo.cols,
+        rows: sceneInfo.rows,
+        baseUrl: sceneInfo.previewUrl,
+        tileUrl: (col, row) => {
+          return `${panoCutBase}/piece_${row}_${col}.jpg`;
+        },
+      },
       //panorama: getImageUrl('test_scene.jpg'),
       // panorama:
       //   'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
@@ -2199,22 +2220,24 @@
    * 初始化场景热点标记
    */
   function initSceneHotMarker() {
-    if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-      let currSceneMarkers = panoramaStore.getMarkersBySceneId;
-      let mks = [];
-      currSceneMarkers.forEach((item) => {
-        let mk = setMarker(item);
-        dragMarker(item.elementId);
-        mks.push(mk);
-      });
-      markersPlugin.value.setMarkers(mks);
-      markersPlugin.value.showAllTooltips();
-      console.log('初始化场景热点标记');
-    } else {
-      //不在热点标记菜单的情况下隐藏全部热点
-      markersPlugin.value.getMarkers().forEach((item) => {
-        markersPlugin.value.hideMarker(item.config.id);
-      });
+    if (markersPlugin.value) {
+      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
+        let currSceneMarkers = panoramaStore.getMarkersBySceneId;
+        let mks = [];
+        currSceneMarkers.forEach((item) => {
+          let mk = setMarker(item);
+          dragMarker(item.elementId);
+          mks.push(mk);
+        });
+        markersPlugin.value.setMarkers(mks);
+        markersPlugin.value.showAllTooltips();
+        console.log('初始化场景热点标记');
+      } else {
+        //不在热点标记菜单的情况下隐藏全部热点
+        markersPlugin.value.getMarkers().forEach((item) => {
+          markersPlugin.value.hideMarker(item.config.id);
+        });
+      }
     }
   }
 
@@ -2308,6 +2331,7 @@
   }
   function viewerDestroy() {
     if (viewer) {
+      console.log('销毁全景viewer')
       viewer.destroy();
     }
   }
@@ -2334,7 +2358,6 @@
 
     childrenGroups.value = [];
     panoSceneData.value = [];
-    currentSceneImage.value = '';
     panoFunMenuSelType.value = MenuEnum.GLOBAL_SETTING;
 
     closeModal();
