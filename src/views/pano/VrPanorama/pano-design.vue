@@ -2038,9 +2038,11 @@
       // createMessage.error('获取场景信息失败');
       return;
     }
+    //获取图片的前缀和名称
     const lastSlashIndex = sceneInfo.sceneImage.lastIndexOf('/');
     const panoCutBase = sceneInfo.sceneImage.slice(0, lastSlashIndex);
-    console.log('初始化viewer', sceneInfo)
+    const panoBaseImage = sceneInfo.sceneImage.slice(lastSlashIndex, sceneInfo.sceneImage.length);
+
     viewer = new Viewer({
       container: document.querySelector('#panoramaViewer'),
       adapter: [
@@ -2053,7 +2055,7 @@
         width: sceneInfo.width,
         cols: sceneInfo.cols,
         rows: sceneInfo.rows,
-        baseUrl: sceneInfo.previewUrl,
+        baseUrl: `${panoCutBase}${panoBaseImage}`,
         tileUrl: (col, row) => {
           return `${panoCutBase}/piece_${row}_${col}.jpg`;
         },
