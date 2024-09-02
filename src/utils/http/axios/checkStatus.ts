@@ -39,7 +39,7 @@ export function checkStatus(
         userStore.setSessionTimeout(true);
       } else {
         // 被动登出，带redirect地址
-        userStore.logout(false);
+        userStore.logout(true);
       }
       break;
     // 404请求不存在
