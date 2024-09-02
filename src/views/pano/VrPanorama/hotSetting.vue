@@ -1393,10 +1393,17 @@
       markersPluginObj.value.updateMarker(mk);
     }
     if (!currMarker.showTitle) {
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
       markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
     } else {
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
       markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
     }
+    // if (!currMarker.showTitle) {
+    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    // } else {
+    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    // }
     if (operateObj.saveToScene) {
       const sceneIndex = panoramaStore.getSceneIndex;
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(currMarker);
