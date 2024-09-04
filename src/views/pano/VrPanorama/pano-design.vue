@@ -1841,7 +1841,6 @@
         //当前场景是否选中的情况
         if (currSceneId == item.id) {
           panoSceneSelectIndex.value = 0;
-          let firstSceneObj = panoSceneData.value.length > 0 ? panoSceneData.value[0] : null;
           restViewer();
         } else {
           if (delSceneDataIndex < currIndex) {
@@ -1873,7 +1872,6 @@
     );
     let groupId = getSelectGroupId();
     panoSceneData.value = scenes.filter((item) => item.groupId == groupId);
-    let sceneObj = panoSceneData.value[panoSceneSelectIndex.value];
     restViewer();
   }
 
@@ -1934,10 +1932,17 @@
         //排序
         if (draggedIndex.value !== index) {
           const source = panoSceneData.value[draggedIndex.value];
+          const sourceTo = panoSceneData.value[index];
           panoSceneData.value.splice(draggedIndex.value, 1);
           panoSceneData.value.splice(index, 0, source);
           panoSceneSelectIndex.value =
             panoSceneSelectIndex.value == draggedIndex.value ? index : panoSceneSelectIndex.value;
+          //修改源对象
+          const draSceneIndex = panoData.vrPanoramaScene.findIndex((item) => item.id == source.id);
+          const draToSceneIndex = panoData.vrPanoramaScene.findIndex((item) => item.id == sourceTo.id);
+          const draToScene = panoData.vrPanoramaScene[draSceneIndex];
+          panoData.vrPanoramaScene.splice(draSceneIndex, 1);
+          panoData.vrPanoramaScene.splice(draToSceneIndex, 0, draToScene);
         }
         return;
       }
@@ -2042,6 +2047,7 @@
   let panoValues = { ...animatedValues };
 
   function intro(pitch, yaw) {
+    isInitPano = false;
     new utils.Animation({
       properties: {
         ...panoValues,
@@ -2059,7 +2065,6 @@
         viewer.zoom(properties.zoom);
       },
     }).then(() => {
-      isInitPano = false;
       panoValues = defaultPanoValues;
     });
   }
@@ -2074,6 +2079,7 @@
 
     if (!sceneInfo) {
       // createMessage.error('获取场景信息失败');
+      viewer = null;
       return;
     }
     //获取图片的前缀和名称
@@ -2118,33 +2124,10 @@
         webglError: '您的浏览器似乎不支持WebGL',
       },
       plugins: [
-        // [
-        //   AutorotatePlugin,
-        //   {
-        //     autostartDelay: 2000,
-        //     autorotatePitch: '1deg',
-        //     autorotateSpeed: '0.5rpm',
-        //   },
-        // ],
         [
           MarkersPlugin,
           {
-            markers: [
-              // {
-              //   id: 'text',
-              //   position: { yaw: 0, pitch: 0 },
-              //   // html: document.getElementById('lorem-content').innerHTML,
-              //   videoLayer: 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66bacb1cf7af858ffc45d2d5.mp4',
-              //   anchor: 'center center',
-              //   size: { width: 400, height: 400 },
-              //   style: {
-              //   },
-              //   tooltip: {
-              //     content: 'An HTML marker',
-              //     position: 'top center',
-              //   },
-              // },
-            ],
+            markers: [],
           },
         ],
       ],
@@ -2171,11 +2154,9 @@
     viewer.addEventListener(
       'ready',
       () => {
-        setTimeout(() => {
-          if (isInitPano) {
-            intro(animatedValues.pitch.end, animatedValues.pitch.end);
-          }
-        }, 1000);
+        if (isInitPano) {
+          intro(panoValues.pitch.end, panoValues.pitch.end);
+        }
         let position = viewer.getPosition();
         currViewerPosition.yaw = position.yaw;
         currViewerPosition.pitch = position.pitch;
@@ -2380,8 +2361,8 @@
   }
   function viewerDestroy() {
     if (viewer) {
-      console.log('销毁全景viewer');
-      viewer.destroy();
+      console.log('销毁全景viewer', viewer);
+      viewer?.destroy();
     }
   }
   /**
