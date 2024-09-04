@@ -300,7 +300,8 @@
                   style="position: absolute; inset: 0px"
                 >
                   <div class="absolute inset-0 viewer-container" id="krp">
-                    <div id="panoramaViewer" class="canvas-box" v-show="panoSceneData.length"> </div>
+                    <div id="panoramaViewer" class="canvas-box" v-show="panoSceneData.length">
+                    </div>
                   </div>
                   <!---字幕-->
                   <!-- <div class="absolute top-0 left-0 right-0">
@@ -753,10 +754,7 @@
                             class="ml-5 flex h-30 max-w-[125px] cursor-pointer items-center rounded-t px-10 hover:bg-black-#34 focus:outline-none"
                           >
                             <div class="truncate">{{ item.groupName }}</div>
-                            <div
-                              class="ml-5 flex-shrink-0"
-                              data-toggle="true"
-                            >
+                            <div class="ml-5 flex-shrink-0" data-toggle="true">
                               <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                 <template #content>
                                   <div>
@@ -917,10 +915,7 @@
                               class="ml-20 flex max-w-125px cursor-pointer items-center"
                             >
                               <div class="truncate">{{ item.groupName }}</div>
-                              <div
-                                class="ml-5 flex-shrink-0"
-                                data-toggle="true"
-                              >
+                              <div class="ml-5 flex-shrink-0" data-toggle="true">
                                 <Popover trigger="click" :overlayStyle="popoverOverlayStyle">
                                   <template #content>
                                     <div>
@@ -1320,7 +1315,7 @@
   import { getOneByTypeVrDefaultLogoApi } from '@/api/pano/VrDefaultLogoApi';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { useMessage } from '@/hooks/web/useMessage';
-  import { Viewer, events } from '@photo-sphere-viewer/core';
+  import { Viewer, events, utils } from '@photo-sphere-viewer/core';
   import { EquirectangularTilesAdapter } from '@photo-sphere-viewer/equirectangular-tiles-adapter';
   import { AutorotatePlugin } from '@photo-sphere-viewer/autorotate-plugin';
   import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
@@ -1774,7 +1769,7 @@
    */
   async function handleSelectMateriaSuccess(rowsData) {
     let groupId = getSelectGroupId();
-    console.log(rowsData)
+    console.log(rowsData);
     //thumbnail,directUrl ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
     let sceneLength = panoSceneData.value.length == 0;
@@ -2026,9 +2021,52 @@
     });
   }
 
+  // 全景图相关
+  let isInitPano = true;
+  let animatedValues = {
+    pitch: { start: -Math.PI / 2, end: 0 },
+    yaw: { start: Math.PI / 2, end: 0 },
+    zoom: { start: 0, end: 50 },
+    maxFov: { start: 90, end: 90 },
+    fisheye: { start: 2, end: 0 },
+  };
+
+  const defaultPanoValues = {
+    pitch: { start: 0, end: 0 },
+    yaw: { start: 0, end: 0 },
+    zoom: { start: 50, end: 50 },
+    maxFov: { start: 90, end: 90 },
+    fisheye: { start: 1, end: 0 },
+  };
+
+  let panoValues = { ...animatedValues };
+
+  function intro(pitch, yaw) {
+    new utils.Animation({
+      properties: {
+        ...panoValues,
+        pitch: { start: panoValues.pitch.start, end: pitch },
+        yaw: { start: panoValues.yaw.start, end: yaw },
+      },
+      duration: 2000,
+      easing: 'inOutQuad',
+      onTick: (properties) => {
+        viewer.setOptions({
+          fisheye: properties.fisheye,
+          maxFov: properties.maxFov,
+        });
+        viewer.rotate({ yaw: properties.yaw, pitch: properties.pitch });
+        viewer.zoom(properties.zoom);
+      },
+    }).then(() => {
+      isInitPano = false;
+      panoValues = defaultPanoValues;
+    });
+  }
+
   // 全景图展示 begin
   function initPanoramaViewer() {
-    console.log('初始化viewer')
+    console.log('初始化viewer');
     let sceneInfo = null;
     if (panoSceneData.value.length > 0) {
       sceneInfo = panoSceneData.value[panoSceneSelectIndex.value];
@@ -2050,7 +2088,8 @@
         {
           baseBlur: true,
           interpolateBackground: true,
-      }],
+        },
+      ],
       panorama: {
         width: sceneInfo.width,
         cols: sceneInfo.cols,
@@ -2064,12 +2103,15 @@
       // panorama:
       //   'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
       caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
-      minFov: 30,
-      maxFov: 90,
+      defaultPitch: panoValues.pitch.start,
+      defaultYaw: panoValues.yaw.start,
+      defaultZoomLvl: panoValues.zoom.start,
+      maxFov: panoValues.maxFov.start,
+      fisheye: panoValues.fisheye.start,
       touchmoveTwoFingers: false,
       mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
       navbar: false,
-      loadingImg: staticLogo,
+      // loadingImg: staticLogo,
       loadingTxt: '加载中...',
       lang: {
         loadError: '无法加载全景图',
@@ -2129,6 +2171,11 @@
     viewer.addEventListener(
       'ready',
       () => {
+        setTimeout(() => {
+          if (isInitPano) {
+            intro(animatedValues.pitch.end, animatedValues.pitch.end);
+          }
+        }, 1000);
         let position = viewer.getPosition();
         currViewerPosition.yaw = position.yaw;
         currViewerPosition.pitch = position.pitch;
@@ -2139,11 +2186,11 @@
       { once: true },
     );
 
-    viewer.container.addEventListener('mousedown', function(event) {
+    viewer.container.addEventListener('mousedown', function (event) {
       viewer.config.mousemove = true;
     });
 
-    viewer.container.addEventListener('mouseup', function(event) {
+    viewer.container.addEventListener('mouseup', function (event) {
       viewer.config.mousemove = false;
     });
 
@@ -2282,7 +2329,7 @@
         },
         drag: function (event, ui) {
           event.stopPropagation();
-        // 阻止全景图的默认拖拽行为
+          // 阻止全景图的默认拖拽行为
           const { clientX, clientY } = event.originalEvent;
           const boundingRect = viewer.container.getBoundingClientRect();
 
@@ -2333,7 +2380,7 @@
   }
   function viewerDestroy() {
     if (viewer) {
-      console.log('销毁全景viewer')
+      console.log('销毁全景viewer');
       viewer.destroy();
     }
   }
@@ -2361,6 +2408,9 @@
     childrenGroups.value = [];
     panoSceneData.value = [];
     panoFunMenuSelType.value = MenuEnum.GLOBAL_SETTING;
+
+    isInitPano = true;
+    panoValues = { ...animatedValues };
 
     closeModal();
     emit('success');
