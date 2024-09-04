@@ -17,12 +17,12 @@
       >
         <div class="modalParts__StyledModal-bBZoSv hlREkb">
           <div class="modalParts__Header-dzwDaY DrQED p-10">
-            <div class="flex w-full items-center">
+            <!-- <div class="flex w-full items-center">
               <div class="Title-fiRxjo kysLRI text-xl font-medium">场景名称</div>
               <div class="relative flex items-center ml-10 h-30 w-150"
                 ><input
                   class="w-full h-full pl-10 rounded border focus:outline-none bg-white text-black pr-10"
-                  placeholder="请输入关键字"
+                  placeholder="请输入场景名称"
                 />
                 <div class="absolute right-0 flex items-center"></div>
               </div>
@@ -31,7 +31,7 @@
               >
                 搜索
               </button>
-            </div>
+            </div> -->
           </div>
           <div class="modalParts__Content-jilZIC gCyZNG-p">
             <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
@@ -163,7 +163,7 @@
   </BasicModal>
 </template>
 <script lang="ts" setup>
-  import { ref, h, reactive } from 'vue';
+  import { ref, h, reactive, defineProps } from 'vue';
   import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import { useMessage } from '@/hooks/web/useMessage';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
@@ -172,6 +172,14 @@
   const { createMessage } = useMessage();
 
   const emit = defineEmits(['success', 'register']);
+
+  const props = defineProps({
+    record: {
+      type: Array,
+      default: null,
+    },
+  });
+
   //表格默认多选，可传入rowType = radio 修改为单选
   const multiple = ref(true);
   const rowsData = ref([]);
@@ -181,8 +189,17 @@
 
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
-    console.log(panoramaData.value.vrPanoramaGroup);
     multiple.value = data.data.multiple ? true : false;
+    rowsData.value = [];
+    if (props.record?.length > 0) {
+      props.record.forEach((r) => {
+        panoramaData.value.vrPanoramaScene.forEach(s => {
+          if (r == s.id) {
+            rowsData.value.push(s);
+          }
+        });
+      });
+    }
   });
 
   function getByGroupScenes(groupId) {
@@ -194,16 +211,18 @@
    * @param scene 当前场景
    */
   function handlerChooseScene(scene) {
-    console.log(9999)
     if (!multiple.value) {
-      rowsData.value[0] = scene;
+      if (isInChoose(scene)) {
+        const index = findSceneIndex(scene);
+        rowsData.value.splice(index, 1);
+      } else {
+        rowsData.value[0] = scene;
+      }
       return;
     }
 
     if (rowsData.value.length > 0) {
-      const index = rowsData.value.findIndex((obj) => {
-        return obj.id === scene.id;
-      });
+      const index = findSceneIndex(scene);
       if (index !== -1) {
         rowsData.value.splice(index, 1);
       }
@@ -219,6 +238,13 @@
       return obj.id === scene.id;
     });
     return isSceneInRowsData;
+  }
+
+  function findSceneIndex(scene) {
+    const index = rowsData.value.findIndex((obj) => {
+      return obj.id === scene.id;
+    });
+    return index;
   }
 
   /**

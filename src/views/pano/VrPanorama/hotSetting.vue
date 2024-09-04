@@ -1116,7 +1116,7 @@
     <!--素材库组件-->
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
     <!--全景列表-->
-    <PanoList @register="registerPanoListIndex" @success="handleSelectPanoListSuccess" />
+    <PanoList @register="registerPanoListIndex" :record="sceneRecord" @success="handleSelectPanoListSuccess" />
     <!---对话框 Modal-->
     <modalContextHolder />
   </div>
@@ -1291,6 +1291,7 @@
   const rightFormInfoSwitchStatus = ref(false);
   const iconSettingShow = ref(false);
   const chooseScene = ref({});
+  const sceneRecord = ref([]);
 
   const linkLength = ref(0);
   //后端提供的ID列表，每次请求都会是新的ID
@@ -1696,11 +1697,15 @@
    * 打开全景选择
    */
   function handleModalPanoList() {
+    sceneRecord.value = [];
     openModalPanoListIndex(true, {
       data: {
         multiple: false,
       },
     });
+    if (currMarkerObj.value.jumpSceneId) {
+      sceneRecord.value[0] = currMarkerObj.value.jumpSceneId;
+    }
   }
 
   /**
