@@ -105,6 +105,24 @@ export function rightFormInfoOpenOrFold() {
   downSvgElement.classList.toggle('hidden');
 }
 
+//右侧-相关信息 表单上下箭头点击,需要优化
+export function hideOrShowForm() {
+  const eDdtcxElements = document.querySelectorAll('.mb-10');
+
+  eDdtcxElements.forEach((element) => {
+    const mt20Elements = element.querySelectorAll('.mt-20');
+    mt20Elements.forEach((mt20Element) => {
+      mt20Element.classList.toggle('hidden');
+    });
+  });
+
+  const topSvgElement = document.querySelector('.IconOff-gOYnoh');
+  topSvgElement.classList.toggle('hidden');
+
+  const downSvgElement = document.querySelector('.IconOn-hohULD');
+  downSvgElement.classList.toggle('hidden');
+}
+
 /**
  * 右侧-相关信息展开收缩事件, 通过点击事件查找上级 .p-15然后在查找所有的.mt-20
  * @param event

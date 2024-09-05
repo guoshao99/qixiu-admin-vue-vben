@@ -100,149 +100,6 @@
                     </a>
                   </div>
                 </Tooltip>
-                <!-- <div class="mb-5">
-                  <a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 bg-blue text-white"
-                    ><img
-                      :src="getImageUrl('global.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">全局</div>
-                  </a>
-                </div>
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('shijiao.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">视角</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('redian.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">热点</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('tuceng.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">图层</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('yinyue.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">音乐</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('daolan.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">导览</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('texiao.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">特效</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('zhezhao.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">遮罩</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('shapan.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">沙盘</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('zimu.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">字幕</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('biaochi.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">标尺</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('duibi.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">对比</div>
-                  </a></div
-                >
-                <div class="mb-5"
-                  ><a
-                    class="relative flex w-40 flex-col items-center justify-center rounded py-5 text-black-gray hover:bg-black-border"
-                    ><img
-                      :src="getImageUrl('zhibeizheng.png')"
-                      alt=""
-                      class="Toolbar__Img-elPZQG hVqGve"
-                    />
-                    <div class="text-sm">指北针</div>
-                  </a></div
-                > -->
               </div>
               <div
                 style="
@@ -303,10 +160,14 @@
                     <div id="panoramaViewer" class="canvas-box" v-show="panoSceneData.length">
                     </div>
                   </div>
-                  <!---字幕-->
+                  <!---字幕设置-->
                   <div
                     class="absolute top-0 left-0 right-0"
-                    v-if="panoSceneData[panoSceneSelectIndex]?.captions">
+                    v-if="
+                      panoFunMenuSelType == MenuEnum.NOTICE_SETTING &&
+                      panoSceneData[panoSceneSelectIndex]?.showCaptions
+                    "
+                  >
                     <div class="height: 30px; overflow: hidden;">
                       <div
                         class="pointer-events: auto; transform: translateY(0px); transition: transform 0.3s linear 0s;"
@@ -1233,6 +1094,9 @@
               panoSceneData.length > 0
             "
           />
+          <Subtitles
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.NOTICE_SETTING"
+          />
         </div>
       </div>
     </div>
@@ -1306,6 +1170,7 @@
   import VrUpdatePanoinfo from './module/update-panoinfo.vue';
   import GlobalSettings from './module/globalSettings.vue';
   import HotSetting from './module/hotSetting.vue';
+  import Subtitles from './module/subtitles.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
@@ -2035,7 +1900,7 @@
     pitch: { start: -Math.PI / 2, end: 0 },
     yaw: { start: Math.PI / 2, end: 0 },
     zoom: { start: 0, end: 50 },
-    maxFov: { start: 120, end: 90 },
+    maxFov: { start: 130, end: 90 },
     fisheye: { start: 2, end: 0 },
   };
 
