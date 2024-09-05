@@ -304,7 +304,9 @@
                     </div>
                   </div>
                   <!---字幕-->
-                  <!-- <div class="absolute top-0 left-0 right-0">
+                  <div
+                    class="absolute top-0 left-0 right-0"
+                    v-if="panoSceneData[panoSceneSelectIndex].captions">
                     <div class="height: 30px; overflow: hidden;">
                       <div
                         class="pointer-events: auto; transform: translateY(0px); transition: transform 0.3s linear 0s;"
@@ -319,12 +321,12 @@
                           "
                         >
                           <a class="pano-notice-bar-content">
-                            字幕字幕字幕字幕字幕字幕字幕字幕字幕字幕字幕字幕
+                            {{ panoSceneData[panoSceneSelectIndex].captions}}
                           </a>
                         </div>
                       </div>
                     </div>
-                  </div> -->
+                  </div>
                   <div class="absolute flex left-10 bottom-0">
                     <div
                       @click.stop="handleSceneChoice"
@@ -1786,6 +1788,7 @@
         sceneName: rec.originalFilename,
         markers: [],
         objectId: rec.objectId,
+        captions: null,
         width: rec.width,
         height: rec.height,
         rows: rec.rows,
@@ -1900,9 +1903,9 @@
     panoSceneData.value[showIndex] = callbackData;
     //判断当前场景是否选中的情况，选择则更新场景
     let updateSceneObj = panoSceneData.value[panoSceneSelectIndex.value];
-    if (updateSceneObj.id == callbackData.id) {
-      restViewer();
-    }
+    // if (updateSceneObj.id == callbackData.id) {
+    //   restViewer();
+    // }
   }
 
   //底部-场景图点击事件
