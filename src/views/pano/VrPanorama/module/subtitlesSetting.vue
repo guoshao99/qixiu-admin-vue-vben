@@ -114,9 +114,8 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick, h, reactive, watch } from 'vue';
-  import { Modal, Switch } from 'ant-design-vue';
-  import { useMessage } from '@/hooks/web/useMessage';
+  import { ref, nextTick } from 'vue';
+  import { Switch } from 'ant-design-vue';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
   import {
@@ -127,12 +126,8 @@
     hideOrShowForm,
   } from '../minix/common';
 
-  const { createMessage } = useMessage();
-  const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
   const { scene } = storeToRefs(panoramaStore);
-
-  const emit = defineEmits(['success']);
 
   nextTick(() => {
     redSceneGroupSvgEvent();
@@ -142,5 +137,4 @@
 </script>
 <style scoped>
   @import '../css/pano-design.scss';
-  @import '../css/hotSetting.scss';
 </style>

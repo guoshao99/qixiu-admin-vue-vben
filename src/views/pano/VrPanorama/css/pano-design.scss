@@ -6593,7 +6593,18 @@ img, video {
 .pano-notice-bar-content {
     color: #fff;
     text-decoration: none;
-    white-space: nowrap
+    white-space: nowrap;
+    overflow: hidden;
+    animation: zimuLeft 10s linear infinite;
+}
+
+@keyframes zimuLeft {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
 }
 
 .css-1r5ng6f {
@@ -6710,4 +6721,8 @@ canvas {
 
 .pb-20 {
     padding: 20px;
+}
+
+.switch-blue {
+    background: #0960bd;
 }

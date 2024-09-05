@@ -1094,8 +1094,11 @@
               panoSceneData.length > 0
             "
           />
-          <Subtitles
+          <SubtitlesSetting
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.NOTICE_SETTING"
+          />
+          <BgmSetting
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.MUSIC_SETTING"
           />
         </div>
       </div>
@@ -1170,7 +1173,8 @@
   import VrUpdatePanoinfo from './module/update-panoinfo.vue';
   import GlobalSettings from './module/globalSettings.vue';
   import HotSetting from './module/hotSetting.vue';
-  import Subtitles from './module/subtitles.vue';
+  import SubtitlesSetting from './module/subtitlesSetting.vue';
+  import BgmSetting from './module/bgmSetting.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';

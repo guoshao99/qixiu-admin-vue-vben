@@ -68,7 +68,7 @@
               btnTitle="上传文件"
               :accept="fileAccept"
               :api="uploadApi"
-              :maxSize="60"
+              :maxSize="maxSize"
               :uploadParams="uploadParams"
               @success="uploadSuccess"
             />
@@ -134,12 +134,16 @@
   } from '@/api/oss/OssFileCategoryApi';
   import { fileListOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
+  import { FileClassified } from '@/enums/panoramaEnum';
 
   const { createMessage } = useMessage();
   //文件格式
   const fileAccept = ref(['jpg', 'jpeg', 'png', 'gif', 'mp3', 'mp4', 'doc', 'pdf']);
+
+  const maxSize = ref(40);
+
   //获取本地图片
-  function getImageUrl(url) {
+  function getImageUrl(url: string) {
     if (url.startsWith('http') || url.startsWith('https')) {
       return url;
     }
@@ -190,24 +194,54 @@
   });
 
   //数据初始化
-  const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
-    console.log('子组件打印从父组件传递过来的值');
-    console.log(data.data);
+  const [register, { closeModal, setModalProps }] = useModalInner(
+    async (data: {
+      data: {
+        rowSelectType: string;
+        queryClassified: string | null;
+        categoryType: string;
+        maxSize: number;
+      };
+    }) => {
+      console.log(data.data);
 
-    if (data.data.rowSelectType == 'radio') {
-      rowSelection.type = 'radio';
-    }
-    //文件搜索参数
-    tableSearchInfo.value.classified = data.data.queryClassified;
-    queryClassified.value = data.data.queryClassified;
-    //文件分类搜索参数
-    categoryType.value = data.data.categoryType || categoryType.value;
-    uploadParams.classified = data.data.queryClassified;
-    categoryIndex.value = categoryType.value == 'USER' ? -1 : 0;
-    // 主键ID
-    await initData();
-    updateFileAccept();
-  });
+      if (data.data.rowSelectType == 'radio') {
+        rowSelection.type = 'radio';
+      }
+      //文件搜索参数
+      tableSearchInfo.value.classified = data.data.queryClassified;
+      queryClassified.value = data.data.queryClassified;
+      //文件分类搜索参数
+      categoryType.value = data.data.categoryType || categoryType.value;
+      uploadParams.classified = data.data.queryClassified;
+      categoryIndex.value = categoryType.value == 'USER' ? -1 : 0;
+      if (data.data.maxSize) {
+        maxSize.value = data.data.maxSize;
+      } else {
+        switch (data.data.queryClassified) {
+          case FileClassified.IMAGE:
+            maxSize.value = 2;
+            return;
+          case FileClassified.PANORAMA:
+            maxSize.value = 30;
+            return;
+          case FileClassified.AUDIO:
+            maxSize.value = 10;
+            return;
+          case FileClassified.VIDEO:
+            maxSize.value = 30;
+            return;
+          default:
+            maxSize.value = 5;
+            return;
+        }
+      }
+
+      // 主键ID
+      await initData();
+      updateFileAccept();
+    },
+  );
 
   //初始化数据
   async function initData() {
@@ -256,7 +290,7 @@
   /**
    * 文件分类点击事件
    */
-  function handleCategoryClick(index) {
+  function handleCategoryClick(index: number) {
     categoryIndex.value = index;
     if (index > -1) {
       let categoryId = ossFileCategorys.value[index].id;
