@@ -241,6 +241,6 @@
   }
 </script>
 <style scoped>
-  @import './css/share.scss';
-  @import './css/pano-design.scss';
+  @import '../css/share.scss';
+  @import '../css/pano-design.scss';
 </style>

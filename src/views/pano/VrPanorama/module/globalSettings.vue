@@ -2673,7 +2673,7 @@
     rightOpenOrShrink,
     checkedChildren,
     unCheckedChildren
-  } from './minix/common';
+  } from '../minix/common';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -3089,6 +3089,6 @@
   }
 </script>
 <style scoped>
-  @import './css/pano-design.scss';
-  @import './css/globalSetting.scss';
+  @import '../css/pano-design.scss';
+  @import '../css/globalSetting.scss';
 </style>

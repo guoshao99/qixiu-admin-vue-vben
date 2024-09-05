@@ -1134,7 +1134,7 @@
     defineExpose,
   } from 'vue';
   import MaterialIndex from '@/views/material/index.vue';
-  import PanoList from './module/panoList.vue';
+  import PanoList from './panoList.vue';
   import { useModal } from '/@/components/Modal';
   import { Sketch } from '/@/components/ColorPicker';
   import { rgbToHex, hexToRGBA } from '/@/utils/color';
@@ -1183,8 +1183,8 @@
     checkedChildren,
     unCheckedChildren,
     hotMarkerTypes,
-  } from './minix/common';
-  import { setMarker } from './minix/hotMarker';
+  } from '../minix/common';
+  import { setMarker } from '../minix/hotMarker';
   import { WangEditor } from '@/components/Editor';
   import { VueDraggable } from 'vue-draggable-plus';
 
@@ -1987,6 +1987,6 @@
   }
 </script>
 <style scoped>
-  @import './css/pano-design.scss';
-  @import './css/hotSetting.scss';
+  @import '../css/pano-design.scss';
+  @import '../css/hotSetting.scss';
 </style>

@@ -57,7 +57,7 @@
           v-model:value="sceneInfoData.captions"
           :maxlength="1000"
           show-count
-          :rows="6"
+          :rows="5"
           placeholder="请输入字幕"
         />
       </FormItem>

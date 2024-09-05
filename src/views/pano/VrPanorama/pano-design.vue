@@ -306,7 +306,7 @@
                   <!---字幕-->
                   <div
                     class="absolute top-0 left-0 right-0"
-                    v-if="panoSceneData[panoSceneSelectIndex].captions">
+                    v-if="panoSceneData[panoSceneSelectIndex]?.captions">
                     <div class="height: 30px; overflow: hidden;">
                       <div
                         class="pointer-events: auto; transform: translateY(0px); transition: transform 0.3s linear 0s;"
@@ -1303,11 +1303,11 @@
   import { BasicModal, useModalInner, useModal } from '/@/components/Modal';
   import { Tooltip, Select, Modal, Input, Popover, Image } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
-  import VrUpdatePanoinfo from './update-panoinfo.vue';
-  import GlobalSettings from './globalSettings.vue';
-  import HotSetting from './hotSetting.vue';
+  import VrUpdatePanoinfo from './module/update-panoinfo.vue';
+  import GlobalSettings from './module/globalSettings.vue';
+  import HotSetting from './module/hotSetting.vue';
   import MaterialIndex from '@/views/material/index.vue';
-  import SharePage from './sharePage.vue';
+  import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
   import {
     retrieveVrPanoramaInfoApi,
@@ -2035,7 +2035,7 @@
     pitch: { start: -Math.PI / 2, end: 0 },
     yaw: { start: Math.PI / 2, end: 0 },
     zoom: { start: 0, end: 50 },
-    maxFov: { start: 90, end: 90 },
+    maxFov: { start: 120, end: 90 },
     fisheye: { start: 2, end: 0 },
   };
 
@@ -2456,17 +2456,6 @@
     if (saveBtnFlag.value) {
       return;
     }
-
-    //热点标记
-    // const markers = markersPlugin.value.getMarkers();
-    // if (markers.length > 0) {
-    //   let vrPanoramaMarker = [];
-    //   markers.forEach((item) => {
-    //     vrPanoramaMarker.push(item.config.data.mk);
-    //   });
-    //   let sceneIndex = panoramaStore.getSceneIndex;
-    //   panoramaData.value.vrPanoramaScene[sceneIndex].markers = vrPanoramaMarker;
-    // }
 
     saveBtnFlag.value = true;
     savePanoramaInfoApi(panoramaData.value)
