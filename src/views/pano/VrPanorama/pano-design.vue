@@ -1965,7 +1965,6 @@
         EquirectangularTilesAdapter,
         {
           baseBlur: true,
-          interpolateBackground: true,
         },
       ],
       panorama: {
