@@ -221,19 +221,19 @@
         switch (data.data.queryClassified) {
           case FileClassified.IMAGE:
             maxSize.value = 2;
-            return;
+            break;
           case FileClassified.PANORAMA:
             maxSize.value = 30;
-            return;
+            break;
           case FileClassified.AUDIO:
             maxSize.value = 10;
-            return;
+            break;
           case FileClassified.VIDEO:
             maxSize.value = 30;
-            return;
+            break;
           default:
             maxSize.value = 5;
-            return;
+            break;
         }
       }
 
