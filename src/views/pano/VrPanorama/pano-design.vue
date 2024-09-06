@@ -181,7 +181,7 @@
                             letter-spacing: 0px;
                           "
                         >
-                          <a class="pano-notice-bar-content">
+                          <a class="pano-notice-bar-content" :style="noticeTextStyle">
                             {{ panoSceneData[panoSceneSelectIndex].captions}}
                           </a>
                         </div>
@@ -1095,6 +1095,7 @@
             "
           />
           <SubtitlesSetting
+            @change="jisuanZimuSecond"
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.NOTICE_SETTING"
           />
           <BgmSetting
@@ -1276,6 +1277,7 @@
   });
   const childrenGroups = ref([]);
   const panoSceneData = ref([]);
+  const noticeTextStyle = ref(null);
   //底部-分组选中下标
   const panoFirstGroupSelectIndex = ref(0);
   const panoTwoGroupSelectIndex = ref(0);
@@ -2275,7 +2277,19 @@
     panoFunMenuSelIndex.value = index;
     panoFunMenuSelType.value = item.menuType;
     panoramaStore.setMenuType(item.menuType);
+    jisuanZimuSecond();
     initSceneHotMarker();
+  }
+
+  /**
+   * 计算顶部字幕滚动的秒数
+   */
+  function jisuanZimuSecond() {
+    if (panoSceneData.value[panoSceneSelectIndex.value]?.showCaptions) {
+      const captionsLength = panoSceneData.value[panoSceneSelectIndex.value]?.captions?.length;
+      const second = Math.max(30, 10 + captionsLength / 5);
+      noticeTextStyle.value = {'animation-duration': second + 's'};
+    }
   }
 
   /**

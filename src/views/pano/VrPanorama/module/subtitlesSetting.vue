@@ -109,12 +109,10 @@
         > -->
       </div></div
     >
-    <!---对话框 Modal-->
-    <modalContextHolder />
   </div>
 </template>
 <script lang="ts" setup>
-  import { ref, nextTick } from 'vue';
+  import { ref, nextTick, watch } from 'vue';
   import { Switch } from 'ant-design-vue';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
   import { storeToRefs } from 'pinia';
@@ -126,6 +124,8 @@
     hideOrShowForm,
   } from '../minix/common';
 
+  const emit = defineEmits(['change']);
+
   const panoramaStore = usePanoramaStoreWithOut();
   const { scene } = storeToRefs(panoramaStore);
 
@@ -134,6 +134,14 @@
   });
 
   const currScene = ref(scene);
+
+  watch(
+    currScene,
+    (newValue, oldValue) => {
+      emit('change');
+    },
+    { deep: true },
+  );
 </script>
 <style scoped>
   @import '../css/pano-design.scss';

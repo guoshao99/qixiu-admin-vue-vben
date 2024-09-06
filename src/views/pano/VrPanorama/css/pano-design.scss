@@ -6591,11 +6591,11 @@ img, video {
 }
 
 .pano-notice-bar-content {
-    color: #fff;
-    text-decoration: none;
-    white-space: nowrap;
-    // overflow: hidden;
-    animation: zimuLeft 10s linear infinite;
+    // color: #fff;
+    // text-decoration: none;
+    // white-space: nowrap;
+    // // overflow: hidden;
+    // animation: zimuLeft 10s linear infinite;
 }
 
 @keyframes zimuLeft {
@@ -6699,13 +6699,13 @@ canvas {
 
 .subtitles-text a {
     display: inline-block;
-    padding-left: 10%;
+    padding-left: 100%;
     animation: scrolling 30s linear infinite;
 }
 
 @keyframes scrolling {
     0% {
-      transform: translateX(100%);
+    transform: translateX(0);
     }
     100% {
       transform: translateX(-100%);
