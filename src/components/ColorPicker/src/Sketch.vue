@@ -98,7 +98,24 @@
     predefine: {
       type: Array,
       default() {
-        return [];
+        return [
+          '#FF0000',
+          '#00FF00',
+          '#0000FF',
+          '#FFFF00',
+          '#00FFFF',
+          '#FF00FF',
+          '#FFFFFF',
+          '#000000',
+          '#808080',
+          '#A52A2A',
+          '#FFA500',
+          '#FFC0CB',
+          '#FFD700',
+          '#C0C0C0',
+          '#000080',
+          '#006400',
+        ];
       },
     },
     alpha: {
@@ -137,7 +154,9 @@
 
   onMounted(() => {
     // console.log('parseColor(props.color)', parseColor(props.color));
-
+    if (!props.color) {
+      return;
+    }
     let { r, g, b, a } = parseColor(props.color);
     red.value = r;
     green.value = g;
