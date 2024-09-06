@@ -1906,7 +1906,7 @@
     pitch: { start: -Math.PI / 2, end: 0 },
     yaw: { start: Math.PI / 2, end: 0 },
     zoom: { start: 0, end: 50 },
-    maxFov: { start: 130, end: 90 },
+    maxFov: { start: 90, end: 90 },
     fisheye: { start: 2, end: 0 },
   };
 
@@ -1921,7 +1921,6 @@
   let panoValues = { ...animatedValues };
 
   function intro(pitch, yaw) {
-    isInitPano = false;
     new utils.Animation({
       properties: {
         ...panoValues,
@@ -1939,6 +1938,7 @@
         viewer.zoom(properties.zoom);
       },
     }).then(() => {
+      isInitPano = false;
       panoValues = defaultPanoValues;
     });
   }
@@ -2027,9 +2027,11 @@
     viewer.addEventListener(
       'ready',
       () => {
-        if (isInitPano) {
-          intro(panoValues.pitch.end, panoValues.pitch.end);
-        }
+        setTimeout(() => {
+          if (isInitPano) {
+            intro(panoValues.pitch.end, panoValues.pitch.end);
+          }
+        }, 1000);
         let position = viewer.getPosition();
         currViewerPosition.yaw = position.yaw;
         currViewerPosition.pitch = position.pitch;
