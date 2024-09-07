@@ -87,7 +87,7 @@
           <div class="marker-list">
             <VueDraggable
               ref="markerVueDraggable"
-              v-model="getMarkersBySceneId"
+              v-model="dragMarkers"
               @end="onEndDragMarker"
             >
               <div
@@ -1258,7 +1258,8 @@
   const currMarkerObj = ref({});
   const currMarkerObjCopy = ref({});
   const oldCurrMarkerObj = ref({ ...currMarkerObj.value });
-
+  //用于热点标记排序
+  const dragMarkers = ref(getMarkersBySceneId.value);
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
@@ -1480,10 +1481,8 @@
     });
   }
 
-  function onEndDragMarker(event: DraggableEvent) {
-    const temp = getMarkersBySceneId.value[event.oldDraggableIndex];
-    getMarkersBySceneId.value[event.oldDraggableIndex] = getMarkersBySceneId.value[event.newDraggableIndex];
-    getMarkersBySceneId.value[event.newDraggableIndex] = temp;
+  function onEndDragMarker(event) {
+    scene.value.markers = dragMarkers.value;
   }
 
   /**
