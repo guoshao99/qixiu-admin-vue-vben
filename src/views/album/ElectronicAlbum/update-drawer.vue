@@ -99,13 +99,14 @@
           :rules="[{ required: true, message: '请上传画册' }]"
         >
           <div>
-            <div class="imgs-container" v-for="(img, index) in formState.albumImgs">
-              <img :key="index" :src="img.objectUrl" alt="加载失败" class="img albumImgs" />
-              <div class="overlay"></div>
-              <div class="delete-btn" @click="handleRemoveAlbumImgs(index)">
-                <img class="delete-btn" src="@/assets/images/common/close.png" alt="Delete" />
-              </div>
-            </div>
+            <VueDraggable ref="albumImgsVueDraggable" v-model="formState.albumImgs">
+              <div class="imgs-container" v-for="(img, index) in formState.albumImgs">
+                <img :key="index" :src="img.objectUrl" alt="加载失败" class="img albumImgs" />
+                <div class="overlay"></div>
+                <div class="delete-btn" @click="handleRemoveAlbumImgs(index)">
+                  <img class="delete-btn" src="@/assets/images/common/close.png" alt="Delete" />
+                </div> </div
+            ></VueDraggable>
 
             <div
               class="upload"
@@ -345,6 +346,7 @@
     InputNumber,
     Textarea,
   } from 'ant-design-vue';
+  import { VueDraggable } from 'vue-draggable-plus';
 
   const { createMessage } = useMessage();
 
