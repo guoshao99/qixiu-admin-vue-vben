@@ -111,7 +111,9 @@
             <div
               class="upload"
               v-if="formState.albumImgs?.length < albumLength || !formState.albumImgs"
-              @click="handleChoiceMaterial(FileClassified.IMAGE, 'albumImgs', true)"
+              @click="
+                handleChoiceMaterial(FileClassified.IMAGE, 'albumImgs', RowSelectType.CHECKBOX)
+              "
             >
               <plus-outlined />
               <div class="ant-upload-text"></div>
