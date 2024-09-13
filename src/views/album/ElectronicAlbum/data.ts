@@ -201,4 +201,36 @@ export const retrieveDetailFormSchema: DescItem[] = [
     field: 'updatedAt',
     label: '更新时间',
   },
+  {
+    field: 'showSound',
+    label: '显示音效',
+  },
+  {
+    field: 'showZoom',
+    label: '显示缩放',
+  },
+  {
+    field: 'showThumbnail',
+    label: '显示缩略图',
+  },
+  {
+    field: 'showAutoPlay',
+    label: '显示自动播放',
+  },
+  {
+    field: 'showShare',
+    label: '显示分享',
+  },
+  {
+    field: 'showDown',
+    label: '显示下载',
+  },
+  {
+    field: 'showFull',
+    label: '显示全屏',
+  },
+  {
+    field: 'shotBottomTool',
+    label: '显示底部工具栏',
+  },
 ];

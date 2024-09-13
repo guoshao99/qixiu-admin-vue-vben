@@ -70,6 +70,8 @@
               :api="uploadApi"
               :maxSize="maxSize"
               :uploadParams="uploadParams"
+              :multiple="rowSelection.type === RowSelectType.CHECKBOX"
+              :maxNumber="rowSelection.type === RowSelectType.CHECKBOX ? 9 : 1"
               @success="uploadSuccess"
             />
           </template>
@@ -134,7 +136,7 @@
   } from '@/api/oss/OssFileCategoryApi';
   import { fileListOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
-  import { FileClassified } from '@/enums/panoramaEnum';
+  import { FileClassified, RowSelectType } from '@/enums/panoramaEnum';
 
   const { createMessage } = useMessage();
   //文件格式
@@ -205,8 +207,8 @@
     }) => {
       console.log(data.data);
 
-      if (data.data.rowSelectType == 'radio') {
-        rowSelection.type = 'radio';
+      if (data.data.rowSelectType) {
+        rowSelection.type = data.data.rowSelectType;
       }
       //文件搜索参数
       tableSearchInfo.value.classified = data.data.queryClassified;

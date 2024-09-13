@@ -265,6 +265,82 @@
           </Col>
         </Row>
 
+        <Row :gutter="formAttr.gutter">
+          <Col :span="formAttr.span">
+            <FormItem label="显示音效" name="showSound">
+              <RadioGroup v-model:value="formState.showSound">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+          <Col :span="formAttr.span">
+            <FormItem label="显示缩放" name="showZoom">
+              <RadioGroup v-model:value="formState.showZoom">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+        </Row>
+
+        <Row :gutter="formAttr.gutter">
+          <Col :span="formAttr.span">
+            <FormItem label="显示缩略图" name="showThumbnail">
+              <RadioGroup v-model:value="formState.showThumbnail">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+          <Col :span="formAttr.span">
+            <FormItem label="显示自动播放" name="showAutoPlay">
+              <RadioGroup v-model:value="formState.showAutoPlay">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+        </Row>
+
+        <Row :gutter="formAttr.gutter">
+          <Col :span="formAttr.span">
+            <FormItem label="显示分享" name="showShare">
+              <RadioGroup v-model:value="formState.showShare">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+          <Col :span="formAttr.span">
+            <FormItem label="显示下载" name="showDown">
+              <RadioGroup v-model:value="formState.showDown">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+        </Row>
+
+        <Row :gutter="formAttr.gutter">
+          <Col :span="formAttr.span">
+            <FormItem label="显示全屏" name="showFull">
+              <RadioGroup v-model:value="formState.showFull">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+          <Col :span="formAttr.span">
+            <FormItem label="显示底部工具栏" name="showBottomTool">
+              <RadioGroup v-model:value="formState.showBottomTool">
+                <Radio :value="true">显示</Radio>
+                <Radio :value="false">不显示</Radio>
+              </RadioGroup>
+            </FormItem>
+          </Col>
+        </Row>
+
         <!-- <Row :gutter="formAttr.gutter">
           <Col :span="formAttr.span">
             <FormItem label="制作方式" name="makeMondth">
@@ -408,6 +484,14 @@
     shareDesc: null,
     makeMondth: MakeMondthEnum.UP_IMAGE,
     albumImgs: [],
+    showSound: true,
+    showZoom: true,
+    showThumbnail: true,
+    showAutoPlay: true,
+    showShare: true,
+    showDown: true,
+    showFull: true,
+    showBottomTool: true,
   });
 
   const albumLength = 30;
@@ -458,10 +542,11 @@
         formState.value.musicName = rowsData[0].originalFilename;
       } else if (field.value == 'albumImgs') {
         rowsData.forEach((item) => {
+          let imgObj = { objectUrl: item.directUrl, thObjectUrl: item.thumbnail, objectId: item.objectId }
           if (formState.value.albumImgs?.length < albumLength) {
-            formState.value.albumImgs.push({ objectUrl: item.directUrl, objectId: item.objectId });
+            formState.value.albumImgs.push(imgObj);
           } else {
-            formState.value.albumImgs[0] = { objectUrl: item.directUrl, objectId: item.objectId };
+            formState.value.albumImgs[0] = imgObj;
           }
         });
       } else {
