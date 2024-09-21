@@ -70,6 +70,7 @@ export enum MarkerType {
  */
 export enum DictUnderline {
   pano_link = 'pano_link',
+  electron_album = 'electron_album',
   site_domain = 'site_domain',
 }
 

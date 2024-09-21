@@ -16,10 +16,10 @@
         <TableAction
           :actions="[
             {
-              tooltip: '详情',
+              tooltip: '预览',
               ifShow: hasPermission('ElectronicAlbum:retrieve'),
               icon: 'ant-design:eye-outlined',
-              onClick: handleRetrieveDetail.bind(null, record),
+              onClick: handlePreview.bind(null, record),
             },
             {
               tooltip: '编辑',
@@ -62,6 +62,8 @@
   import { deleteElectronicAlbumApi, listElectronicAlbumApi } from '@/api/album/ElectronicAlbumApi';
   import ElectronicAlbumDetailDrawer from './detail-drawer.vue';
   import ElectronicAlbumUpdateDrawer from './update-drawer.vue';
+  import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
+  import { DictUnderline } from '@/enums/panoramaEnum';
 
   // 查看详情
   const [registerDetailDrawer, { openDrawer: openDetailDrawer }] = useDrawer();
@@ -97,10 +99,25 @@
   const showModal = ref(false);
 
   /**
-   * 单击详情按钮事件
+   * 单击预览按钮事件
    */
-  function handleRetrieveDetail(record: Recordable) {
-    openDetailDrawer(true, { record });
+  async function handlePreview(record: Recordable) {
+    let viewLink = null;
+    let siteDomain = null;
+    const dictList = await listByUnderCaseKeySysDataDictApi([
+      DictUnderline.electron_album,
+      DictUnderline.site_domain,
+    ]);
+    dictList.forEach((item) => {
+      if (item.underCaseKey === 'electron_album') {
+        viewLink = item.value.replace('{recordId}', record.id);
+      }
+      if (item.underCaseKey === 'site_domain') {
+        siteDomain = item.value;
+      }
+    });
+    viewLink = siteDomain + viewLink;
+    window.open(viewLink, '_blank');
   }
 
   /**
