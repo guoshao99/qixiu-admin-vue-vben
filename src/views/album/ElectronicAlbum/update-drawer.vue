@@ -42,7 +42,7 @@
           </Col>
           <Col :span="formAttr.span">
             <FormItem label="预览效果" name="viewEffect">
-              <Select v-model:value="formState.viewEffect" placeholder="请选择预览效果">
+              <Select v-model:value="formState.viewEffect" placeholder="请选择预览效果" disabled>
                 <SelectOption :value="ViewEffectEnum.TURN_BOOK">翻书</SelectOption>
                 <SelectOption :value="ViewEffectEnum.SLIDE_UP_DOWN">上下滑动</SelectOption>
               </Select>
@@ -210,7 +210,7 @@
 
         <Row :gutter="formAttr.gutter">
           <Col :span="formAttr.span">
-            <FormItem label="显示点赞量" name="showLike">
+            <FormItem label="显示点赞" name="showLike">
               <RadioGroup v-model:value="formState.showLike">
                 <Radio :value="true">显示</Radio>
                 <Radio :value="false">不显示</Radio>
@@ -258,8 +258,8 @@
           <Col :span="formAttr.span">
             <FormItem label="循环播放" name="loopPlay">
               <RadioGroup v-model:value="formState.loopPlay">
-                <Radio :value="true">显示</Radio>
-                <Radio :value="false">不显示</Radio>
+                <Radio :value="true">是</Radio>
+                <Radio :value="false">否</Radio>
               </RadioGroup>
             </FormItem>
           </Col>
