@@ -62,8 +62,8 @@ export enum MarkerType {
   TEXT = 'TEXT',
   ARTICLE = 'ARTICLE',
   VIDEO = 'VIDEO',
-  NO_OPERATE = 'NO_OPERATE',
   MESSAGE_INQUIRY = 'MESSAGE_INQUIRY',
+  NO_OPERATE = 'NO_OPERATE',
 }
 
 /**
