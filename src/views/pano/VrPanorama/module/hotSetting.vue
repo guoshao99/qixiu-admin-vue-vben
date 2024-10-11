@@ -1394,13 +1394,13 @@
       console.log('修改标记', mk);
       markersPluginObj.value.updateMarker(mk);
     }
-    if (!currMarker.showTitle) {
-      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    } else {
-      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    }
+    // if (!currMarker.showTitle) {
+    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    // } else {
+    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    // }
     // if (!currMarker.showTitle) {
     //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
     // } else {
@@ -1610,6 +1610,8 @@
       logoType = MarkerType.ARTICLE;
     } else if (val == MarkerType.VIDEO) {
       logoType = MarkerType.VIDEO;
+    } else if (val == MarkerType.MESSAGE_INQUIRY) {
+      logoType = MarkerType.MESSAGE_INQUIRY;
     }
     return logoType;
   }

@@ -58,6 +58,7 @@ export const hotMarkerTypes = [
   { value: 'ARTICLE', label: '文章' },
   { value: 'VIDEO', label: '视频' },
   { value: 'NO_OPERATE', label: '无操作' },
+  { value: 'MESSAGE_INQUIRY', label: '留言咨询' },
 ];
 
 /**
