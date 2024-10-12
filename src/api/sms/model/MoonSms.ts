@@ -8,6 +8,10 @@ export interface MoonSmsParams {
    */
   phone: string;
   /**
+   * 手机号码
+   */
+  verificationEnums: string;
+  /**
    * 验证码
    */
   code: string;

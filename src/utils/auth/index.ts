@@ -1,5 +1,5 @@
 import { Persistent, BasicKeys } from '@/utils/cache/persistent';
-import { CacheTypeEnum, PERMISSIONS_KEY, TOKEN_KEY } from '@/enums/cacheEnum';
+import { CacheTypeEnum, PERMISSIONS_KEY, TOKEN_KEY, UUID_KEY } from '@/enums/cacheEnum';
 import projectSetting from '@/settings/projectSetting';
 
 const { permissionCacheType } = projectSetting;
@@ -34,4 +34,14 @@ export function hasPermission(permission: string): boolean {
     return false;
   }
   return ownedPermissions.indexOf(permission) > -1;
+}
+
+export function getUuid() {
+  const fn = isLocal ? Persistent.getLocal : Persistent.getSession;
+  return fn(UUID_KEY);
+}
+
+export function setUuid(value) {
+  const fn = isLocal ? Persistent.setLocal : Persistent.setSession;
+  return fn(UUID_KEY, value, true);
 }

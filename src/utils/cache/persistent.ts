@@ -16,6 +16,7 @@ import {
   // Helio: 增加权限字符串缓存在持久层的定义
   PERMISSIONS_KEY,
   TABLE_SETTING_KEY,
+  UUID_KEY,
 } from '@/enums/cacheEnum';
 import { DEFAULT_CACHE_TIME } from '@/settings/encryptionSetting';
 import { toRaw } from 'vue';
@@ -31,6 +32,7 @@ interface BasicStore {
   // Helio: 增加权限字符串缓存在持久层的定义
   [PERMISSIONS_KEY]: string[];
   [TABLE_SETTING_KEY]: Partial<TableSetting>;
+  [UUID_KEY]: string | number | null | undefined;
 }
 
 type LocalStore = BasicStore;

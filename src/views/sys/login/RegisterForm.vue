@@ -77,6 +77,7 @@
   import { sendSmsApi } from '@/api/sms/MoonSmsApi';
   import { registerApi } from '@/api/sys/RegisterTenantApi';
   import { useMessage } from '@/hooks/web/useMessage';
+  import { Verification } from '@/enums/VerificationEnum';
 
   const FormItem = Form.Item;
   const InputPassword = Input.Password;
@@ -124,6 +125,7 @@
     }
     let result = await sendSmsApi({
       phone: formData.mobile,
+      verificationEnums: Verification.REGISTER,
       code: '',
     });
     if (result.code !== 200) {

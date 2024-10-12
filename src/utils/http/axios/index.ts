@@ -11,7 +11,7 @@ import { useGlobSetting } from '@/hooks/setting';
 import { useMessage } from '@/hooks/web/useMessage';
 import { RequestEnum, ResultEnum, ContentTypeEnum } from '@/enums/httpEnum';
 import { isString, isUndefined, isNull, isEmpty } from '@/utils/is';
-import { getToken } from '@/utils/auth';
+import { getToken, getUuid, setUuid } from '@/utils/auth';
 import { setObjToUrlParams, deepMerge } from '@/utils';
 import { useErrorLogStoreWithOut } from '@/store/modules/errorLog';
 import { useI18n } from '@/hooks/web/useI18n';
@@ -19,6 +19,8 @@ import { joinTimestamp, formatRequestDate } from './helper';
 import { useUserStoreWithOut } from '@/store/modules/user';
 import { AxiosRetry } from '@/utils/http/axios/axiosRetry';
 import axios from 'axios';
+import { v4 as uuidv4 } from 'uuid';
+import { UUID_KEY } from '@/enums/cacheEnum';
 
 const globSetting = useGlobSetting();
 const urlPrefix = globSetting.urlPrefix;
@@ -151,6 +153,13 @@ const transform: AxiosTransform = {
         ? `${options.authenticationScheme} ${token}`
         : token;
     }
+    let uuid = getUuid();
+    if (!uuid) {
+      uuid = uuidv4();
+      setUuid(uuid);
+    }
+    config.headers[UUID_KEY] = uuid;
+
     return config;
   },
 

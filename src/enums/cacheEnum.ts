@@ -36,3 +36,5 @@ export enum CacheTypeEnum {
 
 // Helio: permission info key
 export const PERMISSIONS_KEY = 'PERMISSIONS__KEY__';
+
+export const UUID_KEY = 'uuid';
