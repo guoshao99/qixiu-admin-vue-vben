@@ -60,6 +60,15 @@ export interface VrPanoMessageInsertOrUpdateForm {
    */
   website: string;
 
+  /**
+   * 是否跟进
+   */
+  follow: boolean;
+
+  /**
+   * 备注
+   */
+  remark: string;
 }
 
 /*
