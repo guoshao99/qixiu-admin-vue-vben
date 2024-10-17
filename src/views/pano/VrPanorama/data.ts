@@ -225,11 +225,21 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
   },
   {
     field: 'introduction',
-    label: '全景简介',
+    label: '作品简介',
     required: true,
     component: 'InputTextArea',
     componentProps: {
       maxlength: 4000,
+      showCount: true,
+    },
+  },
+  {
+    field: 'workAbstract',
+    label: '作品摘要',
+    required: true,
+    component: 'InputTextArea',
+    componentProps: {
+      maxlength: 255,
       showCount: true,
     },
   },

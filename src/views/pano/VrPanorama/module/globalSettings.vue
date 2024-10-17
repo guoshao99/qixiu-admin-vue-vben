@@ -765,6 +765,7 @@
                               </div> -->
                     </div>
                   </div>
+                  
                   <div class="mb-10 rounded bg-black-#28 p-15">
                     <div
                       class="flex cursor-pointer select-none items-center justify-between"
@@ -833,6 +834,42 @@
                           class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
                         >
                           {{ panoramaData.vrPanorama.introduction.length }}/4000</div
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-10 rounded bg-black-#28 p-15">
+                    <div
+                      class="flex cursor-pointer select-none items-center justify-between"
+                      @click.stop="rightOpenOrShrink($event)"
+                    >
+                      <div class="flex-direction flex"> <div>作品摘要</div> </div
+                      ><svg
+                        width="16"
+                        height="16"
+                        xmlns:xlink="http://www.w3.org/1999/xlink"
+                        class="cursor-pointer select-none IconArrow-iORbpK hYTnFv"
+                        viewBox="0 0 1024 1024"
+                      >
+                        <defs />
+                        <path
+                          fill="#909090"
+                          d="M877.248 429.248 512 794.496 146.752 429.248l90.496-90.496L512 613.504l274.752-274.752 90.496 90.496z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="mt-20">
+                      <div class="relative h-200">
+                        <textarea
+                          class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
+                          placeholder="请输入作品摘要，默认从作品简介开头提取255个字"
+                          maxlength="255"
+                          v-model="panoramaData.vrPanorama.workAbstract"
+                        ></textarea>
+                        <div
+                          class="absolute right-10 bottom-10 h-20 px-5 text-black-gray bg-black-#28"
+                        >
+                          {{ panoramaData.vrPanorama.workAbstract.length }}/255</div
                         >
                       </div>
                     </div>

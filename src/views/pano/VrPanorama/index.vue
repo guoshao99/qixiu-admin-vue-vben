@@ -60,7 +60,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { ref, h } from 'vue';
+  import { h, onMounted } from 'vue';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { useDrawer } from '@/components/Drawer';
   // 设计弹窗
