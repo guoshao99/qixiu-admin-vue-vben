@@ -69,10 +69,27 @@ export const queryFormSchema: FormSchema[] = [
     colProps: { span: 8 },
   },
   {
-    field: 'author',
-    label: '作者昵称',
-    component: 'Input',
-    componentProps: {},
+    field: 'siftWork',
+    label: '精选作品',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '是', value: 1 },
+        { label: '否', value: 0 },
+      ],
+    },
+    colProps: { span: 8 },
+  },
+  {
+    field: 'openWork',
+    label: '公开作品',
+    component: 'Select',
+    componentProps: {
+      options: [
+        { label: '公开', value: 1 },
+        { label: '不公开', value: 0 },
+      ],
+    },
     colProps: { span: 8 },
   },
   {
@@ -170,6 +187,19 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: true,
     component: 'Select',
     componentProps: {},
+  },
+  {
+    field: 'openWork',
+    label: '公开作品',
+    required: true,
+    component: 'RadioGroup',
+    defaultValue: true,
+    componentProps: {
+      options: [
+        { label: '公开', value: true },
+        { label: '不公开', value: false },
+      ],
+    },
   },
   {
     field: 'keyword',

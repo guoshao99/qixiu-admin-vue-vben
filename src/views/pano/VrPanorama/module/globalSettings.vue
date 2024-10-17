@@ -1209,6 +1209,17 @@
                     </div>
                     <div class="mt-20">
                       <div class="mt-20 flex items-center justify-between"
+                        >公开作品
+                        <Switch
+                          :class="
+                            panoramaData.vrPanorama.openWork ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanorama.openWork"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
+                      <div class="mt-20 flex items-center justify-between"
                         >创作者昵称
                         <Switch
                           :class="
