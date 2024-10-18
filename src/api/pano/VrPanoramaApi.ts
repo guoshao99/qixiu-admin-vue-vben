@@ -97,3 +97,13 @@ export const idListApi = () => {
     url: `${Api.REST}/idList`,
   });
 };
+
+/**
+ * vr全景-设置精选
+ */
+export const updateSiftWorkApi = (id: string, updateForm: VrPanoramaInsertOrUpdateForm) => {
+  return defHttp.put<void>({
+    url: `${Api.REST}/siftWork/${id}`,
+    params: updateForm,
+  });
+};

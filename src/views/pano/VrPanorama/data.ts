@@ -41,16 +41,6 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
-    title: '作者头像',
-    dataIndex: 'authorAvatar',
-    width: 80,
-  },
-  {
-    title: '封面图',
-    dataIndex: 'coverImage',
-    width: 80,
-  },
-  {
     title: '创建时间',
     dataIndex: 'createdAt',
     width: 80,

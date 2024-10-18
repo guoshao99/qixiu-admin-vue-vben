@@ -26,6 +26,12 @@
               onClick: handleRetrieveView.bind(null, record),
             },
             {
+              tooltip: record.siftWork ? '取消精选' : '设为精选',
+              ifShow: hasPermission('VrPanorama:siftWork'),
+              icon: 'ant-design:setting-outlined',
+              onClick: handleSiftWork.bind(null, record),
+            },
+            {
               tooltip: '编辑',
               ifShow: hasPermission('VrPanorama:update'),
               icon: 'clarity:note-edit-line',
@@ -67,14 +73,21 @@
   import { useModal } from '@/components/Modal';
   import { hasPermission } from '@/utils/auth';
   import { columns, queryFormSchema } from './data';
-  import { deleteVrPanoramaApi, listVrPanoramaApi } from '@/api/pano/VrPanoramaApi';
+  import {
+    deleteVrPanoramaApi,
+    listVrPanoramaApi,
+    updateSiftWorkApi,
+  } from '@/api/pano/VrPanoramaApi';
   import VrPanoramaDetailDrawer from './detail-drawer.vue';
   import VrPanoramaUpdateDrawer from './update-drawer.vue';
   import VrPanoDesign from './pano-design.vue';
   import { notification } from 'ant-design-vue';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import { DictUnderline } from '@/enums/panoramaEnum';
+  import { useMessage } from '@/hooks/web/useMessage';
 
+  const { createMessage } = useMessage();
+  
   const updatePrompt = (type: string) => {
     notification[type]({
       duration: 0,
@@ -177,6 +190,15 @@
       record,
       isUpdateView: true,
     });
+  }
+
+  /**
+   * 设置精选
+   */
+  async function handleSiftWork(record: Recordable) {
+    await updateSiftWorkApi(record.id, { siftWork: record.siftWork });
+    createMessage.success('设置成功');
+    await reload();
   }
 
   /**
