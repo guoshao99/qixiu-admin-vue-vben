@@ -1660,6 +1660,7 @@
         markers: [],
         objectId: rec.objectId,
         captions: null,
+        showCaptions: true,
         width: rec.width,
         height: rec.height,
         rows: rec.rows,
