@@ -7,6 +7,25 @@
       <VisitSource class="md:w-1/3 !md:mx-4 !md:my-0 !my-4 w-full" :loading="loading" />
       <SalesProductPie class="md:w-1/3 w-full" :loading="loading" />
     </div>
+    <Modal
+      title="温馨提示"
+      v-model:open="openModalStatus"
+      :centered="true"
+      :destroyOnClose="true"
+      :maskClosable="false"
+      okText="确定"
+      @ok="openModalStatus = false"
+    >
+      <div style="padding: 20px; text-align: center">
+        <div>
+          <h3>联系微信：18175760278</h3>
+          <h3>联系电话：18175760278</h3>
+        </div>
+        <div>
+          <img class="h-80 w-80 cursor-pointer" src="@/assets/images/wx-code.jpg" />
+        </div>
+      </div>
+    </Modal>
   </div>
 </template>
 <script lang="ts" setup>
@@ -16,8 +35,11 @@
   import VisitSource from './components/VisitSource.vue';
   import VisitRadar from './components/VisitRadar.vue';
   import SalesProductPie from './components/SalesProductPie.vue';
+  import { Modal, Image } from 'ant-design-vue';
 
   const loading = ref(true);
+
+  const openModalStatus = ref(true);
 
   setTimeout(() => {
     loading.value = false;
