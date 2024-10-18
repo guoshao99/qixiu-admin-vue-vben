@@ -28,12 +28,16 @@
     <FormItem name="captcha" v-if="usingCaptcha">
       <ARow :gutter="8">
         <ACol :span="17">
-          <Input v-model:value="captchaState.captchaAnswer" />
+          <Input
+            size="large"
+            placeholder="请输入验证码"
+            v-model:value="captchaState.captchaAnswer"
+          />
         </ACol>
         <ACol :span="7">
           <AImage
             :preview="false"
-            width="196"
+            width="150"
             height="50"
             v-model:src="captchaState.captchaImage"
             @click="fetchCaptcha"
@@ -142,7 +146,7 @@
   const rememberMe = ref(false);
 
   // Helio: 登录验证码（可选，默认不启用）
-  const usingCaptcha = ref(false);
+  const usingCaptcha = ref(true);
   const captchaState = reactive<any & CaptchaResultModel>({
     captchaAnswer: null,
     isFetching: false,
