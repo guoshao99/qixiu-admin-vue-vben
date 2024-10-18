@@ -1,6 +1,8 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { DescItem } from '@/components/Description';
 import { uploadApi } from '@/api/sys/upload';
+import { Tag } from 'ant-design-vue';
+import { h } from 'vue';
 /**
  * 表格列
  */
@@ -31,9 +33,12 @@ export const columns: BasicColumn[] = [
     width: 80,
   },
   {
-    title: '点赞量',
-    dataIndex: 'likeCount',
+    title: '公开作品',
+    dataIndex: 'openWork',
     width: 80,
+    customRender: ({ record }) => {
+      return h(Tag, () => record.openWork ? '公开' : '不公开');
+    },
   },
   {
     title: '作者昵称',
@@ -167,6 +172,7 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: true,
     component: 'InputTextArea',
     componentProps: {
+      placeholder: '请输入全景标题',
       maxlength: 500,
       showCount: true,
     },
@@ -176,7 +182,9 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     label: '全景分类',
     required: true,
     component: 'Select',
-    componentProps: {},
+    componentProps: {
+      placeholder: '请选择全景分类',
+    },
   },
   {
     field: 'openWork',
@@ -197,6 +205,7 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: true,
     component: 'InputTextArea',
     componentProps: {
+      placeholder: '请输入关键词,多个使用英文逗号隔开',
       maxlength: 500,
       showCount: true,
     },
@@ -219,6 +228,7 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: true,
     component: 'InputTextArea',
     componentProps: {
+      placeholder: '请输入作品简介',
       maxlength: 4000,
       showCount: true,
     },
@@ -226,9 +236,10 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
   {
     field: 'workAbstract',
     label: '作品摘要',
-    required: true,
+    required: false,
     component: 'InputTextArea',
     componentProps: {
+      placeholder: '请输入作品摘要,默认获取作品简介前200个字符',
       maxlength: 255,
       showCount: true,
     },
@@ -239,6 +250,7 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     required: false,
     component: 'Input',
     componentProps: {
+      placeholder: '请输入作者昵称',
       maxlength: 50,
       showCount: true,
     },

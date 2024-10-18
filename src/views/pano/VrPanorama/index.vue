@@ -15,6 +15,11 @@
           新增
         </a-button>
       </template>
+      <template #bodyCell="{ column, record }">
+        <template v-if="column.key === 'categoryId'">
+          {{ getCategoryName(record.categoryId) }}
+        </template>
+      </template>
       <template #action="{ record }">
         <!--   每行最右侧一列的工具栏   -->
         <TableAction
@@ -66,7 +71,7 @@
   </div>
 </template>
 <script lang="ts" setup>
-  import { h, onMounted } from 'vue';
+  import { h, onMounted, ref } from 'vue';
   import { BasicTable, TableAction, useTable } from '@/components/Table';
   import { useDrawer } from '@/components/Drawer';
   // 设计弹窗
@@ -78,6 +83,7 @@
     listVrPanoramaApi,
     updateSiftWorkApi,
   } from '@/api/pano/VrPanoramaApi';
+  import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
   import VrPanoramaDetailDrawer from './detail-drawer.vue';
   import VrPanoramaUpdateDrawer from './update-drawer.vue';
   import VrPanoDesign from './pano-design.vue';
@@ -87,29 +93,6 @@
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
-  
-  const updatePrompt = (type: string) => {
-    notification[type]({
-      duration: 0,
-      message: '星光云全景更新提示',
-      description: h('div', {}, [
-        h(
-          'p',
-          '2024-06-01 V1.0版本，功能包含全景图展示，作品信息编辑，界面设置，自定义颜色，全局开关等主要功能.',
-        ),
-        h(
-          'p',
-          '2024-08-01 V1.1版本新增热点标，删除热点，复制热点，隐藏显示热点，自定义标题，图标大小设置.',
-        ),
-        h('p', '2024-08-21 V1.2版本增加热点类型（超链接，电话，文本，无操作）中的表单完善.'),
-        h(
-          'p',
-          '2024-08-24 V1.3主要修复新增分组添加场景不渲染全景图. 热点标记拖动松开时全景图移动. 全景图预览优化分享,简介展示。新增场景跳转,拨打电话,打开超链接',
-        ),
-      ]),
-    });
-  };
-  // updatePrompt('info');
 
   // 全景设计弹窗
   const [registerDesign, { openModal }] = useModal();
@@ -143,6 +126,10 @@
       fixed: undefined,
     },
   });
+
+  const vrCategorys = ref();
+
+  getVrCategorys();
 
   /**
    * 单击详情按钮事件
@@ -223,5 +210,19 @@
     openModal(true, {
       data: record,
     });
+  }
+
+  /**
+   * 获取分类
+   */
+  function getVrCategorys() {
+    retrieveVrCategoryAllApi().then((result) => {
+      vrCategorys.value = result;
+    });
+  }
+
+  function getCategoryName(id) {
+    const obj = vrCategorys.value.find((item) => item.id === id);
+    return obj.categoryName;
   }
 </script>

@@ -862,7 +862,7 @@
                       <div class="relative h-200">
                         <textarea
                           class="Textarea__InnerTextarea-jTZcYK cGaWYo resize-none w-full h-full pt-10 px-10 rounded border focus:outline-none focus:ring-2 focus:ring-blue bg-black border-dark pb-30"
-                          placeholder="请输入作品摘要，默认从作品简介开头提取255个字"
+                          placeholder="请输入作品摘要，默认从作品简介开头提取200个字"
                           maxlength="255"
                           v-model="panoramaData.vrPanorama.workAbstract"
                         ></textarea>
@@ -3131,6 +3131,13 @@
   function savePanoramaInfoClick() {
     if (!validateCustomLogo()) {
       return;
+    }
+
+    if (!panoramaData.value.vrPanorama.workAbstract) {
+      let len = panoramaData.value.vrPanorama.introduction.length;
+      let aLen = len < 200 ? len : 200;
+      panoramaData.value.vrPanorama.workAbstract =
+        panoramaData.value.vrPanorama.introduction.substring(0, aLen);
     }
     emit('success');
     rightFormInfoSwitchStatus.value = false;
