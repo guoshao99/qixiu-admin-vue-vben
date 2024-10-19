@@ -1685,7 +1685,8 @@
    */
   function handleSelectMateriaSuccess(rowsData) {
     if (materiaBusType.value == MateriaBusType.HOT_MARKER_ICON) {
-      let thumbnail = rowsData[0].thumbnail;
+      const isGif = rowsData[0].extendName.toLowerCase() === 'gif';
+      let thumbnail = isGif ? rowsData[0].directUrl : rowsData[0].thumbnail;
       currMarkerObj.value.markerWayValue = thumbnail;
     } else if (materiaBusType.value == MateriaBusType.HOT_MARKER_VIDEO) {
       let row = rowsData[0];
