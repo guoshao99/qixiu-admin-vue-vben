@@ -575,6 +575,7 @@
               <div class="mr-5 flex flex-1 flex-col">
                 <div class="flex h-30 items-center">
                   <svg
+                    @click="handleGroupLeft(1)"
                     width="16"
                     height="16"
                     xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -591,12 +592,9 @@
                   <div class="flex h-full flex-grow items-center">
                     <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
                       <div
+                        class="group1-container"
                         style="
-                          position: absolute;
-                          inset: 0px;
-                          overflow: scroll;
-                          margin-right: -17px;
-                          margin-bottom: -17px;
+                          
                         "
                       >
                         <div class="-ml-5 flex items-center">
@@ -721,6 +719,7 @@
                     </div>
                   </div>
                   <svg
+                    @click="handleGroupRight(1)"
                     width="16"
                     height="16"
                     xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -737,6 +736,7 @@
                 <div class="flex flex-1 flex-col rounded bg-black-#28 p-10">
                   <div class="flex h-20 items-center">
                     <svg
+                      @click="handleGroupLeft(2)"
                       width="16"
                       height="16"
                       xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -753,6 +753,7 @@
                     <div class="flex h-full flex-grow items-center">
                       <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
                         <div
+                          class="group2-container"
                           style="
                             position: absolute;
                             inset: 0px;
@@ -882,6 +883,7 @@
                       </div>
                     </div>
                     <svg
+                      @click="handleGroupRight(2)"
                       width="16"
                       height="16"
                       xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -897,6 +899,7 @@
                   </div>
                   <div class="mt-auto flex h-80 items-center">
                     <div
+                      @click="handleSceneLeft"
                       class="mr-10 flex h-full w-16 cursor-pointer items-center rounded bg-black-#34"
                     >
                       <svg
@@ -913,16 +916,18 @@
                         />
                       </svg>
                     </div>
-                    <!--全景场景-->
+                    <!--全景场景 场景列表-->
                     <div class="flex h-full flex-grow items-center">
                       <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
                         <div
+                          class="scene-container"
                           style="
                             position: absolute;
                             inset: 0px;
                             overflow: scroll;
                             margin-right: -17px;
                             margin-bottom: -17px;
+                            overflow-x: scroll;
                           "
                         >
                           <div class="-ml-10 flex items-center">
@@ -1042,6 +1047,7 @@
                       </div>
                     </div>
                     <div
+                      @click="handleSceneRight"
                       class="ml-10 flex h-full w-16 cursor-pointer items-center rounded bg-black-#34"
                     >
                       <svg
@@ -1303,7 +1309,7 @@
     yaw: 0,
     pitch: 0,
   });
-
+  
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
     // 主键ID
@@ -1623,6 +1629,26 @@
     handleSceneDeleteByGroupId();
   }
 
+  function handleGroupLeft(level: number) {
+    const scrollableDiv =
+      level === 1
+        ? document.querySelector('.group1-container')
+        : document.querySelector('.group2-container');
+    if (scrollableDiv.scrollLeft > 0) {
+      scrollableDiv.scrollLeft -= 60;
+    }
+  }
+
+  function handleGroupRight(level: number) {
+    const scrollableDiv =
+      level === 1
+        ? document.querySelector('.group1-container')
+        : document.querySelector('.group2-container');
+    if (scrollableDiv.scrollLeft < scrollableDiv.scrollWidth - scrollableDiv.clientWidth) {
+      scrollableDiv.scrollLeft += 60;
+    }
+  }
+
   /**
    * 添加场景按钮
    */
@@ -1784,8 +1810,23 @@
   function handleSceneClick(item, index) {
     panoSceneSelectIndex.value = index;
     panoramaStore.setScene(item);
+    jisuanZimuSecond();
     handerSwitchReset();
     restViewer();
+  }
+
+  function handleSceneLeft() {
+    const scrollableDiv = document.querySelector('.scene-container');
+    if (scrollableDiv.scrollLeft > 0) {
+      scrollableDiv.scrollLeft -= 60;
+    }
+  }
+
+  function handleSceneRight() {
+    const scrollableDiv = document.querySelector('.scene-container');
+    if (scrollableDiv.scrollLeft < scrollableDiv.scrollWidth - scrollableDiv.clientWidth) {
+      scrollableDiv.scrollLeft += 60;
+    }
   }
 
   //拖动元素开始  begin
@@ -2291,6 +2332,7 @@
     if (panoSceneData.value[panoSceneSelectIndex.value]?.showCaptions) {
       const captionsLength = panoSceneData.value[panoSceneSelectIndex.value]?.captions?.length;
       const second = Math.max(30, 10 + captionsLength / 5);
+      // 先清除之前可能设置的动画
       noticeTextStyle.value = {'animation-duration': second + 's'};
     }
   }
