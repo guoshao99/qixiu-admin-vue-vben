@@ -1379,6 +1379,39 @@
                           :un-checked-children="unCheckedChildren"
                         />
                       </div>
+                      <div class="mt-20 flex items-center justify-between">
+                        <div
+                          >陀螺仪图标<span class="Tip-wfKVt cLnSgJ ml-5 text-sm text-black-gray"
+                            >(仅手机端有效）</span
+                          >
+                        </div>
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.showGyroscopeIcon ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.showGyroscopeIcon"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
+                      <div class="mt-20 flex items-center justify-between">
+                        <div
+                          >陀螺仪开关<span class="Tip-wfKVt cLnSgJ ml-5 text-sm text-black-gray"
+                            >(仅手机端有效）</span
+                          >
+                        </div>
+                        <Switch
+                          :class="
+                            panoramaData.vrPanoramaSetting.gyroscopeSwitch ? 'switch-blue' : ''
+                          "
+                          v-model:checked="panoramaData.vrPanoramaSetting.gyroscopeSwitch"
+                          :checked-children="checkedChildren"
+                          :un-checked-children="unCheckedChildren"
+                        />
+                      </div>
+                      <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
+                        开启后打开作品时默认启用陀螺仪功能
+                      </div>
                       <!-- <div class="Tip-wfKVt cLnSgJ mt-10 text-sm text-black-gray">
                         开启后场景放到最大时会有回弹效果
                       </div> -->

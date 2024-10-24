@@ -484,6 +484,22 @@
                         />
                       </svg>
                     </div>
+                    <div
+                      v-show="panoramaData.vrPanoramaSetting?.showGyroscopeIcon"
+                      class="mb-10 h-32 w-32 rounded-full flex items-center justify-center"
+                      :style="
+                        'background-color: ' +
+                        panoramaData.vrPanoramaSetting?.pageColorConfig.backgroundColor
+                      "
+                    >
+                      <svg width="24" height="24" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <path
+                          d="m8.543 7.037 3.973 3.973-1.414 1.415L7.13 8.45c-.222 1.098.386 2.599 1.497 4.1l-1.403 1.403C5.377 11.404 4.76 8.708 5.617 6.94L4.031 5.354l1.414-1.415 1.586 1.586c.29-.14.612-.243.957-.305 1.75-.315 3.937.376 6.058 1.911l-1.403 1.403c-1.501-1.11-3.002-1.72-4.1-1.497Zm-3.74 6.159c-1.212 2.471-1.277 4.88-.161 5.996.347.348.815.6 1.35.727 1.606.383 3.826-.245 6.148-1.739 1.986.983 3.926 1.182 5.255.537l1.343 1.344 1.414-1.415-1.343-1.343c.665-1.37.433-3.383-.626-5.43 1.195-2.079 1.67-4.036 1.328-5.472a2.826 2.826 0 0 0-.727-1.35 2.825 2.825 0 0 0-1.35-.727c-1.067-.255-2.453-.054-3.959.574l1.548 1.548c1.04-.363 1.91-.42 2.347.018 1.172 1.172-1.192 5.436-3.536 7.779-2.343 2.343-6.606 4.707-7.778 3.535-.535-.535-.333-1.714.268-3.06l-1.522-1.522Zm12.166.496a19.733 19.733 0 0 1-3.1 3.22c.774.309 1.49.42 2.082.279l1.332-1.332c.146-.614.02-1.361-.314-2.167Z"
+                          fill-rule="evenodd"
+                          :fill="panoramaData.vrPanoramaSetting?.pageColorConfig.iconDefaultColor"
+                        />
+                      </svg>
+                    </div>
                   </div>
                   <div style="display: flex; position: absolute; right: 20px; bottom: 5px">
                     <div
