@@ -35,6 +35,10 @@ export function setMarker(currMarker: Object) {
     mk.html = '<div>' + currMarker.markerWayValue + '</div>';
   } else if (currMarker.markerWay == MarkerWay.VIDEO) {
     mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
+  } else if (currMarker.markerWay == MarkerWay.IMAGE_LAYER) {
+    mk.imageLayer = currMarker.markerWayValue || 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66d2af58f7af97ef76e7d7f2.jpg.min.jpg';
+  } else if (currMarker.markerWay == MarkerWay.VIDEO_LAYER) {
+    mk.videoLayer = currMarker.markerWayValue || 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66cda0faf7af4621ac519265.mp4';
   }
 
   // dragMarker(currMarker.elementId);

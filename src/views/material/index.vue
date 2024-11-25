@@ -225,10 +225,10 @@
             maxSize.value = 2;
             break;
           case FileClassified.PANORAMA:
-            maxSize.value = 30;
+            maxSize.value = 150;
             break;
           case FileClassified.AUDIO:
-            maxSize.value = 10;
+            maxSize.value = 20;
             break;
           case FileClassified.VIDEO:
             maxSize.value = 30;

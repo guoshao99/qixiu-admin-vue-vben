@@ -361,6 +361,8 @@
                           <Select.Option value="SYSTEM_ICON">系统图标</Select.Option>
                           <Select.Option value="TEXT">文本</Select.Option>
                           <Select.Option value="IMAGE">图片</Select.Option>
+                          <!-- <Select.Option value="IMAGE_LAYER">图片(贴片)</Select.Option> -->
+                          <!-- <Select.Option value="VIDEO_LAYER">视频(贴片)</Select.Option> -->
                           <!-- <Select.Option value="VIDEO">视频</Select.Option> -->
                         </Select>
                       </div>
@@ -1056,8 +1058,8 @@
                 <Slider
                   class="custom-slider"
                   v-model:value="currMarkerObj.width"
-                  :min="30"
-                  :max="100"
+                  :min="1"
+                  :max="2000"
                 />
               </div>
             </div>
@@ -1072,8 +1074,8 @@
                 <Slider
                   class="custom-slider"
                   v-model:value="currMarkerObj.height"
-                  :min="30"
-                  :max="100"
+                  :min="1"
+                  :max="2000"
                 />
               </div>
             </div>
@@ -1446,6 +1448,12 @@
     const isNewVideo = newValue.markerWay == MarkerWay.VIDEO;
     const isOldVideo = oldValue.markerWay == MarkerWay.VIDEO;
 
+    const isImageLayer = newValue.markerWay == MarkerWay.IMAGE_LAYER;
+    const isOldImageLayer = oldValue.markerWay == MarkerWay.IMAGE_LAYER;
+
+    const isVideoLayer = newValue.markerWay == MarkerWay.VIDEO_LAYER;
+    const isOldVideoLayer = oldValue.markerWay == MarkerWay.VIDEO_LAYER;
+
     if (isOldImage && isNewImage) {
       addOrUpdateHotMarker({ flag: false });
       console.log(1);
@@ -1459,10 +1467,16 @@
     ) {
       addOrUpdateHotMarker({ flag: false });
       console.log(3);
+    } else if (isImageLayer && isOldImageLayer) {
+      addOrUpdateHotMarker({ flag: false });
+      console.log(4);
+    } else if (isVideoLayer && isOldVideoLayer) {
+      addOrUpdateHotMarker({ flag: false });
+      console.log(5);
     } else {
       delMarkerPLuginHotMarker();
       addOrUpdateHotMarker({ flag: true });
-      console.log(4);
+      console.log(6);
     }
   }
 

@@ -1214,11 +1214,6 @@
     <!--分享页面-->
     <SharePage @register="registerSharePage" />
 
-    <div id="lorem-content">
-      <img
-        src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66b9ba30f7af5bb327bcd285.png"
-      />
-    </div>
   </BasicModal>
 </template>
 <script lang="ts" setup>
