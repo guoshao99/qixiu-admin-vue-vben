@@ -96,6 +96,13 @@
               </div>
             </div>
             <button
+              v-if="scene.visualAnglePic"
+              @click="locationVisualAngle"
+              class="Button-jTjrsS fToPnQ w-full mt-20 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
+            >
+              定位到初始视角
+            </button>
+            <button
               class="Button-jTjrsS fToPnQ w-full mt-20 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               把初始视角应用到...
@@ -343,7 +350,16 @@
     scene.value.maxFov = 90;
     scene.value.defaultYaw = 0;
     scene.value.defaultPitch = 0;
+    scene.value.visualAnglePic = null;
   }
+
+  /**
+   * 定位视角
+   */
+  function locationVisualAngle() {
+
+  }
+
 </script>
 <style scoped>
   @import '../css/pano-design.scss';
