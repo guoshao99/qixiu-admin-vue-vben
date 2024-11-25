@@ -146,8 +146,8 @@
                     <Slider
                       class="custom-slider"
                       v-model:value="currScene.defaultZoomLvl"
-                      :min="currScene.minFov"
-                      :max="currScene.maxFov"
+                      :min="0"
+                      :max="100"
                     />
                   </div>
                   <div id="headlessui-menu-button-37">
