@@ -1153,6 +1153,9 @@
             @rotate="visualAngleRotate"
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.VISUAL_SETTING"
           />
+          <PasswordSetting
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.PASSWORD_SETTING"
+          />
         </div>
       </div>
     </div>
@@ -1229,6 +1232,7 @@
   import SubtitlesSetting from './module/subtitlesSetting.vue';
   import BgmSetting from './module/bgmSetting.vue';
   import VisualAngleSetting from './module/visualAngleSetting.vue';
+  import PasswordSetting from './module/passwordSetting.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
