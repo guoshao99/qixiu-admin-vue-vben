@@ -65,7 +65,7 @@
             </div>
           </div>
         </div>
-        <!-- <div class="mb-10 rounded bg-black-#28 p-15">
+        <div class="mb-10 rounded bg-black-#28 p-15">
           <div
             @click.stop="rightOpenOrShrink($event)"
             class="flex cursor-pointer select-none items-center justify-between"
@@ -97,18 +97,18 @@
             </div>
             <button
               v-if="scene.visualAnglePic"
-              @click="locationVisualAngle"
+              @click="viewerRotate"
               class="Button-jTjrsS fToPnQ w-full mt-20 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               定位到初始视角
             </button>
-            <button
+            <!-- <button
               class="Button-jTjrsS fToPnQ w-full mt-20 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-black-#34 hover:bg-black-#45 h-30 text-base"
             >
               把初始视角应用到...
-            </button>
+            </button> -->
           </div>
-        </div> -->
+        </div>
         <div class="mb-10 rounded bg-black-#28 p-15">
           <div
             @click.stop="rightOpenOrShrink($event)"
@@ -325,7 +325,7 @@
     hideOrShowForm,
   } from '../minix/common';
 
-  const emit = defineEmits(['change']);
+  const emit = defineEmits(['change', 'rotate']);
 
   const panoramaStore = usePanoramaStoreWithOut();
   const { scene } = storeToRefs(panoramaStore);
@@ -356,10 +356,9 @@
   /**
    * 定位视角
    */
-  function locationVisualAngle() {
-
+  function viewerRotate() {
+    emit('rotate');
   }
-
 </script>
 <style scoped>
   @import '../css/pano-design.scss';
