@@ -157,9 +157,34 @@
                   style="position: absolute; inset: 0px"
                 >
                   <div class="absolute inset-0 viewer-container" id="krp">
-                    <div id="panoramaViewer" class="canvas-box" v-show="panoSceneData.length">
+                    <div id="panoramaViewer" ref="panoramaViewer" class="canvas-box" v-show="panoSceneData.length">
                     </div>
                   </div>
+                  <!---视角设置-->
+                  <img
+                    v-if="panoFunMenuSelType == MenuEnum.VISUAL_SETTING  && panoSceneData.length > 0"
+                    class="visual-angle-kuankuan"
+                    src="@/assets/images/pano/design/kuankuan.png" />
+
+                  <div
+                    v-if="panoFunMenuSelType == MenuEnum.VISUAL_SETTING  && panoSceneData.length > 0"
+                    id="visualAngle-kuankuan"
+                    class="absolute flex flex-col items-center translate-y-150"
+                  >
+                    <!-- <div class="px-10 py-5 bg-[#000000]/50 rounded flex items-center select-none">
+                      <div class="mr-5 inline-flex max-w-full shrink-0 cursor-pointer select-none items-center">
+                        <img src="@/assets/images/pano/design/unchecked.png" class="Icon-dCXBMr bFdKfA">
+                      </div>
+                      同时设置为场景封面
+                    </div> -->
+                    <button
+                      @click="initVisualAngle"
+                      class="Button-jTjrsS fToPnQ mt-10 flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base">
+                      把当前视角设为初始视角
+                    </button>
+                  </div>
+                  
+
                   <!---字幕设置-->
                   <div
                     class="absolute top-0 left-0 right-0"
@@ -1123,6 +1148,10 @@
           <BgmSetting
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.MUSIC_SETTING"
           />
+          <VisualAngle
+            @change="visualAngleChange"
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.VISUAL_SETTING"
+          />
         </div>
       </div>
     </div>
@@ -1198,6 +1227,7 @@
   import HotSetting from './module/hotSetting.vue';
   import SubtitlesSetting from './module/subtitlesSetting.vue';
   import BgmSetting from './module/bgmSetting.vue';
+  import VisualAngle from './module/visualAngle.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
@@ -1226,7 +1256,7 @@
   import { setMarker } from './minix/hotMarker';
 
   const panoramaStore = usePanoramaStoreWithOut();
-  const { currMarker, getMarkersBySceneId } = storeToRefs(panoramaStore);
+  const { scene, currMarker, getMarkersBySceneId } = storeToRefs(panoramaStore);
 
   //热点标记组件ref
   const hotSettingRef = ref<any>();
@@ -1968,14 +1998,6 @@
     fisheye: { start: 2, end: 0 },
   };
 
-  const defaultPanoValues = {
-    pitch: { start: 0, end: 0 },
-    yaw: { start: 0, end: 0 },
-    zoom: { start: 50, end: 50 },
-    maxFov: { start: 90, end: 90 },
-    fisheye: { start: 1, end: 0 },
-  };
-
   let panoValues = { ...animatedValues };
 
   function intro(pitch, yaw) {
@@ -1997,7 +2019,9 @@
       },
     }).then(() => {
       isInitPano = false;
-      panoValues = defaultPanoValues;
+      panoValues = panoSceneData.value[panoSceneSelectIndex.value];
+      console.log(panoValues)
+
     });
   }
 
@@ -2040,11 +2064,14 @@
       // panorama:
       //   'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/666eea2aa17940a71ec36ee8.jpg',
       caption: 'Parc national du Mercantour <b>&copy; Damien Sorel</b>',
-      defaultPitch: panoValues.pitch.start,
-      defaultYaw: panoValues.yaw.start,
-      defaultZoomLvl: panoValues.zoom.start,
-      maxFov: panoValues.maxFov.start,
-      fisheye: panoValues.fisheye.start,
+      defaultPitch: sceneInfo.defaultPitch,
+      defaultYaw: sceneInfo.defaultYaw,
+      defaultZoomLvl: sceneInfo.defaultZoomLvl,
+      maxFov: sceneInfo.maxFov,
+      mixFov: sceneInfo.mixFov,
+      moveSpeed: 1.5,
+      zoomSpeed: 1.5,
+      fisheye: false,
       touchmoveTwoFingers: false,
       mousewheelCtrlKey: false, //无需ctrl + 鼠标滚动缩放
       navbar: false,
@@ -2063,6 +2090,7 @@
         ],
       ],
     });
+
     markersPlugin.value = viewer.getPlugin(MarkersPlugin);
     panoramaEventListener();
   }
@@ -2087,13 +2115,14 @@
       () => {
         setTimeout(() => {
           if (isInitPano) {
-            intro(panoValues.pitch.end, panoValues.pitch.end);
+            // intro(panoValues.pitch.end, panoValues.pitch.end);
           }
         }, 1000);
         let position = viewer.getPosition();
         currViewerPosition.yaw = position.yaw;
         currViewerPosition.pitch = position.pitch;
         panoramaStore.setViewerPosition(currViewerPosition);
+        visualAngleChange();
         initSceneHotMarker();
         panoramaStore.setMarkersPluginObj(markersPlugin.value);
       },
@@ -2351,6 +2380,34 @@
       // 先清除之前可能设置的动画
       noticeTextStyle.value = {'animation-duration': second + 's'};
     }
+  }
+
+  /**
+   * 视角设置改变事件
+   */
+  function visualAngleChange() {
+    
+    if (panoSceneData.value[panoSceneSelectIndex.value]) {
+      const currOperScene = panoSceneData.value[panoSceneSelectIndex.value];
+      console.log(currOperScene)
+      viewer.setOptions({
+        maxFov: currOperScene.maxFov,
+        minFov: currOperScene.minFov,
+        defaultZoomLvl: currOperScene.defaultZoomLvl,
+        defaultPitch: currOperScene.defaultPitch,
+        defaultYaw: currOperScene.defaultYaw,
+      });
+      console.log(viewer)
+    }
+  }
+
+  /**
+   * 设置初始视角
+   */
+  function initVisualAngle() {
+    scene.value.defaultYaw = currViewerPosition.yaw;
+    scene.value.defaultPitch = currViewerPosition.pitch;
+    createMessage.success('设置成功');
   }
 
   /**
