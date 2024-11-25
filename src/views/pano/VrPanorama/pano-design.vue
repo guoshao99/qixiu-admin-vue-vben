@@ -1148,7 +1148,7 @@
           <BgmSetting
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.MUSIC_SETTING"
           />
-          <VisualAngle
+          <VisualAngleSetting
             @change="visualAngleChange"
             @rotate="visualAngleRotate"
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.VISUAL_SETTING"
@@ -1228,7 +1228,7 @@
   import HotSetting from './module/hotSetting.vue';
   import SubtitlesSetting from './module/subtitlesSetting.vue';
   import BgmSetting from './module/bgmSetting.vue';
-  import VisualAngle from './module/visualAngle.vue';
+  import VisualAngleSetting from './module/visualAngleSetting.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
