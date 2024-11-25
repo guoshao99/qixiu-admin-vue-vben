@@ -1150,6 +1150,7 @@
           />
           <VisualAngle
             @change="visualAngleChange"
+            @rotate="visualAngleRotate"
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.VISUAL_SETTING"
           />
         </div>
@@ -2402,48 +2403,52 @@
   }
 
   /**
+   * 定位到初始视角
+   */
+  function visualAngleRotate() {
+    viewer.rotate({
+      yaw: scene.value.defaultYaw,
+      pitch: scene.value.defaultPitch,
+    })
+  }
+
+  /**
    * 设置初始视角
    */
   function initVisualAngle() {
     scene.value.defaultYaw = currViewerPosition.yaw;
     scene.value.defaultPitch = currViewerPosition.pitch;
 
-    // viewer.addEventListener('render', () => {
-    //   const canvas = viewer.renderer.renderer.domElement;
-    //   const ctx = canvas.getContext('2d');
+    viewer.addEventListener('render', () => {
+      const canvas = viewer.renderer.renderer.domElement;
+      const ctx = canvas.getContext('2d');
 
-    //   // 原始 canvas 的宽高
-    //   const originalWidth = canvas.width;
-    //   const originalHeight = canvas.height;
+      // 原始 canvas 的宽高
+      const originalWidth = canvas.width;
+      const originalHeight = canvas.height;
 
-    //   // 期望的截图宽高
-    //   const targetWidth = 300;
-    //   const targetHeight = 150;
+      // 期望的截图宽高
+      const targetWidth = 300;
+      const targetHeight = 150;
 
-    //   // 计算裁剪的起始坐标（居中）
-    //   const startX = (originalWidth - targetWidth) / 2;
-    //   const startY = (originalHeight - targetHeight) / 2;
+      // 计算裁剪的起始坐标（居中）
+      const startX = (originalWidth - targetWidth) / 2;
+      const startY = (originalHeight - targetHeight) / 2;
 
-    //   // 创建新的临时 canvas 用于调整大小和裁剪
-    //   const tempCanvas = document.createElement('canvas');
-    //   tempCanvas.width = targetWidth;
-    //   tempCanvas.height = targetHeight;
+      // 创建新的临时 canvas 用于调整大小和裁剪
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = targetWidth;
+      tempCanvas.height = targetHeight;
 
-    //   const tempCtx = tempCanvas.getContext('2d');
-    //   tempCtx.drawImage(canvas, startX, startY, targetWidth, targetHeight, 0, 0, targetWidth, targetHeight);
+      const tempCtx = tempCanvas.getContext('2d');
+      tempCtx.drawImage(canvas, startX, startY, targetWidth, targetHeight, 0, 0, targetWidth, targetHeight);
 
-    //   const dataURL = tempCanvas.toDataURL('image/jpeg', 0.7);
-    //   console.log(dataURL)
-    //   scene.value.visualAnglePic = dataURL;
+      const dataURL = tempCanvas.toDataURL('image/jpeg', 0.7);
+      scene.value.visualAnglePic = dataURL;
 
-    //   viewer.setOptions({
-    //     defaultYaw: 1,
-    //     defaultPitch: 1,
-    //   });
-
-    //   viewer.needsUpdate();
+      // viewer.needsUpdate();
     
-    // }, { once: true });
+    }, { once: true });
 
     createMessage.success('设置成功');
   }
