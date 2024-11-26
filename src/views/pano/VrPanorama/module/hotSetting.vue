@@ -1888,7 +1888,7 @@
       }
     }
 
-    if (!markerObj.title) {
+    if (!markerObj.title && getMenuType.value === MenuEnum.HOT_SETTING) {
       createMessage.error('请输入热点标题');
       return false;
     }
