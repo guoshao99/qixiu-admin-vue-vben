@@ -3,9 +3,13 @@
     <div class="absolute inset-0 flex flex-col">
       <div class="mb-10 flex h-50 items-center justify-between rounded bg-black-#28 px-10">
         <div class="flex">
-          <div class="Title-fiRxjo kysLRI text-xl font-medium">热点</div>
+          <div class="Title-fiRxjo kysLRI text-xl font-medium">
+            <span v-if="getMenuType === MenuEnum.HOT_SETTING"> 热点 </span>
+            <span v-if="getMenuType === MenuEnum.HOT_PASTER_SETTING"> 贴片 </span>
+            <span v-if="getMenuType === MenuEnum.HOT_RULER_SETTING"> 标尺 </span>
+          </div>
           <div class="Tip-wfKVt cLnSgJ ml-10 self-end text-base text-sm text-black-gray">
-            {{ getMarkersBySceneId.length }}/{{ hotMarkerCreateCount }}
+            {{ getMarkersByHotType.length }}/{{ hotMarkerCreateCount }}
           </div>
         </div>
         <!-- <div class="flex items-center">
@@ -68,33 +72,31 @@
         @click.stop="addHotMarker"
         class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-35 text-base"
       >
-        添加热点
+        <span v-if="getMenuType === MenuEnum.HOT_SETTING"> 添加热点 </span>
+        <span v-if="getMenuType === MenuEnum.HOT_PASTER_SETTING"> 添加贴片 </span>
+        <span v-if="getMenuType === MenuEnum.HOT_RULER_SETTING"> 添加标尺 </span>
       </button>
       <div
-        v-show="getMarkersBySceneId.length == 0"
+        v-show="getMarkersByHotType.length == 0"
         class="Tip-wfKVt cLnSgJ mt-5 text-center text-base text-sm text-black-gray"
       >
-        每个场景最多可添加{{ hotMarkerCreateCount }}个热点
+        每个场景最多可添加{{ hotMarkerCreateCount }}个
       </div>
       <div
-        v-show="getMarkersBySceneId.length == 0"
+        v-show="getMarkersByHotType.length == 0"
         class="Tip-wfKVt cLnSgJ mt-5 text-center text-base text-sm text-black-gray"
       >
-        添加后支持上下拖拽调整热点顺序
+        添加后支持上下拖拽调整数据顺序
       </div>
       <div class="relative flex-1">
         <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
           <div class="marker-list">
-            <VueDraggable
-              ref="markerVueDraggable"
-              v-model="dragMarkers"
-              @end="onEndDragMarker"
-            >
+            <VueDraggable ref="markerVueDraggable" v-model="dragMarkers" @end="onEndDragMarker">
               <div
                 @click.stop="handerHotMarkerUpdate(item)"
                 :key="index"
                 class="relative"
-                v-for="(item, index) in getMarkersBySceneId"
+                v-for="(item, index) in getMarkersByHotType"
               >
                 <div
                   :class="item.visible == 0 ? 'dashed-line' : ''"
@@ -184,7 +186,11 @@
       class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
     >
       <div class="flex h-50 items-center px-10">
-        <div class="Title-fiRxjo kysLRI text-xl font-medium">添加热点</div>
+        <div class="Title-fiRxjo kysLRI text-xl font-medium">
+          <span v-if="getMenuType === MenuEnum.HOT_SETTING"> 设置热点 </span>
+          <span v-if="getMenuType === MenuEnum.HOT_PASTER_SETTING"> 设置贴片 </span>
+          <span v-if="getMenuType === MenuEnum.HOT_RULER_SETTING"> 设置标尺 </span>
+        </div>
         <div class="inline-block ml-10">
           <div @click.stop="rightFormInfoOpenOrFold">
             <svg
@@ -283,7 +289,10 @@
                 </div>
               </div> -->
               <div class="">
-                <div class="mb-10 rounded bg-black-#28 p-15">
+                <div
+                  v-if="getMenuType === MenuEnum.HOT_SETTING"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -349,7 +358,7 @@
                     </svg>
                   </div>
                   <div class="mt-20">
-                    <div class="relative">
+                    <div v-if="getMenuType === MenuEnum.HOT_SETTING" class="relative">
                       <div id="headlessui-menu-button-242">
                         <Select
                           v-model:value="currMarkerObj.markerWay"
@@ -427,7 +436,7 @@
                       @click="handlerIconSetting"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                     >
-                      热点高级设置
+                      高级设置
                     </button>
                   </div>
                 </div>
@@ -519,7 +528,10 @@
                     </button> -->
                   </div>
                 </div>
-                <div class="mb-10 rounded bg-black-#28 p-15">
+                <div
+                  v-if="getMenuType === MenuEnum.HOT_SETTING"  
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -762,9 +774,10 @@
                     </button>
                   </div>
                 </div>
-                <div 
+                <div
                   v-show="currMarkerObj.markerType == MarkerType.VIDEO"
-                  class="mb-10 rounded bg-black-#28 p-15">
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -791,13 +804,21 @@
                       class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2 mb-20"
                       ><div
                         @click.stop="handerVideoSource(VideoSource.LOCAL)"
-                        :class="currMarkerObj.videoSource === VideoSource.LOCAL ? 'bg-blue text-white hover:bg-blue-active' : 'text-black-gray hover:text-white'"
-                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded "
+                        :class="
+                          currMarkerObj.videoSource === VideoSource.LOCAL
+                            ? 'bg-blue text-white hover:bg-blue-active'
+                            : 'text-black-gray hover:text-white'
+                        "
+                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded"
                         >本地上传</div
                       ><div
                         @click.stop="handerVideoSource(VideoSource.LINK)"
-                        :class="currMarkerObj.videoSource === VideoSource.LINK ? 'bg-blue text-white hover:bg-blue-active' : 'text-black-gray hover:text-white'"
-                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded "
+                        :class="
+                          currMarkerObj.videoSource === VideoSource.LINK
+                            ? 'bg-blue text-white hover:bg-blue-active'
+                            : 'text-black-gray hover:text-white'
+                        "
+                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded"
                         >第三方视频</div
                       ></div
                     >
@@ -806,17 +827,18 @@
                       <button
                         v-if="currMarkerObj.videoSource === VideoSource.LOCAL"
                         @click.stop="handleModalMaterial(MateriaBusType.HOT_MARKER_VIDEO)"
-                        class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base">
+                        class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                      >
                         上传视频
                       </button>
                       <div class="mt-20 mb-10 flex"
                         ><div>视频文件：</div><div class="ml-10 self-end text-black-gray"></div
                       ></div>
                       <div
-                        class="relative mb-10 flex h-35 select-none items-center rounded bg-black-border px-10">
-                        
+                        class="relative mb-10 flex h-35 select-none items-center rounded bg-black-border px-10"
+                      >
                         <div class="mx-5 flex-grow truncate text-base text-white">
-                          {{ currMarkerObj.videoName || '请上传视频'}}
+                          {{ currMarkerObj.videoName || '请上传视频' }}
                         </div>
                       </div>
                       <div class="mt-20 mb-10 flex Tip-wfKVt cLnSgJ text-sm text-black-gray">
@@ -1043,7 +1065,7 @@
                   class="custom-slider"
                   v-model:value="currMarkerObj.scale"
                   :min="1"
-                  :max="100"
+                  :max="200"
                 />
               </div>
             </div>
@@ -1059,7 +1081,7 @@
                   class="custom-slider"
                   v-model:value="currMarkerObj.width"
                   :min="1"
-                  :max="2000"
+                  :max="getMenuType === MenuEnum.HOT_SETTING ? 100 : 2000"
                 />
               </div>
             </div>
@@ -1075,7 +1097,7 @@
                   class="custom-slider"
                   v-model:value="currMarkerObj.height"
                   :min="1"
-                  :max="2000"
+                  :max="getMenuType === MenuEnum.HOT_SETTING ? 100 : 2000"
                 />
               </div>
             </div>
@@ -1118,7 +1140,11 @@
     <!--素材库组件-->
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
     <!--全景列表-->
-    <PanoList @register="registerPanoListIndex" :record="sceneRecord" @success="handleSelectPanoListSuccess" />
+    <PanoList
+      @register="registerPanoListIndex"
+      :record="sceneRecord"
+      @success="handleSelectPanoListSuccess"
+    />
     <!---对话框 Modal-->
     <modalContextHolder />
   </div>
@@ -1155,7 +1181,7 @@
     Menu,
     MenuItem,
     Form,
-    FormItem
+    FormItem,
   } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
@@ -1176,6 +1202,8 @@
     MateriaBusType,
     MateriaUserType,
     RowSelectType,
+    HotFunTypeEnum,
+    MenuEnum,
   } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
@@ -1193,7 +1221,14 @@
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
-  const { getMarkersBySceneId, dragPosition, markersPluginObj, scene } = storeToRefs(panoramaStore);
+  const {
+    getMarkersBySceneId,
+    dragPosition,
+    markersPluginObj,
+    scene,
+    getMenuType,
+    getMarkersByHotType,
+  } = storeToRefs(panoramaStore);
 
   const emit = defineEmits([
     'success',
@@ -1244,6 +1279,7 @@
     videoUrl: null,
     videoSource: VideoSource.LOCAL,
     videoName: null,
+    hotFunType: HotFunTypeEnum.HOTSPOT,
   };
 
   nextTick(() => {
@@ -1350,6 +1386,22 @@
     currMarkerObj.value.yaw = position.yaw;
     currMarkerObj.value.pitch = position.pitch;
 
+    //非热点类型功能设置默认数据
+    if (
+      getMenuType.value == MenuEnum.HOT_PASTER_SETTING ||
+      getMenuType.value == MenuEnum.HOT_RULER_SETTING
+    ) {
+      currMarkerObj.value.markerType = MarkerType.NO_OPERATE;
+      currMarkerObj.value.markerWay = MarkerWay.IMAGE;
+      currMarkerObj.value.showTitle = false;
+      currMarkerObj.value.width = 100;
+      currMarkerObj.value.height = 100;
+      currMarkerObj.value.hotFunType =
+        getMenuType.value == MenuEnum.HOT_PASTER_SETTING
+          ? HotFunTypeEnum.PASTER
+          : HotFunTypeEnum.RULER;
+    }
+
     setStoreNewCurrMarker();
     addOrUpdateHotMarker({ flag: true });
 
@@ -1396,18 +1448,18 @@
       console.log('修改标记', mk);
       markersPluginObj.value.updateMarker(mk);
     }
-    // if (!currMarker.showTitle) {
-    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    // } else {
-    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    // }
-    // if (!currMarker.showTitle) {
-    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    // } else {
-    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    // }
+    if (!currMarker.showTitle) {
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    } else {
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    }
+    if (!currMarker.showTitle) {
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    } else {
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    }
     if (operateObj.saveToScene) {
       const sceneIndex = panoramaStore.getSceneIndex;
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(currMarker);
@@ -1633,6 +1685,9 @@
    * 热点类型改变事件
    */
   function handlerMarkerTypeChange(val) {
+    if (currMarkerObj.value.markerWay === MarkerWay.TEXT) {
+      return;
+    }
     let logoType = getLogoType(val);
     currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
     currMarkerObj.value.popContent = null;
@@ -1798,7 +1853,7 @@
     tempArticle.value.popContent = value;
   }
 
-  function handerVideoSource(source){
+  function handerVideoSource(source) {
     currMarkerObj.value.videoSource = source;
     currMarkerObj.value.videoUrl = null;
     currMarkerObj.value.videoName = null;
@@ -1986,9 +2041,9 @@
 
     //新增的数据保存至场景里面
     const sceneIndex = panoramaStore.getSceneIndex;
-    console.log('当前场景下标', sceneIndex)
+    console.log('当前场景下标', sceneIndex);
     const marker = currMarkerObj.value;
-    console.log(panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex])
+    console.log(panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex]);
     if (isAdd.value) {
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(marker);
     } else {

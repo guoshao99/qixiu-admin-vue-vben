@@ -14,10 +14,6 @@ export function setMarker(currMarker: Object) {
       content: currMarker.title,
       position: 'top center',
     },
-    // style: {
-    //   backgroundColor: 'rgba(1, 0, 0, 0.5)',
-    //   border: '1px solid rgb(250 100 0)'
-    // },
     scale: {
       //最小缩放比例，最大缩放比例
       zoom: [currMarker.scale / 100, 1],

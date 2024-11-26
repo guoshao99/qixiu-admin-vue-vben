@@ -16,6 +16,8 @@ export enum MenuEnum {
   CONTRAST_SETTING = 'CONTRAST_SETTING',
   COMPASS_SETTING = 'COMPASS_SETTING',
   PASSWORD_SETTING = 'PASSWORD_SETTING',
+  HOT_PASTER_SETTING = 'HOT_PASTER_SETTING',
+  HOT_RULER_SETTING = 'HOT_RULER_SETTING',
 }
 
 /**
@@ -127,4 +129,13 @@ export enum MateriaBusType {
 export enum MateriaUserType {
   SYSTEM = 'SYSTEM',
   USER = 'USER',
+}
+
+/**
+ * 热点功能类型
+ */
+export enum HotFunTypeEnum {
+  HOTSPOT = 'HOTSPOT',
+  PASTER = 'PASTER',
+  RULER = 'RULER',
 }

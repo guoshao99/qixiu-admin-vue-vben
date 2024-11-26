@@ -1137,7 +1137,9 @@
             ref="hotSettingRef"
             v-if="
               panoramaData.vrPanorama &&
-              panoFunMenuSelType == MenuEnum.HOT_SETTING &&
+              (panoFunMenuSelType == MenuEnum.HOT_SETTING || panoFunMenuSelType == MenuEnum.HOT_PASTER_SETTING
+              || panoFunMenuSelType == MenuEnum.HOT_RULER_SETTING
+              ) &&
               panoSceneData.length > 0
             "
           />
@@ -1256,7 +1258,7 @@
   import { setMarker } from './minix/hotMarker';
 
   const panoramaStore = usePanoramaStoreWithOut();
-  const { scene, currMarker, getMarkersBySceneId } = storeToRefs(panoramaStore);
+  const { scene, currMarker, getMarkersBySceneId, getMarkersByHotType } = storeToRefs(panoramaStore);
 
   //热点标记组件ref
   const hotSettingRef = ref<any>();
@@ -2068,7 +2070,7 @@
       defaultYaw: sceneInfo.defaultYaw,
       defaultZoomLvl: sceneInfo.defaultZoomLvl,
       maxFov: sceneInfo.maxFov,
-      mixFov: sceneInfo.mixFov,
+      minFov: sceneInfo.minFov,
       moveSpeed: 1.5,
       zoomSpeed: 1.5,
       fisheye: false,
@@ -2213,8 +2215,12 @@
    */
   function initSceneHotMarker() {
     if (markersPlugin.value) {
-      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-        let currSceneMarkers = panoramaStore.getMarkersBySceneId;
+      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING ||
+        panoFunMenuSelType.value == MenuEnum.HOT_PASTER_SETTING||
+        panoFunMenuSelType.value == MenuEnum.HOT_RULER_SETTING
+      ) {
+        // let currSceneMarkers = panoramaStore.getMarkersBySceneId;
+        let currSceneMarkers = getMarkersByHotType.value;
         let mks = [];
         currSceneMarkers.forEach((item) => {
           let mk = setMarker(item);
@@ -2222,7 +2228,14 @@
           mks.push(mk);
         });
         markersPlugin.value.setMarkers(mks);
-        markersPlugin.value.showAllTooltips();
+        // markersPlugin.value.showAllTooltips();
+        currSceneMarkers.forEach((item) => {
+          if (item.showTitle) {
+            markersPlugin.value.showMarkerTooltip(item.elementId)
+          } else {
+            markersPlugin.value.hideMarkerTooltip(item.elementId)
+          }
+        });
         console.log('初始化场景热点标记');
       } else {
         //不在热点标记菜单的情况下隐藏全部热点
