@@ -1072,7 +1072,7 @@
           </div>
           <div class="mb-10 rounded bg-black-#28 p-10">
             <div class="mb-10 flex justify-between">
-              图标高度：
+              图标宽度：
               <div>{{ currMarkerObj.width }}</div>
             </div>
             <div class="relative">
@@ -1088,7 +1088,7 @@
           </div>
           <div class="mb-10 rounded bg-black-#28 p-10">
             <div class="mb-10 flex justify-between">
-              图标宽度：
+              图标高度：
               <div>{{ currMarkerObj.height }}</div>
             </div>
             <div class="relative">
