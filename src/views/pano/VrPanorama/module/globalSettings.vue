@@ -3042,7 +3042,7 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    let thumbnail = rowsData[0].thumbnail;
+    let thumbnail = rowsData[0].thUrl;
     if (selectMaterType.value == 'avatar') {
       panoramaData.value.vrPanorama.authorAvatar = thumbnail;
     } else if (selectMaterType.value == 'cover') {

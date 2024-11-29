@@ -187,7 +187,7 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    currScene.value.audio = rowsData[0].directUrl;
+    currScene.value.audio = rowsData[0].url;
     currScene.value.audioName = rowsData[0].originalFilename;
   }
 </script>

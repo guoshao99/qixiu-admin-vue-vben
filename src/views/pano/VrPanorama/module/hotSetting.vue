@@ -1755,11 +1755,11 @@
   function handleSelectMateriaSuccess(rowsData) {
     if (materiaBusType.value == MateriaBusType.HOT_MARKER_ICON) {
       const isGif = rowsData[0].extendName.toLowerCase() === 'gif';
-      let thumbnail = isGif ? rowsData[0].directUrl : rowsData[0].thumbnail;
+      let thumbnail = isGif ? rowsData[0].url : rowsData[0].thUrl;
       currMarkerObj.value.markerWayValue = thumbnail;
     } else if (materiaBusType.value == MateriaBusType.HOT_MARKER_VIDEO) {
       let row = rowsData[0];
-      currMarkerObj.value.videoUrl = row.directUrl;
+      currMarkerObj.value.videoUrl = row.url;
       currMarkerObj.value.videoName = row.originalFilename;
     }
   }

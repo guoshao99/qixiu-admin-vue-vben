@@ -1300,15 +1300,7 @@
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
   const panoFunMenuSelType = ref(MenuEnum.GLOBAL_SETTING);
-  //所有需要显示高亮色的元素class
-  const iconClasss = [
-    '.IconMore-iIkDoK',
-    '.IconPlus-hmSMER',
-    '.IconArrow-iORbpK',
-    '.IconOff-gOYnoh',
-    '.IconOn-hohULD',
-    '.IconClose-cPStkx',
-  ];
+
   //卡片样式
   const popoverOverlayStyle = reactive({
     zIndex: 1000,
@@ -1357,6 +1349,14 @@
     yaw: 0,
     pitch: 0,
   });
+
+  const defaultSceneConfig = {
+    maxFov: 90,
+    minFov: 30,
+    defaultZoomLvl: 50,
+    defaultPitch: 0,
+    defaultYaw: 0,
+  }
   
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
@@ -1717,7 +1717,7 @@
   async function handleSelectMateriaSuccess(rowsData) {
     let groupId = getSelectGroupId();
     console.log(rowsData);
-    //thumbnail,directUrl ,originalFilename
+    //thUrl,url ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
     let sceneLength = panoSceneData.value.length == 0;
 
@@ -1728,7 +1728,7 @@
         audioAutoPlay: true,
         audioLoopPlay: true,
         groupId: groupId,
-        sceneCover: rec.thumbnail,
+        sceneCover: rec.thUrl,
         sceneImage: rec.previewUrl,
         sceneName: rec.originalFilename,
         markers: [],
@@ -1739,6 +1739,7 @@
         height: rec.height,
         rows: rec.rows,
         cols: rec.cols,
+        ... defaultSceneConfig,
       });
     });
 
@@ -2034,7 +2035,6 @@
     if (panoSceneData.value.length > 0) {
       sceneInfo = panoSceneData.value[panoSceneSelectIndex.value];
     }
-
     if (!sceneInfo) {
       // createMessage.error('获取场景信息失败');
       viewer = null;

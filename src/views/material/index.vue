@@ -63,6 +63,7 @@
         >
           <template #toolbar>
             <!--    上传    -->
+            <PartUpload />
             <UploadFile
               v-if="categoryType == 'USER'"
               btnTitle="上传文件"
@@ -80,13 +81,13 @@
             <div v-if="column.dataIndex === 'originalFilename'">
               <Image
                 :width="40"
-                :src="record.thumbnail || record.directUrl"
-                v-if="record.mediaType == 'image'"
+                :src="record.thUrl || record.url"
+                v-if="record.contentType == 'image'"
               />
               <Image
                 :width="40"
                 :src="getImageUrl('mp3.png')"
-                v-else-if="record.mediaType == 'audio'"
+                v-else-if="record.contentType == 'audio'"
               />
               <span class="ml-15">{{ record.originalFilename }}</span>
             </div>
@@ -128,7 +129,7 @@
   import { Modal, Input, Image } from 'ant-design-vue';
   import { columnsMate, queryFormSchemaMate } from '@/views/oss/OssFileInfo/data.ts';
   import { BasicTable, useTable } from '@/components/Table';
-  import { UploadFile } from '@/components/Upload';
+  import { UploadFile, PartUpload } from '@/components/Upload';
   import { uploadApi } from '@/api/sys/upload';
   import {
     insertCategoryOssFileCategoryApi,

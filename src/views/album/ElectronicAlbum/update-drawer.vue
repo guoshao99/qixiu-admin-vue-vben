@@ -535,14 +535,14 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    const url = rowsData[0].directUrl;
+    const url = rowsData[0].url;
     if (Object.keys(formState.value).includes(field.value)) {
       if (field.value === 'bgMusic') {
         formState.value.bgMusic = url;
         formState.value.musicName = rowsData[0].originalFilename;
       } else if (field.value == 'albumImgs') {
         rowsData.forEach((item) => {
-          let imgObj = { objectUrl: item.directUrl, thObjectUrl: item.thumbnail, objectId: item.objectId }
+          let imgObj = { objectUrl: item.url, thObjectUrl: item.thUrl, objectId: item.objectId }
           if (formState.value.albumImgs?.length < albumLength) {
             formState.value.albumImgs.push(imgObj);
           } else {

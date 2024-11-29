@@ -190,12 +190,12 @@
     //如果图片类别是image 则是选择封面图的
     let classified = rowsData[0].classified;
     if (classified == 'image') {
-      sceneInfoData.sceneCover = rowsData[0].thumbnail;
+      sceneInfoData.sceneCover = rowsData[0].thUrl;
     } else if (classified == 'panorama') {
-      sceneInfoData.sceneImage = rowsData[0].directUrl;
-      sceneInfoData.sceneCover = sceneInfoData.sceneCover || rowsData[0].thumbnail;
+      sceneInfoData.sceneImage = rowsData[0].url;
+      sceneInfoData.sceneCover = sceneInfoData.sceneCover || rowsData[0].thUrl;
     } else if (classified == 'audio') {
-      sceneInfoData.audio = rowsData[0].directUrl;
+      sceneInfoData.audio = rowsData[0].url;
       sceneInfoData.audioName = rowsData[0].originalFilename;
     }
   }
