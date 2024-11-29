@@ -147,7 +147,7 @@
         },
         processParams: function (params, file, chunk, isTest) {
           if (!params.url) {
-            params.url = chunk.fileInfo?.url;
+            params.url = chunk.fileInfo?.url || null;
           }
           return params;
         },
@@ -241,13 +241,23 @@
           createMessage.error(`文件不能超出${msgSize}M`);
           return false;
         }
-        panelShow.value = true;
-        trigger('fileAdded');
+
         const fileType = file.file.type;
         customParams.contentType = fileType;
         const dimensions = await getImageDimensions(file);
         customParams.width = dimensions?.width;
         customParams.height = dimensions?.height;
+
+        //全景图 2:1
+        if (customParams?.classified === 'panorama') {
+          if (dimensions?.width / dimensions?.height != 2) {
+            createMessage.error(`请上传2:1的全景图`);
+            return false;
+          }
+        }
+
+        panelShow.value = true;
+        trigger('fileAdded');
 
         // 将额外的参数赋值到每个文件上，以不同文件使用不同params的需求
         file.params = customParams;
@@ -610,6 +620,11 @@
   #global-uploader-btn {
     position: absolute;
     clip: rect(0, 0, 0, 0);
+    background-color: #0960bd;
+    color: #fff;
+    border-radius: 6px;
+    border: 1px solid #0960bd;
+    height: 32px;
   }
 
   .global-uploader-single {

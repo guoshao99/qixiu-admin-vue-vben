@@ -842,7 +842,7 @@
                         </div>
                       </div>
                       <div class="mt-20 mb-10 flex Tip-wfKVt cLnSgJ text-sm text-black-gray">
-                        支持格式：MP4,文件体积不超过100MB
+                        支持格式：MP4,文件体积不超过60MB
                       </div>
                     </div>
                     <!---输入链接-->

@@ -38,8 +38,8 @@ export const ACCEPT_CONFIG = {
     },
     video: {
       text: '视频',
-      size: 30,
-      byteSize: 30 * 1024 * 1024,
+      size: 80,
+      byteSize: 80 * 1024 * 1024,
     },
   },
   getAll() {
