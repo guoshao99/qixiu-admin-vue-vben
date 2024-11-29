@@ -1,5 +1,5 @@
 <template>
-  <div id="global-uploader" :class="{ 'global-uploader-single': !global }">
+  <div id="global-uploader" :class="{ 'global-uploader-single': global }">
     <!-- 上传 -->
     <uploader
       ref="uploaderRef"
@@ -19,41 +19,46 @@
         >选择文件</uploader-btn
       >
 
-      <uploader-list v-show="panelShow">
-        <template #default="{ fileList }">
-          <div class="file-panel" :class="{ collapse: collapse }">
-            <div class="file-title">
-              <div class="title">文件列表</div>
-              <div class="operate">
-                <a-button class="button" type="link" @click="collapse = !collapse">
-                  <template #icon>
-                    <Icon :icon="collapse ? 'ri:fullscreen-fill' : 'ri:subtract-fill'" width="18" />
-                  </template>
-                </a-button>
-                <a-button class="button" type="link" @click="close">
-                  <template #icon>
-                    <Icon icon="ri:close-fill" width="20" />
-                  </template>
-                </a-button>
+      <div class="uploader-list-container">
+        <uploader-list v-show="panelShow">
+          <template #default="{ fileList }">
+            <div class="file-panel" :class="{ collapse: collapse }">
+              <div class="file-title">
+                <div class="title">文件列表</div>
+                <div class="operate">
+                  <a-button class="button" type="link" @click="collapse = !collapse">
+                    <template #icon>
+                      <Icon
+                        :icon="collapse ? 'ri:fullscreen-fill' : 'ri:subtract-fill'"
+                        width="18"
+                      />
+                    </template>
+                  </a-button>
+                  <a-button class="button" type="link" @click="close">
+                    <template #icon>
+                      <Icon icon="ri:close-fill" width="20" />
+                    </template>
+                  </a-button>
+                </div>
               </div>
-            </div>
 
-            <ul class="file-list">
-              <li v-for="file in fileList" :key="file.id" class="file-item">
-                <uploader-file
-                  ref="files"
-                  :class="['file_' + file.id, customStatus]"
-                  :file="file"
-                  :list="true"
-                />
-              </li>
-              <div v-if="!fileList.length" class="no-file">
-                <Icon icon="ri:file-3-line" width="16" /> 暂无待上传文件
-              </div>
-            </ul>
-          </div>
-        </template>
-      </uploader-list>
+              <ul class="file-list">
+                <li v-for="file in fileList" :key="file.id" class="file-item">
+                  <uploader-file
+                    ref="files"
+                    :class="['file_' + file.id, customStatus]"
+                    :file="file"
+                    :list="true"
+                  />
+                </li>
+                <div v-if="!fileList.length" class="no-file">
+                  <Icon icon="ri:file-3-line" width="16" /> 暂无待上传文件
+                </div>
+              </ul>
+            </div>
+          </template>
+        </uploader-list>
+      </div>
     </uploader>
   </div>
 </template>
@@ -103,10 +108,9 @@
       options: {
         type: Object,
       },
-      //文件上传大小-0使用默认大小
-      fileSize: {
-        type: Number,
-        default: 0,
+      //上传时业务参数
+      busParams: {
+        type: Object,
       },
     },
     emits: ['fileAdded', 'fileSuccess'],
@@ -175,12 +179,12 @@
       const uploader = computed(() => uploaderRef.value?.uploader);
 
       let customParams = {};
+      let busParamsObj = {};
       watch(
         () => props.params,
         (data) => {
           if (data) {
             customParams = Object.assign(customParams, data);
-            // console.log(customParams);
           }
         },
       );
@@ -190,6 +194,16 @@
           if (data) {
             setTimeout(() => {
               customizeOptions(data);
+            }, 0);
+          }
+        },
+      );
+      watch(
+        () => props.busParams,
+        (data) => {
+          if (data) {
+            setTimeout(() => {
+              busParamsObj = Object.assign(busParamsObj, data);
             }, 0);
           }
         },
@@ -217,10 +231,12 @@
       }
       async function onFileAdded(file) {
         //文件类别对象
-        const fileClassified = ACCEPT_CONFIG.getFileClassified(props.params.classified);
+        const fileClassified = ACCEPT_CONFIG.getFileClassified(customParams?.classified);
         const fileSize =
-          props.fileSize > 0 ? props.fileSize * 1024 * 1024 : fileClassified.byteSize;
-        const msgSize = props.fileSize > 0 ? props.fileSize : fileClassified.size;
+          busParamsObj?.fileSize > 0
+            ? busParamsObj.fileSize * 1024 * 1024
+            : fileClassified.byteSize;
+        const msgSize = busParamsObj?.fileSize > 0 ? busParamsObj.fileSize : fileClassified.size;
         if (file.getSize() > fileSize) {
           createMessage.error(`文件不能超出${msgSize}M`);
           return false;
@@ -311,7 +327,7 @@
           .then(async (responseData) => {
             statusRemove(file.id);
             if (responseData.code === 200) {
-              if ('panorama' === customParams.classified.toLowerCase()) {
+              if ('panorama' === customParams?.classified?.toLowerCase()) {
                 statusSet(file.id, 'makeIn');
                 const cutResult = await imageCutApi({ file: file.file }, responseData.data);
                 if (cutResult.data) {
@@ -430,8 +446,9 @@
       }
 
       onMounted(() => {
-        Bus.on('openUploader', ({ params = {}, options = {} }) => {
+        Bus.on('openUploader', ({ params = {}, options = {}, busParams = {} }) => {
           customParams = params;
+          busParamsObj = busParams;
 
           customizeOptions(options);
 
@@ -473,6 +490,14 @@
 
     .uploader-app {
       width: 520px;
+    }
+
+    .uploader-list-container {
+      position: fixed;
+      z-index: 20;
+      right: 15px;
+      bottom: 15px;
+      box-sizing: border-box;
     }
 
     .file-panel {
