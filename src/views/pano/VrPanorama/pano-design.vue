@@ -1737,8 +1737,8 @@
         showCaptions: true,
         width: rec.width,
         height: rec.height,
-        rows: rec.rows,
-        cols: rec.cols,
+        fileRows: rec.fileRows,
+        fileCols: rec.fileCols,
         ... defaultSceneConfig,
       });
     });
@@ -2055,8 +2055,8 @@
       ],
       panorama: {
         width: sceneInfo.width,
-        cols: sceneInfo.cols,
-        rows: sceneInfo.rows,
+        cols: sceneInfo.fileCols,
+        rows: sceneInfo.fileRows,
         baseUrl: `${panoCutBase}${panoBaseImage}`,
         tileUrl: (col, row) => {
           return `${panoCutBase}/piece_${row}_${col}.jpg`;
