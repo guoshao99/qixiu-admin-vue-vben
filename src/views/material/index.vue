@@ -272,8 +272,10 @@
    */
   function updateFileAccept() {
     let classified = uploadParams.classified;
-    if (classified == 'image' || classified == 'panorama') {
+    if (classified == 'image') {
       fileAccept.value = ['.jpg', '.jpeg', '.png', '.gif'];
+    } else if (classified == 'panorama') {
+      fileAccept.value = ['.jpg', '.jpeg'];
     } else if (classified == 'audio') {
       fileAccept.value = ['.mp3'];
     } else if (classified == 'video') {

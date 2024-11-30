@@ -23,8 +23,8 @@ export const ACCEPT_CONFIG = {
     },
     panorama: {
       text: '全景图',
-      size: 120,
-      byteSize: 120 * 1024 * 1024,
+      size: 100,
+      byteSize: 100 * 1024 * 1024,
     },
     image: {
       text: '图片',
@@ -38,8 +38,8 @@ export const ACCEPT_CONFIG = {
     },
     video: {
       text: '视频',
-      size: 80,
-      byteSize: 80 * 1024 * 1024,
+      size: 60,
+      byteSize: 60 * 1024 * 1024,
     },
   },
   getAll() {

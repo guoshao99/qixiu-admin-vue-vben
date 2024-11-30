@@ -76,13 +76,14 @@
    *
    *   2. 作为普通组件在单个页面中调用，使用props
    */
-  import { ref, watch, computed, nextTick, onMounted, reactive } from 'vue';
+  import { ref, watch, computed, nextTick, onMounted, reactive, onBeforeUnmount } from 'vue';
   import Icon from '@/components/Icon/Icon.vue';
   import { useMessage } from '@/hooks/web/useMessage';
   import { getToken } from '@/utils/auth';
   import { getAppEnvConfig } from '@/utils/env';
-  import { ossPartMergeChunkApi, imageCutApi } from '@/api/oss/OssFilePartUploadApi';
+  import { ossPartMergeChunkApi } from '@/api/oss/OssFilePartUploadApi';
   import { deleteOssFilePartInfoApi } from '@/api/oss/OssFilePartInfoApi';
+  import { ossFileInfoQueryTaskApi } from '@/api/oss/OssFileInfoApi';
   import { ACCEPT_CONFIG } from '@/utils/accept';
   import { generateMD5 } from '@/utils/file/md5';
   import Bus from '@/utils/bus';
@@ -181,6 +182,7 @@
 
       const uploader = computed(() => uploaderRef.value?.uploader);
 
+      let intervalId;
       let customParams = {};
       let busParamsObj = {};
       watch(
@@ -344,18 +346,14 @@
             if (responseData.code === 200) {
               if ('panorama' === customParams?.classified?.toLowerCase()) {
                 statusSet(file.id, 'makeIn');
-                const cutResult = await imageCutApi({ file: file.file }, responseData.data);
-                if (cutResult.data) {
-                  statusSet(file.id, 'makeComplete');
-                } else {
-                  statusSet(file.id, 'failed');
-                }
+                await queryTaskRequest(responseData.data, file.id);
+              } else {
+                // 文件合并成功
+                trigger('fileSuccess');
+                statusRemove(file.id);
               }
-              // 文件合并成功
-              trigger('fileSuccess');
-              statusRemove(file.id);
             } else {
-              createMessage.error('上传失败');
+              createMessage.error('上传异常');
               statusSet(file.id, 'failed');
             }
           })
@@ -365,8 +363,45 @@
           });
       }
 
+      /**
+       * 查询制作任务
+       */
+      async function queryTaskRequest(id, fileId) {
+        let requestCount = 0;
+        const requestFunction = async () => {
+          try {
+            const result = await ossFileInfoQueryTaskApi(id);
+            if (result) {
+              statusSet(fileId, 'makeComplete');
+              // 成功则停止循环请求
+              clearInterval(intervalId);
+              createMessage.success('制作完成');
+              close();
+              // 文件合并成功
+              trigger('fileSuccess');
+              statusRemove(fileId);
+              return result;
+            }
+            requestCount++;
+            if (requestCount === 30) {
+              statusSet(fileId, 'timeout');
+              clearInterval(intervalId);
+              createMessage.success('制作超时,请刷新重试');
+              return;
+            }
+          } catch (error) {
+            console.error('请求出错', error);
+          }
+        };
+        // 固定 x 秒间隔请求
+        intervalId = setInterval(requestFunction, 5000);
+      }
+
       async function onFileRemoved(file) {
         file.pause();
+        if (intervalId) {
+          clearInterval(intervalId);
+        }
         setTimeout(() => {
           if (file.chunks.length > 0) {
             const uploadId = file.chunks[0]?.fileInfo?.uploadId;
@@ -427,6 +462,11 @@
             bgc: '#e2eeff',
             color: 'green',
           },
+          timeout: {
+            text: '制作超时',
+            bgc: '#e2eeff',
+            color: 'green',
+          },
         };
 
         customStatus.value = status;
@@ -471,6 +511,11 @@
             uploadBtnRef.value.$el.click();
           }
         });
+      });
+      onBeforeUnmount(() => {
+        if (intervalId) {
+          clearInterval(intervalId);
+        }
       });
 
       return {
