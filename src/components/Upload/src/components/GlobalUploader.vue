@@ -149,6 +149,9 @@
           if (!params.url) {
             params.url = chunk.fileInfo?.url || null;
           }
+          if (!params.fileId) {
+            params.fileId = chunk.fileInfo?.id || null;
+          }
           return params;
         },
         query: (file, chunk) => {
@@ -333,7 +336,14 @@
       function onFileSuccess(rootFile, file, response, chunk) {
         statusSet(file.id, 'merging');
 
-        mergeFn(chunk.fileInfo?.url)
+        console.log(file)
+        console.log(file.chunks.length)
+        console.log(chunk.fileInfo)
+
+        chunk.fileInfo.totalChunks = file.chunks.length;
+        chunk.fileInfo.totalSize = file.size;
+
+        mergeFn({ ...chunk.fileInfo })
           .then(async (responseData) => {
             statusRemove(file.id);
             if (responseData.code === 200) {

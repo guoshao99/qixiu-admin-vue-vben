@@ -9,10 +9,11 @@ enum Api {
 /**
  * 合并 分片文件
  */
-export const ossPartMergeChunkApi = (url: any) => {
+export const ossPartMergeChunkApi = (fileInfo) => {
   return defHttp.post<void>(
     {
-      url: `${Api.REST}/partUpload/uploader/merge?url=${url}`,
+      url: `${Api.REST}/partUpload/uploader/merge`,
+      data: fileInfo,
     },
     {
       isTransformResponse: false,
