@@ -272,7 +272,6 @@
       function getImageDimensions(file) {
         const fileType = file.file.type;
         if (!fileType.startsWith('image/')) {
-          console.log('获取失败');
           return;
         }
         return new Promise((resolve, reject) => {
@@ -335,10 +334,6 @@
       }
       function onFileSuccess(rootFile, file, response, chunk) {
         statusSet(file.id, 'merging');
-
-        console.log(file)
-        console.log(file.chunks.length)
-        console.log(chunk.fileInfo)
 
         chunk.fileInfo.totalChunks = file.chunks.length;
         chunk.fileInfo.totalSize = file.size;
