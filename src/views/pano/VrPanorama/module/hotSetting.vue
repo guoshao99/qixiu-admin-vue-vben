@@ -1221,8 +1221,8 @@
   import { WangEditor } from '@/components/Editor';
   import { VueDraggable } from 'vue-draggable-plus';
 
-  import imagePaste from '@/assets/images/pano/design/image_paste.jpg';
-  import videoPaste from '@/assets/images/pano/design/video_paste.jpg';
+  import imagePaste from '@/assets/images/pano/design/image_paste.png';
+  import videoPaste from '@/assets/images/pano/design/video_paste.png';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1747,13 +1747,14 @@
   function handlerMarkerWayChange(val) {
     let markerType = currMarkerObj.value.markerType;
     //多增加一个条件  val == IMAGE 默认用户系统图，可以自己选择上传文件
-    if (
-      (val == MarkerWay.SYSTEM_ICON || val == MarkerWay.IMAGE) &&
+    if ((val == MarkerWay.SYSTEM_ICON) &&
       (markerType == 'SCENE_CHANGE' || markerType == 'PRE_SCENE' || markerType == 'NEXT_SCENE')
-    ) {
+    ){
       let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
       currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
-    } else if (val == MarkerWay.IMAGE_LAYER || val == MarkerWay.VIDEO_LAYER) {
+    } else if (val == MarkerWay.IMAGE) {
+      currMarkerObj.value.markerWayValue = 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/image/674dd67cf7afc640f5afe3f6.png';
+    } else if (val == MarkerWay.VIDEO_LAYER  || val == MarkerWay.IMAGE_LAYER) {
       currMarkerObj.value.markerWayValue = val == MarkerWay.IMAGE_LAYER ? imagePaste : videoPaste;
       currMarkerObj.value.width = defaultElementMarker.width;
       currMarkerObj.value.height = defaultElementMarker.height;
@@ -2079,7 +2080,7 @@
     handerSwitchReset,
     addOrUpdateHotMarker,
     restCurrUpdateHotMarker,
-    delMarkerPLuginHotMarker
+    delMarkerPLuginHotMarker,
   });
 
   /**
