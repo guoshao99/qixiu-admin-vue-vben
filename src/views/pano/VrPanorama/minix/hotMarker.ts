@@ -69,7 +69,7 @@ function createCustomiDom(currMarker) {
     img.style.height = '100%';
     pasterDiv.appendChild(img);
   } else if (MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
-    if (!currMarker.markerWayValue.startsWith('http')) {
+    if (!currMarker.markerWayValue.endsWith('.mp4')) {
       const img = document.createElement('img');
       img.src = currMarker.markerWayValue;
       img.style.width = '100%';

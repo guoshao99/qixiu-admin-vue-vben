@@ -380,7 +380,8 @@
                     <div
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
-                        currMarkerObj.markerWay == MarkerWay.IMAGE
+                        currMarkerObj.markerWay == MarkerWay.IMAGE ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER
                       "
                       class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-70"
                     >
@@ -410,7 +411,8 @@
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
                         currMarkerObj.markerWay == MarkerWay.IMAGE ||
-                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER
+                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER ||
+                        currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER
                       "
                     >
                       <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
@@ -1288,9 +1290,15 @@
     hotFunType: HotFunTypeEnum.HOTSPOT,
   };
 
+  const defaultImageMarker = {
+    width: 60,
+    height: 60,
+    scale: 100,
+  };
+
   const defaultElementMarker = {
-    width: 100,
-    height: 100,
+    width: 150,
+    height: 150,
     scale: 100,
   };
 
@@ -1753,9 +1761,18 @@
       let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
       currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
     } else if (val == MarkerWay.IMAGE) {
-      currMarkerObj.value.markerWayValue = 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/image/674dd67cf7afc640f5afe3f6.png';
+      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === MarkerWay.IMAGE_LAYER);
+      currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
     } else if (val == MarkerWay.VIDEO_LAYER  || val == MarkerWay.IMAGE_LAYER) {
-      currMarkerObj.value.markerWayValue = val == MarkerWay.IMAGE_LAYER ? imagePaste : videoPaste;
+      
+      if(val == MarkerWay.IMAGE_LAYER) {
+        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === MarkerWay.IMAGE_LAYER);
+        currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+      } else {
+        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === MarkerWay.VIDEO_LAYER);
+        currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+      }
+      
       currMarkerObj.value.width = defaultElementMarker.width;
       currMarkerObj.value.height = defaultElementMarker.height;
       currMarkerObj.value.scale = defaultElementMarker.scale;
@@ -1764,6 +1781,7 @@
     }
 
     setIsIcon(val);
+    resetSetting();
   }
 
   function setIsIcon (val) {
