@@ -1716,7 +1716,6 @@
    */
   async function handleSelectMateriaSuccess(rowsData) {
     let groupId = getSelectGroupId();
-    console.log(rowsData);
     //thUrl,url ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
     let sceneLength = panoSceneData.value.length == 0;
@@ -2023,7 +2022,6 @@
     }).then(() => {
       isInitPano = false;
       panoValues = panoSceneData.value[panoSceneSelectIndex.value];
-      console.log(panoValues)
 
     });
   }
@@ -2158,7 +2156,6 @@
       }
       //是否改变数据
       const isChangeHot = hotSettingRef.value.isChangeHot();
-      console.log('是否改变', isChangeHot);
       if (hotSettingRef.value.isOpenForm() && isChangeHot) {
         modal.confirm({
           title: '提示',
@@ -2309,6 +2306,8 @@
 
           if (hotSettingRef.value.isAddHot()) {
             //子组件通过监听获取当前坐标更新数据
+            currMarker.config.data.mk.action = MarkerAction.UPDATE;
+            panoramaStore.setCurrMarker(currMarker.config.data.mk);
           } else {
             //更新当前热点标记位置和panoramaData的数据
             let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
@@ -2402,7 +2401,6 @@
     
     if (panoSceneData.value[panoSceneSelectIndex.value]) {
       const currOperScene = panoSceneData.value[panoSceneSelectIndex.value];
-      console.log(currOperScene)
       viewer.setOptions({
         maxFov: currOperScene.maxFov,
         minFov: currOperScene.minFov,
@@ -2410,7 +2408,6 @@
         defaultPitch: currOperScene.defaultPitch,
         defaultYaw: currOperScene.defaultYaw,
       });
-      console.log(viewer)
     }
   }
 

@@ -11,7 +11,7 @@ export function setMarker(currMarker: Object) {
     size: { width: currMarker.width, height: currMarker.height },
     anchor: 'center center',
     tooltip: {
-      content: currMarker.title,
+      content: currMarker.showTitle ? currMarker.title : null,
       position: 'top center',
     },
     scale: {
@@ -25,6 +25,28 @@ export function setMarker(currMarker: Object) {
     },
   };
 
+  //自定义dom
+  let pasterDiv = null;
+  if (
+    MarkerWay.IMAGE_LAYER === currMarker.markerWay ||
+    MarkerWay.VIDEO_LAYER === currMarker.markerWay
+  ) {
+    pasterDiv = document.createElement('div');
+
+    // 创建图片元素
+    const img = document.createElement('img');
+    img.src = currMarker.markerWayValue;
+    img.style.width = '100%';
+    img.style.height = '100%';
+
+    pasterDiv.style.width = currMarker.width + 'px';
+    pasterDiv.style.height = currMarker.height + 'px';
+    // pasterDiv.style.aspectRatio =  `${16/9}`;
+    pasterDiv.style.border = 'none';
+    pasterDiv.style.transform = `scale(${currMarker.scale / 100})`;
+    pasterDiv.appendChild(img);
+  }
+
   if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
     mk.image = currMarker.markerWayValue;
   } else if (currMarker.markerWay == MarkerWay.TEXT) {
@@ -32,11 +54,33 @@ export function setMarker(currMarker: Object) {
   } else if (currMarker.markerWay == MarkerWay.VIDEO) {
     mk.videoLayer = currMarker.markerWayValue || 'xgy.mp4';
   } else if (currMarker.markerWay == MarkerWay.IMAGE_LAYER) {
-    mk.imageLayer = currMarker.markerWayValue || 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66d2af58f7af97ef76e7d7f2.jpg.min.jpg';
+    mk.elementLayer = pasterDiv;
   } else if (currMarker.markerWay == MarkerWay.VIDEO_LAYER) {
-    mk.videoLayer = currMarker.markerWayValue || 'https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66cda0faf7af4621ac519265.mp4';
+    mk.elementLayer = pasterDiv;
+  } else if (currMarker.markerWay == MarkerWay.ELEMENT_LAYER) {
+    mk.elementLayer = pasterDiv;
   }
 
   // dragMarker(currMarker.elementId);
   return mk;
+}
+
+async function getBase64(url) {
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`图片获取失败，状态码: ${response.status}`);
+    }
+    const blob = await response.blob();
+    const reader = new FileReader();
+    reader.readAsDataURL(blob);
+    await new Promise((resolve, reject) => {
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = reject;
+    });
+    return reader.result;
+  } catch (error) {
+    console.error('转换图片为 base64 时出错:', error);
+    throw error;
+  }
 }

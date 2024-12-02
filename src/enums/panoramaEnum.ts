@@ -43,6 +43,7 @@ export enum MarkerWay {
   VIDEO = 'VIDEO',
   IMAGE_LAYER = 'IMAGE_LAYER',
   VIDEO_LAYER = 'VIDEO_LAYER',
+  ELEMENT_LAYER = 'ELEMENT_LAYER',
 }
 
 /**
