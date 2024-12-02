@@ -1221,6 +1221,9 @@
   import { WangEditor } from '@/components/Editor';
   import { VueDraggable } from 'vue-draggable-plus';
 
+  import imagePaste from '@/assets/images/pano/design/image_paste.jpg';
+  import videoPaste from '@/assets/images/pano/design/video_paste.jpg';
+
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
@@ -1309,17 +1312,21 @@
   const dragMarkers = ref(getMarkersBySceneId.value);
   //是否Icon 设置(icon 设置宽高最大100)
   const isIconSetting = ref(true);
-  
+  const isDragPosition = ref(false);
+
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
+      //不更新数据，防止图片一直闪烁
+      if (isDragPosition.value) {
+        isDragPosition.value = false;
+        return;
+      }
       markerIsChange.value = isFirst.value ? false : true;
+      console.log(isFirst.value)
 
       markerValueChange(newValue, oldCurrMarkerObj.value);
       oldCurrMarkerObj.value = { ...newValue };
-
-      currMarkerObj.value.pitch = dragPosition.value.pitch;
-      currMarkerObj.value.yaw = dragPosition.value.yaw;
 
       setStoreNewCurrMarker();
       if (isFirst.value) {
@@ -1327,6 +1334,18 @@
         return;
       }
       isFirst.value = false;
+    },
+    { deep: true },
+  );
+
+  watch(
+    dragPosition,
+    (newValue, oldValue) => {
+      if (currMarkerObj.value.elementId === newValue.elementId) {
+        currMarkerObj.value.pitch = newValue.pitch;
+        currMarkerObj.value.yaw = newValue.yaw;
+        isDragPosition.value = true;
+      }
     },
     { deep: true },
   );
@@ -1390,7 +1409,7 @@
     let position = panoramaStore.getViewerPosition;
     currMarkerObj.value.yaw = position.yaw;
     currMarkerObj.value.pitch = position.pitch;
-
+    console.log('添加热点',position.yaw ,position.pitch)
     //非热点类型功能设置默认数据
     if (
       getMenuType.value == MenuEnum.HOT_PASTER_SETTING ||
@@ -1410,7 +1429,6 @@
 
     setStoreNewCurrMarker();
     addOrUpdateHotMarker({ flag: true });
-
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
@@ -1735,6 +1753,11 @@
     ) {
       let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
       currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    } else if (val == MarkerWay.IMAGE_LAYER || val == MarkerWay.VIDEO_LAYER) {
+      currMarkerObj.value.markerWayValue = val == MarkerWay.IMAGE_LAYER ? imagePaste : videoPaste;
+      currMarkerObj.value.width = defaultElementMarker.width;
+      currMarkerObj.value.height = defaultElementMarker.height;
+      currMarkerObj.value.scale = defaultElementMarker.scale;
     } else {
       currMarkerObj.value.markerWayValue = '';
     }
@@ -1885,6 +1908,7 @@
     currMarkerObj.value.videoName = null;
   }
 
+
   /**
    * 表单验证
    */
@@ -1985,6 +2009,7 @@
       currMarkerObj.value = { ...marker };
       currMarkerObjCopy.value = { ...marker };
     } else {
+      console.log('父页面点击修改');
       currMarkerObj.value = { ...panoramaStore.getCurrMarker };
       currMarkerObjCopy.value = { ...panoramaStore.getCurrMarker };
     }
@@ -2054,7 +2079,7 @@
     handerSwitchReset,
     addOrUpdateHotMarker,
     restCurrUpdateHotMarker,
-    delMarkerPLuginHotMarker,
+    delMarkerPLuginHotMarker
   });
 
   /**
