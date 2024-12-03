@@ -56,9 +56,9 @@ export function setMarker(currMarker: Object) {
  * @returns 贴片div
  */
 function createCustomiDom(currMarker) {
-  console.log('贴片div', currMarker)
+  console.log('贴片div', currMarker);
   //自定义dom
-  let pasterDiv = document.createElement('div');
+  const pasterDiv = document.createElement('div');
 
   pasterDiv.style.width = currMarker.width + 'px';
   pasterDiv.style.height = currMarker.height + 'px';
@@ -85,6 +85,7 @@ function createCustomiDom(currMarker) {
       video.src = currMarker.markerWayValue;
       video.style.width = '100%';
       video.style.height = '100%';
+      video.style.objectFit = 'fill';
       // video.autoplay = currMarker.pasterAutoPlay;
       // video.loop = currMarker.pasterLoopPlay;
       pasterDiv.appendChild(video);
