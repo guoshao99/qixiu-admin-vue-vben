@@ -16,7 +16,7 @@
       <uploader-unsupport />
 
       <uploader-btn id="global-uploader-btn" ref="uploadBtnRef" :attrs="{ accept: acceptConfig }"
-        >选择文件</uploader-btn
+        >上传文件</uploader-btn
       >
 
       <div class="uploader-list-container">

@@ -393,6 +393,7 @@
                       </div>
                     </div>
 
+                    <!-- 图片标记 -->
                     <div
                       v-show="currMarkerObj.markerWay == MarkerWay.TEXT"
                       class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-35"
@@ -406,8 +407,56 @@
                       />
                     </div>
 
+
+                    <!-- 视频贴片 -->
                     <div
-                      class="mt-10 flex items-center justify-between"
+                      v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER"
+                      class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-70">
+                      <div class="absolute inset-3 flex items-center justify-center">
+                        <img class="Image-bQSkvr hyFyhU h-50 w-50" v-show="currMarkerObj.markerWayValue && currMarkerObj.pasterCover"
+                          :src="currMarkerObj.pasterCover" />
+                        <div class="ml-10 flex flex-col items-start" v-show="currMarkerObj.markerWayValue">
+                          <div class="mb-5 w-140 truncate text-white">视频封面图</div>
+                          <div class="flex items-center">
+                            <a class="TextLink-bVTaHB iRcVIa text-blue cursor-pointer"
+                            @click.stop="handleModalMaterial(MateriaBusType.VIDEO_PASTER_COVER)">设置封面</a>
+                            <a class="TextLink-bVTaHB iRcVIa ml-15 text-blue cursor-pointer"
+                            @click.stop="deletePasterVideoCover">删除</a>
+                          </div>
+                        </div>
+
+                        <div class="flex flex-col items-center" v-show="!currMarkerObj.markerWayValue">
+                          <p>视频格式：MP4</p>
+                          <p>编码方式：H.264</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-20"
+                    v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER">
+                      自动播放
+                      <Switch
+                        :class="currMarkerObj.pasterAutoPlay ? 'switch-blue' : ''"
+                        v-model:checked="currMarkerObj.pasterAutoPlay"
+                        :checked-children="checkedChildren"
+                        :un-checked-children="unCheckedChildren"
+                      />
+                    </div>
+
+                    <div class="flex items-center justify-between mt-20"
+                    v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER">
+                      循环播放
+                      <Switch
+                        :class="currMarkerObj.pasterLoopPlay ? 'switch-blue' : ''"
+                        v-model:checked="currMarkerObj.pasterLoopPlay"
+                        :checked-children="checkedChildren"
+                        :un-checked-children="unCheckedChildren"
+                      />
+                    </div>
+
+                    <!-- 文件选择器 -->
+                    <div
+                      class="mt-20 flex items-center justify-between"
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
                         currMarkerObj.markerWay == MarkerWay.IMAGE ||
@@ -419,6 +468,14 @@
                         {{ currMarkerObj.markerWay == 'SYSTEM_ICON' ? '精选图标库' : '用户素材' }}
                       </div>
                       <button
+                        v-if="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER"
+                        @click.stop="handleModalMaterial(MateriaBusType.HOT_VIDEO_PASTER)"
+                        class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                      >
+                        选择视频
+                      </button>
+                      <button
+                        v-else
                         @click.stop="handleModalMaterial(MateriaBusType.HOT_MARKER_ICON)"
                         class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                       >
@@ -436,7 +493,8 @@
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
                         currMarkerObj.markerWay == MarkerWay.IMAGE ||
-                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER
+                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER ||
+                        currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER
                       "
                       @click="handlerIconSetting"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
@@ -1202,13 +1260,13 @@
     LinkOpenType,
     MarkerType,
     VideoSource,
-    MediaType,
     FileClassified,
     MateriaBusType,
     MateriaUserType,
     RowSelectType,
     HotFunTypeEnum,
     MenuEnum,
+    DefaultImageEnum,
   } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
@@ -1222,9 +1280,6 @@
   import { setMarker } from '../minix/hotMarker';
   import { WangEditor } from '@/components/Editor';
   import { VueDraggable } from 'vue-draggable-plus';
-
-  import imagePaste from '@/assets/images/pano/design/image_paste.png';
-  import videoPaste from '@/assets/images/pano/design/video_paste.png';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -1288,6 +1343,9 @@
     videoSource: VideoSource.LOCAL,
     videoName: null,
     hotFunType: HotFunTypeEnum.HOTSPOT,
+    pasterAutoPlay: false,
+    pasterCover: null,
+    pasterLoopPlay: false,
   };
 
   const defaultImageMarker = {
@@ -1639,7 +1697,7 @@
    * 设置类型默认相关的图片
    */
   const setDefaultMarkerIcon = () => {
-    const sceneIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
+    const sceneIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.SCENE_CHANGE);
     defaultMarker.markerWayValue = vrDefaultLogos[sceneIconIndex].logoUrl;
   };
 
@@ -1700,25 +1758,25 @@
   function getLogoType(val) {
     let logoType = '';
     if (val == MarkerType.NO_OPERATE) {
-      logoType = MarkerType.NO_OPERATE;
+      logoType = DefaultImageEnum.NO_OPERATE;
     } else if (
       val == MarkerType.SCENE_CHANGE ||
       val == MarkerType.PRE_SCENE ||
       val == MarkerType.NEXT_SCENE
     ) {
-      logoType = MarkerType.SCENE_CHANGE;
+      logoType = DefaultImageEnum.SCENE_CHANGE;
     } else if (val == MarkerType.LINK) {
-      logoType = MarkerType.LINK;
+      logoType = DefaultImageEnum.LINK;
     } else if (val == MarkerType.PHONE) {
-      logoType = MarkerType.PHONE;
+      logoType = DefaultImageEnum.PHONE;
     } else if (val == MarkerType.TEXT) {
-      logoType = MarkerType.TEXT;
+      logoType = DefaultImageEnum.TEXT;
     } else if (val == MarkerType.ARTICLE) {
-      logoType = MarkerType.ARTICLE;
+      logoType = DefaultImageEnum.ARTICLE;
     } else if (val == MarkerType.VIDEO) {
-      logoType = MarkerType.VIDEO;
+      logoType = DefaultImageEnum.VIDEO;
     } else if (val == MarkerType.MESSAGE_INQUIRY) {
-      logoType = MarkerType.MESSAGE_INQUIRY;
+      logoType = DefaultImageEnum.MESSAGE_INQUIRY;
     }
     return logoType;
   }
@@ -1729,11 +1787,13 @@
     if (currMarkerObj.value.markerWay === MarkerWay.TEXT) {
       return;
     }
-    let logoType = getLogoType(val);
-    currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
-    currMarkerObj.value.popContent = null;
-    const iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
-    currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    if(currMarkerObj.value.markerWay === MarkerWay.SYSTEM_ICON) {
+      let logoType = getLogoType(val);
+      currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
+      currMarkerObj.value.popContent = null;
+      const iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
+      currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    }
   }
 
   /**
@@ -1758,19 +1818,28 @@
     if ((val == MarkerWay.SYSTEM_ICON) &&
       (markerType == 'SCENE_CHANGE' || markerType == 'PRE_SCENE' || markerType == 'NEXT_SCENE')
     ){
-      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
+      restPasterVideoCover();
+      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.SCENE_CHANGE);
       currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+      
     } else if (val == MarkerWay.IMAGE) {
-      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === MarkerWay.IMAGE_LAYER);
+      restPasterVideoCover();
+      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.IMAGE_LAYER);
       currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+      
     } else if (val == MarkerWay.VIDEO_LAYER  || val == MarkerWay.IMAGE_LAYER) {
       
       if(val == MarkerWay.IMAGE_LAYER) {
-        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === MarkerWay.IMAGE_LAYER);
+        restPasterVideoCover();
+        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.IMAGE_LAYER);
         currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+        
       } else {
-        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === MarkerWay.VIDEO_LAYER);
+        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.VIDEO_LAYER);
         currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+
+        let noIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.NO_COVER_IMAGE);
+        currMarkerObj.value.pasterCover = vrDefaultLogos[noIconIndex].logoUrl;
       }
       
       currMarkerObj.value.width = defaultElementMarker.width;
@@ -1778,6 +1847,7 @@
       currMarkerObj.value.scale = defaultElementMarker.scale;
     } else {
       currMarkerObj.value.markerWayValue = '';
+      restPasterVideoCover();
     }
 
     setIsIcon(val);
@@ -1793,18 +1863,37 @@
     }
   }
 
+  //重置贴片视频
+  function restPasterVideoCover() {
+    currMarkerObj.value.markerWayValue = '';
+    currMarkerObj.value.pasterCover = null;
+    currMarkerObj.value.pasterAutoPlay = false;
+    currMarkerObj.value.pasterLoopPlay = false;
+  }
+
+  /**
+   * 删除贴片
+   */
+  function deletePasterVideoCover () {
+    restPasterVideoCover();
+    let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.VIDEO_LAYER);
+    currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    let iconIndexCover = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.NO_COVER_IMAGE);
+    currMarkerObj.value.pasterCover = vrDefaultLogos[iconIndexCover].logoUrl;
+  }
+
   /**
    * 打开素材库
    */
   function handleModalMaterial(busType) {
     let data = {};
-    if (MateriaBusType.HOT_MARKER_ICON === busType) {
+    if (MateriaBusType.HOT_MARKER_ICON === busType || MateriaBusType.VIDEO_PASTER_COVER === busType) {
       data = {
         queryClassified: FileClassified.IMAGE,
         rowSelectType: RowSelectType.RADIO,
         categoryType: MateriaUserType.USER,
       };
-    } else if (MateriaBusType.HOT_MARKER_VIDEO === busType) {
+    } else if (MateriaBusType.HOT_MARKER_VIDEO === busType || MateriaBusType.HOT_VIDEO_PASTER === busType) {
       data = {
         queryClassified: FileClassified.VIDEO,
         rowSelectType: RowSelectType.RADIO,
@@ -1829,6 +1918,12 @@
       let row = rowsData[0];
       currMarkerObj.value.videoUrl = row.url;
       currMarkerObj.value.videoName = row.originalFilename;
+    } else if (materiaBusType.value == MateriaBusType.HOT_VIDEO_PASTER) {
+      let row = rowsData[0];
+      currMarkerObj.value.markerWayValue = row.url;
+    } else if (materiaBusType.value == MateriaBusType.VIDEO_PASTER_COVER) {
+      let row = rowsData[0];
+      currMarkerObj.value.pasterCover = row.thUrl;
     }
   }
 
@@ -1951,7 +2046,11 @@
         createMessage.error('请输入热点文本');
         return false;
       }
-      if (markerObj.markerWay === MarkerWay.VIDEO && !markerObj.markerWayValue) {
+      if (markerObj.markerWay === MarkerWay.IMAGE_LAYER && !markerObj.markerWayValue) {
+        createMessage.error('请选择图片(贴片)');
+        return false;
+      }
+      if (markerObj.markerWay === MarkerWay.VIDEO_LAYER && !markerObj.markerWayValue?.endsWith('.mp4')) {
         createMessage.error('请选择视频');
         return false;
       }

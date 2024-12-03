@@ -69,7 +69,7 @@ function createCustomiDom(currMarker) {
     img.style.height = '100%';
     pasterDiv.appendChild(img);
   } else if (MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
-    if (!currMarker.markerWayValue.endsWith('.mp4')) {
+    if (!currMarker.markerWayValue?.endsWith('.mp4')) {
       const img = document.createElement('img');
       img.src = currMarker.markerWayValue;
       img.style.width = '100%';
@@ -80,8 +80,8 @@ function createCustomiDom(currMarker) {
       video.src = currMarker.markerWayValue;
       video.style.width = '100%';
       video.style.height = '100%';
-      video.autoplay = true;  //自动播放（根据需求设置）
-      video.loop = true;  //循环播放（根据需求设置）
+      // video.autoplay = currMarker.pasterAutoPlay;
+      // video.loop = currMarker.pasterLoopPlay;
       pasterDiv.appendChild(video);
     }
   }

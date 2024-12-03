@@ -2755,6 +2755,7 @@
     checkedChildren,
     unCheckedChildren
   } from '../minix/common';
+  import { DefaultImageEnum } from '@/enums/panoramaEnum';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -2896,7 +2897,7 @@
    */
   function initDefaultLogoData() {
     if (!panoramaData.value.vrPanoramaSetting.introductionLogo) {
-      const introductionIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'INTRODUCE');
+      const introductionIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.INTRODUCE);
       if (introductionIndex >= 0) {
         panoramaData.value.vrPanoramaSetting.introductionLogo =
           vrDefaultLogos[introductionIndex].logoUrl;
@@ -2904,28 +2905,28 @@
     }
 
     if (!panoramaData.value.vrPanoramaSetting.shareLogo) {
-      const shareIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SHARE');
+      const shareIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.SHARE);
       if (shareIndex >= 0) {
         panoramaData.value.vrPanoramaSetting.shareLogo = vrDefaultLogos[shareIndex].logoUrl;
       }
     }
 
     if (!panoramaData.value.vrPanoramaSetting.messageLogo) {
-      const messageIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'MESSAGE');
+      const messageIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.MESSAGE);
       if (messageIndex >= 0) {
         panoramaData.value.vrPanoramaSetting.messageLogo = vrDefaultLogos[messageIndex].logoUrl;
       }
     }
 
     if (!panoramaData.value.vrPanoramaSetting.likeLogo) {
-      const likeIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'LIKE');
+      const likeIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.LIKE);
       if (likeIndex >= 0) {
         panoramaData.value.vrPanoramaSetting.likeLogo = vrDefaultLogos[likeIndex].logoUrl;
       }
     }
 
     if (!panoramaData.value.vrPanoramaSetting.sceneSelectionLogo) {
-      const sceneSelectionIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE');
+      const sceneSelectionIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.SCENE);
       if (sceneSelectionIndex >= 0) {
         panoramaData.value.vrPanoramaSetting.sceneSelectionLogo =
           vrDefaultLogos[sceneSelectionIndex].logoUrl;

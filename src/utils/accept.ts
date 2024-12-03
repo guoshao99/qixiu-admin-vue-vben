@@ -29,7 +29,7 @@ export const ACCEPT_CONFIG = {
     image: {
       text: '图片',
       size: 2,
-      byteSize: 3 * 1024 * 1024,
+      byteSize: 2 * 1024 * 1024,
     },
     audio: {
       text: '音频',
