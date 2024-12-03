@@ -236,7 +236,7 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    let logo = rowsData[0].thumbnail;
+    let logo = rowsData[0].thUrl;
     logoObj.value.src = logo;
   }
 </script>

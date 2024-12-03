@@ -7,22 +7,22 @@ import { DescItem } from '@/components/Description';
 export const columns: BasicColumn[] = [
   {
     title: '存储平台',
-    dataIndex: 'storagePlatform',
+    dataIndex: 'platform',
     width: 80,
   },
   {
     title: '基础存储路径',
-    dataIndex: 'storageBasePath',
+    dataIndex: 'basePath',
     width: 80,
   },
   {
     title: '存储路径',
-    dataIndex: 'storagePath',
+    dataIndex: 'path',
     width: 80,
   },
   {
     title: '存储文件名',
-    dataIndex: 'storageFilename',
+    dataIndex: 'filename',
     width: 80,
   },
   {
@@ -32,15 +32,15 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '扩展名',
-    dataIndex: 'extendName',
+    dataIndex: 'ext',
     width: 80,
   },
   {
     title: '文件大小',
-    dataIndex: 'fileSize',
+    dataIndex: 'size',
     width: 80,
     customRender: ({ record }) => {
-      return (record.fileSize / 1024 / 1024).toFixed(2) + ' MB';
+      return (record.size / 1024 / 1024).toFixed(2) + ' MB';
     },
   },
   {
@@ -55,12 +55,12 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '对象存储直链',
-    dataIndex: 'directUrl',
+    dataIndex: 'url',
     width: 80,
   },
   {
     title: '缩略图',
-    dataIndex: 'thumbnail',
+    dataIndex: 'thUrl',
     width: 80,
   },
   {
@@ -81,17 +81,17 @@ export const columnsMate: BasicColumn[] = [
   },
   {
     title: '扩展名',
-    dataIndex: 'extendName',
+    dataIndex: 'ext',
     defaultHidden: true,
   },
   {
     title: '对象存储直链',
-    dataIndex: 'directUrl',
+    dataIndex: 'url',
     defaultHidden: true,
   },
   {
     title: '缩略图',
-    dataIndex: 'thumbnail',
+    dataIndex: 'thUrl',
     defaultHidden: true,
   },
   {
@@ -112,7 +112,7 @@ export const queryFormSchema: FormSchema[] = [
     colProps: { span: 8 },
   },
   {
-    field: 'extendName',
+    field: 'ext',
     label: '扩展名',
     component: 'Input',
     componentProps: {},
@@ -169,19 +169,19 @@ export const queryFormSchemaMate: FormSchema[] = [
  */
 export const retrieveDetailFormSchema: DescItem[] = [
   {
-    field: 'storagePlatform',
+    field: 'platform',
     label: '存储平台',
   },
   {
-    field: 'storageBasePath',
+    field: 'basePath',
     label: '基础存储路径',
   },
   {
-    field: 'storagePath',
+    field: 'path',
     label: '存储路径',
   },
   {
-    field: 'storageFilename',
+    field: 'filename',
     label: '存储文件名',
   },
   {
@@ -189,11 +189,11 @@ export const retrieveDetailFormSchema: DescItem[] = [
     label: '原始文件名',
   },
   {
-    field: 'extendName',
+    field: 'ext',
     label: '扩展名',
   },
   {
-    field: 'fileSize',
+    field: 'size',
     label: '文件大小',
     render(val) {
       return (val / 1024 / 1024).toFixed(2) + ' MB';
@@ -208,11 +208,11 @@ export const retrieveDetailFormSchema: DescItem[] = [
     label: '文件类别',
   },
   {
-    field: 'directUrl',
+    field: 'url',
     label: '对象存储直链',
   },
   {
-    field: 'thumbnail',
+    field: 'thUrl',
     label: '缩略图',
   },
   {

@@ -99,3 +99,12 @@ export const fileListOssFileInfoApi = (queryForm: any) => {
     params: queryForm,
   });
 };
+
+/**
+ * 上传文件信息-详情(查看全景图制作任务)
+ */
+export const ossFileInfoQueryTaskApi = (id: string) => {
+  return defHttp.get({
+    url: `${Api.REST}/queryTask/${id}`,
+  });
+};

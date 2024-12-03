@@ -1137,7 +1137,9 @@
             ref="hotSettingRef"
             v-if="
               panoramaData.vrPanorama &&
-              panoFunMenuSelType == MenuEnum.HOT_SETTING &&
+              (panoFunMenuSelType == MenuEnum.HOT_SETTING || panoFunMenuSelType == MenuEnum.HOT_PASTER_SETTING
+              || panoFunMenuSelType == MenuEnum.HOT_RULER_SETTING
+              ) &&
               panoSceneData.length > 0
             "
           />
@@ -1152,6 +1154,9 @@
             @change="visualAngleChange"
             @rotate="visualAngleRotate"
             v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.VISUAL_SETTING"
+          />
+          <PasswordSetting
+            v-if="panoramaData.vrPanorama && panoFunMenuSelType == MenuEnum.PASSWORD_SETTING"
           />
         </div>
       </div>
@@ -1211,11 +1216,6 @@
     <!--分享页面-->
     <SharePage @register="registerSharePage" />
 
-    <div id="lorem-content">
-      <img
-        src="https://test-gm-b2b.obs.cn-south-1.myhuaweicloud.com/vr/66b9ba30f7af5bb327bcd285.png"
-      />
-    </div>
   </BasicModal>
 </template>
 <script lang="ts" setup>
@@ -1229,6 +1229,7 @@
   import SubtitlesSetting from './module/subtitlesSetting.vue';
   import BgmSetting from './module/bgmSetting.vue';
   import VisualAngleSetting from './module/visualAngleSetting.vue';
+  import PasswordSetting from './module/passwordSetting.vue';
   import MaterialIndex from '@/views/material/index.vue';
   import SharePage from './module/sharePage.vue';
   import { listAllVrFunMenuApi } from '@/api/pano/VrFunMenuApi';
@@ -1257,7 +1258,7 @@
   import { setMarker } from './minix/hotMarker';
 
   const panoramaStore = usePanoramaStoreWithOut();
-  const { scene, currMarker, getMarkersBySceneId } = storeToRefs(panoramaStore);
+  const { scene, currMarker, getMarkersBySceneId, getMarkersByHotType } = storeToRefs(panoramaStore);
 
   //热点标记组件ref
   const hotSettingRef = ref<any>();
@@ -1299,15 +1300,7 @@
   //左侧功能菜单当前选中的下标
   const panoFunMenuSelIndex = ref(0);
   const panoFunMenuSelType = ref(MenuEnum.GLOBAL_SETTING);
-  //所有需要显示高亮色的元素class
-  const iconClasss = [
-    '.IconMore-iIkDoK',
-    '.IconPlus-hmSMER',
-    '.IconArrow-iORbpK',
-    '.IconOff-gOYnoh',
-    '.IconOn-hohULD',
-    '.IconClose-cPStkx',
-  ];
+
   //卡片样式
   const popoverOverlayStyle = reactive({
     zIndex: 1000,
@@ -1356,6 +1349,14 @@
     yaw: 0,
     pitch: 0,
   });
+
+  const defaultSceneConfig = {
+    maxFov: 90,
+    minFov: 30,
+    defaultZoomLvl: 50,
+    defaultPitch: 0,
+    defaultYaw: 0,
+  }
   
   //数据初始化
   const [register, { closeModal, setModalProps }] = useModalInner(async (data) => {
@@ -1715,8 +1716,7 @@
    */
   async function handleSelectMateriaSuccess(rowsData) {
     let groupId = getSelectGroupId();
-    console.log(rowsData);
-    //thumbnail,directUrl ,originalFilename
+    //thUrl,url ,originalFilename
     //audioAutoPlay, audioLoopPlay groupId, panoramaId sceneCover sceneImage sceneName
     let sceneLength = panoSceneData.value.length == 0;
 
@@ -1727,7 +1727,7 @@
         audioAutoPlay: true,
         audioLoopPlay: true,
         groupId: groupId,
-        sceneCover: rec.thumbnail,
+        sceneCover: rec.thUrl,
         sceneImage: rec.previewUrl,
         sceneName: rec.originalFilename,
         markers: [],
@@ -1736,8 +1736,9 @@
         showCaptions: true,
         width: rec.width,
         height: rec.height,
-        rows: rec.rows,
-        cols: rec.cols,
+        fileRows: rec.fileRows,
+        fileCols: rec.fileCols,
+        ... defaultSceneConfig,
       });
     });
 
@@ -2021,7 +2022,6 @@
     }).then(() => {
       isInitPano = false;
       panoValues = panoSceneData.value[panoSceneSelectIndex.value];
-      console.log(panoValues)
 
     });
   }
@@ -2033,7 +2033,6 @@
     if (panoSceneData.value.length > 0) {
       sceneInfo = panoSceneData.value[panoSceneSelectIndex.value];
     }
-
     if (!sceneInfo) {
       // createMessage.error('获取场景信息失败');
       viewer = null;
@@ -2054,8 +2053,8 @@
       ],
       panorama: {
         width: sceneInfo.width,
-        cols: sceneInfo.cols,
-        rows: sceneInfo.rows,
+        cols: sceneInfo.fileCols,
+        rows: sceneInfo.fileRows,
         baseUrl: `${panoCutBase}${panoBaseImage}`,
         tileUrl: (col, row) => {
           return `${panoCutBase}/piece_${row}_${col}.jpg`;
@@ -2069,7 +2068,7 @@
       defaultYaw: sceneInfo.defaultYaw,
       defaultZoomLvl: sceneInfo.defaultZoomLvl,
       maxFov: sceneInfo.maxFov,
-      mixFov: sceneInfo.mixFov,
+      minFov: sceneInfo.minFov,
       moveSpeed: 1.5,
       zoomSpeed: 1.5,
       fisheye: false,
@@ -2157,7 +2156,6 @@
       }
       //是否改变数据
       const isChangeHot = hotSettingRef.value.isChangeHot();
-      console.log('是否改变', isChangeHot);
       if (hotSettingRef.value.isOpenForm() && isChangeHot) {
         modal.confirm({
           title: '提示',
@@ -2214,8 +2212,12 @@
    */
   function initSceneHotMarker() {
     if (markersPlugin.value) {
-      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING) {
-        let currSceneMarkers = panoramaStore.getMarkersBySceneId;
+      if (panoFunMenuSelType.value == MenuEnum.HOT_SETTING ||
+        panoFunMenuSelType.value == MenuEnum.HOT_PASTER_SETTING||
+        panoFunMenuSelType.value == MenuEnum.HOT_RULER_SETTING
+      ) {
+        // let currSceneMarkers = panoramaStore.getMarkersBySceneId;
+        let currSceneMarkers = getMarkersByHotType.value;
         let mks = [];
         currSceneMarkers.forEach((item) => {
           let mk = setMarker(item);
@@ -2223,7 +2225,14 @@
           mks.push(mk);
         });
         markersPlugin.value.setMarkers(mks);
-        markersPlugin.value.showAllTooltips();
+        // markersPlugin.value.showAllTooltips();
+        currSceneMarkers.forEach((item) => {
+          if (item.showTitle) {
+            markersPlugin.value.showMarkerTooltip(item.elementId)
+          } else {
+            markersPlugin.value.hideMarkerTooltip(item.elementId)
+          }
+        });
         console.log('初始化场景热点标记');
       } else {
         //不在热点标记菜单的情况下隐藏全部热点
@@ -2297,6 +2306,8 @@
 
           if (hotSettingRef.value.isAddHot()) {
             //子组件通过监听获取当前坐标更新数据
+            currMarker.config.data.mk.action = MarkerAction.UPDATE;
+            panoramaStore.setCurrMarker(currMarker.config.data.mk);
           } else {
             //更新当前热点标记位置和panoramaData的数据
             let sceneMarkers = panoramaStore.getMarkersByElementId(markerId);
@@ -2390,7 +2401,6 @@
     
     if (panoSceneData.value[panoSceneSelectIndex.value]) {
       const currOperScene = panoSceneData.value[panoSceneSelectIndex.value];
-      console.log(currOperScene)
       viewer.setOptions({
         maxFov: currOperScene.maxFov,
         minFov: currOperScene.minFov,
@@ -2398,7 +2408,6 @@
         defaultPitch: currOperScene.defaultPitch,
         defaultYaw: currOperScene.defaultYaw,
       });
-      console.log(viewer)
     }
   }
 

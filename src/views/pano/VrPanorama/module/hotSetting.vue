@@ -3,9 +3,13 @@
     <div class="absolute inset-0 flex flex-col">
       <div class="mb-10 flex h-50 items-center justify-between rounded bg-black-#28 px-10">
         <div class="flex">
-          <div class="Title-fiRxjo kysLRI text-xl font-medium">热点</div>
+          <div class="Title-fiRxjo kysLRI text-xl font-medium">
+            <span v-if="getMenuType === MenuEnum.HOT_SETTING"> 热点 </span>
+            <span v-if="getMenuType === MenuEnum.HOT_PASTER_SETTING"> 贴片 </span>
+            <span v-if="getMenuType === MenuEnum.HOT_RULER_SETTING"> 标尺 </span>
+          </div>
           <div class="Tip-wfKVt cLnSgJ ml-10 self-end text-base text-sm text-black-gray">
-            {{ getMarkersBySceneId.length }}/{{ hotMarkerCreateCount }}
+            {{ getMarkersByHotType.length }}/{{ hotMarkerCreateCount }}
           </div>
         </div>
         <!-- <div class="flex items-center">
@@ -68,33 +72,31 @@
         @click.stop="addHotMarker"
         class="Button-jTjrsS fToPnQ mb-10 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-35 text-base"
       >
-        添加热点
+        <span v-if="getMenuType === MenuEnum.HOT_SETTING"> 添加热点 </span>
+        <span v-if="getMenuType === MenuEnum.HOT_PASTER_SETTING"> 添加贴片 </span>
+        <span v-if="getMenuType === MenuEnum.HOT_RULER_SETTING"> 添加标尺 </span>
       </button>
       <div
-        v-show="getMarkersBySceneId.length == 0"
+        v-show="getMarkersByHotType.length == 0"
         class="Tip-wfKVt cLnSgJ mt-5 text-center text-base text-sm text-black-gray"
       >
-        每个场景最多可添加{{ hotMarkerCreateCount }}个热点
+        每个场景最多可添加{{ hotMarkerCreateCount }}个
       </div>
       <div
-        v-show="getMarkersBySceneId.length == 0"
+        v-show="getMarkersByHotType.length == 0"
         class="Tip-wfKVt cLnSgJ mt-5 text-center text-base text-sm text-black-gray"
       >
-        添加后支持上下拖拽调整热点顺序
+        添加后支持上下拖拽调整数据顺序
       </div>
       <div class="relative flex-1">
         <div style="position: relative; overflow: hidden; width: 100%; height: 100%">
           <div class="marker-list">
-            <VueDraggable
-              ref="markerVueDraggable"
-              v-model="dragMarkers"
-              @end="onEndDragMarker"
-            >
+            <VueDraggable ref="markerVueDraggable" v-model="dragMarkers" @end="onEndDragMarker">
               <div
                 @click.stop="handerHotMarkerUpdate(item)"
                 :key="index"
                 class="relative"
-                v-for="(item, index) in getMarkersBySceneId"
+                v-for="(item, index) in getMarkersByHotType"
               >
                 <div
                   :class="item.visible == 0 ? 'dashed-line' : ''"
@@ -184,7 +186,11 @@
       class="PanelBase__Panel-gCZqgp eDdtcx z-40 flex flex-col bg-black text-base text-white"
     >
       <div class="flex h-50 items-center px-10">
-        <div class="Title-fiRxjo kysLRI text-xl font-medium">添加热点</div>
+        <div class="Title-fiRxjo kysLRI text-xl font-medium">
+          <span v-if="getMenuType === MenuEnum.HOT_SETTING"> 设置热点 </span>
+          <span v-if="getMenuType === MenuEnum.HOT_PASTER_SETTING"> 设置贴片 </span>
+          <span v-if="getMenuType === MenuEnum.HOT_RULER_SETTING"> 设置标尺 </span>
+        </div>
         <div class="inline-block ml-10">
           <div @click.stop="rightFormInfoOpenOrFold">
             <svg
@@ -283,7 +289,10 @@
                 </div>
               </div> -->
               <div class="">
-                <div class="mb-10 rounded bg-black-#28 p-15">
+                <div
+                  v-if="getMenuType === MenuEnum.HOT_SETTING"
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -349,7 +358,7 @@
                     </svg>
                   </div>
                   <div class="mt-20">
-                    <div class="relative">
+                    <div v-if="getMenuType === MenuEnum.HOT_SETTING" class="relative">
                       <div id="headlessui-menu-button-242">
                         <Select
                           v-model:value="currMarkerObj.markerWay"
@@ -361,14 +370,18 @@
                           <Select.Option value="SYSTEM_ICON">系统图标</Select.Option>
                           <Select.Option value="TEXT">文本</Select.Option>
                           <Select.Option value="IMAGE">图片</Select.Option>
+                          <Select.Option value="IMAGE_LAYER">图片(贴片)</Select.Option>
+                          <Select.Option value="VIDEO_LAYER">视频(贴片)</Select.Option>
                           <!-- <Select.Option value="VIDEO">视频</Select.Option> -->
+                           <!-- <Select.Option value="ELEMENT_LAYER">自定义</Select.Option> -->
                         </Select>
                       </div>
                     </div>
                     <div
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
-                        currMarkerObj.markerWay == MarkerWay.IMAGE
+                        currMarkerObj.markerWay == MarkerWay.IMAGE ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER
                       "
                       class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-70"
                     >
@@ -380,6 +393,7 @@
                       </div>
                     </div>
 
+                    <!-- 图片标记 -->
                     <div
                       v-show="currMarkerObj.markerWay == MarkerWay.TEXT"
                       class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-35"
@@ -393,17 +407,75 @@
                       />
                     </div>
 
+
+                    <!-- 视频贴片 -->
                     <div
-                      class="mt-10 flex items-center justify-between"
+                      v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER"
+                      class="relative w-full mt-20 bg-black text-black-gray text-sm border border-dark rounded h-70">
+                      <div class="absolute inset-3 flex items-center justify-center">
+                        <img class="Image-bQSkvr hyFyhU h-50 w-50" v-show="currMarkerObj.markerWayValue && currMarkerObj.pasterCover"
+                          :src="currMarkerObj.pasterCover" />
+                        <div class="ml-10 flex flex-col items-start" v-show="currMarkerObj.markerWayValue">
+                          <div class="mb-5 w-140 truncate text-white">视频封面图</div>
+                          <div class="flex items-center">
+                            <a class="TextLink-bVTaHB iRcVIa text-blue cursor-pointer"
+                            @click.stop="handleModalMaterial(MateriaBusType.VIDEO_PASTER_COVER)">设置封面</a>
+                            <a class="TextLink-bVTaHB iRcVIa ml-15 text-blue cursor-pointer"
+                            @click.stop="deletePasterVideoCover">删除</a>
+                          </div>
+                        </div>
+
+                        <div class="flex flex-col items-center" v-show="!currMarkerObj.markerWayValue">
+                          <p>视频格式：MP4</p>
+                          <p>编码方式：H.264</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- <div class="flex items-center justify-between mt-20"
+                    v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER">
+                      自动播放
+                      <Switch
+                        :class="currMarkerObj.pasterAutoPlay ? 'switch-blue' : ''"
+                        v-model:checked="currMarkerObj.pasterAutoPlay"
+                        :checked-children="checkedChildren"
+                        :un-checked-children="unCheckedChildren"
+                      />
+                    </div> -->
+
+                    <!-- <div class="flex items-center justify-between mt-20"
+                    v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER">
+                      循环播放
+                      <Switch
+                        :class="currMarkerObj.pasterLoopPlay ? 'switch-blue' : ''"
+                        v-model:checked="currMarkerObj.pasterLoopPlay"
+                        :checked-children="checkedChildren"
+                        :un-checked-children="unCheckedChildren"
+                      />
+                    </div> -->
+
+                    <!-- 文件选择器 -->
+                    <div
+                      class="mt-20 flex items-center justify-between"
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
-                        currMarkerObj.markerWay == MarkerWay.IMAGE
+                        currMarkerObj.markerWay == MarkerWay.IMAGE ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER ||
+                        currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER
                       "
                     >
                       <div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">
                         {{ currMarkerObj.markerWay == 'SYSTEM_ICON' ? '精选图标库' : '用户素材' }}
                       </div>
                       <button
+                        v-if="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER"
+                        @click.stop="handleModalMaterial(MateriaBusType.HOT_VIDEO_PASTER)"
+                        class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
+                      >
+                        选择视频
+                      </button>
+                      <button
+                        v-else
                         @click.stop="handleModalMaterial(MateriaBusType.HOT_MARKER_ICON)"
                         class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
                       >
@@ -420,12 +492,14 @@
                     <button
                       v-show="
                         currMarkerObj.markerWay == MarkerWay.SYSTEM_ICON ||
-                        currMarkerObj.markerWay == MarkerWay.IMAGE
+                        currMarkerObj.markerWay == MarkerWay.IMAGE ||
+                        currMarkerObj.markerWay == MarkerWay.IMAGE_LAYER ||
+                        currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER
                       "
                       @click="handlerIconSetting"
                       class="Button-jTjrsS fToPnQ mt-20 w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
                     >
-                      热点高级设置
+                      高级设置
                     </button>
                   </div>
                 </div>
@@ -517,7 +591,10 @@
                     </button> -->
                   </div>
                 </div>
-                <div class="mb-10 rounded bg-black-#28 p-15">
+                <div
+                  v-if="getMenuType === MenuEnum.HOT_SETTING"  
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -760,9 +837,10 @@
                     </button>
                   </div>
                 </div>
-                <div 
+                <div
                   v-show="currMarkerObj.markerType == MarkerType.VIDEO"
-                  class="mb-10 rounded bg-black-#28 p-15">
+                  class="mb-10 rounded bg-black-#28 p-15"
+                >
                   <div
                     @click.stop="rightOpenOrShrink($event)"
                     class="flex cursor-pointer select-none items-center justify-between"
@@ -789,13 +867,21 @@
                       class="flex h-35 w-full select-none items-center rounded border border-dark bg-black p-2 mb-20"
                       ><div
                         @click.stop="handerVideoSource(VideoSource.LOCAL)"
-                        :class="currMarkerObj.videoSource === VideoSource.LOCAL ? 'bg-blue text-white hover:bg-blue-active' : 'text-black-gray hover:text-white'"
-                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded "
+                        :class="
+                          currMarkerObj.videoSource === VideoSource.LOCAL
+                            ? 'bg-blue text-white hover:bg-blue-active'
+                            : 'text-black-gray hover:text-white'
+                        "
+                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded"
                         >本地上传</div
                       ><div
                         @click.stop="handerVideoSource(VideoSource.LINK)"
-                        :class="currMarkerObj.videoSource === VideoSource.LINK ? 'bg-blue text-white hover:bg-blue-active' : 'text-black-gray hover:text-white'"
-                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded "
+                        :class="
+                          currMarkerObj.videoSource === VideoSource.LINK
+                            ? 'bg-blue text-white hover:bg-blue-active'
+                            : 'text-black-gray hover:text-white'
+                        "
+                        class="flex h-full flex-1 cursor-pointer items-center justify-center rounded"
                         >第三方视频</div
                       ></div
                     >
@@ -804,21 +890,22 @@
                       <button
                         v-if="currMarkerObj.videoSource === VideoSource.LOCAL"
                         @click.stop="handleModalMaterial(MateriaBusType.HOT_MARKER_VIDEO)"
-                        class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base">
+                        class="Button-jTjrsS fToPnQ w-full flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-30 text-base"
+                      >
                         上传视频
                       </button>
                       <div class="mt-20 mb-10 flex"
                         ><div>视频文件：</div><div class="ml-10 self-end text-black-gray"></div
                       ></div>
                       <div
-                        class="relative mb-10 flex h-35 select-none items-center rounded bg-black-border px-10">
-                        
+                        class="relative mb-10 flex h-35 select-none items-center rounded bg-black-border px-10"
+                      >
                         <div class="mx-5 flex-grow truncate text-base text-white">
-                          {{ currMarkerObj.videoName || '请上传视频'}}
+                          {{ currMarkerObj.videoName || '请上传视频' }}
                         </div>
                       </div>
                       <div class="mt-20 mb-10 flex Tip-wfKVt cLnSgJ text-sm text-black-gray">
-                        支持格式：MP4,文件体积不超过100MB
+                        支持格式：MP4,文件体积不超过60MB
                       </div>
                     </div>
                     <!---输入链接-->
@@ -1000,14 +1087,14 @@
         class="pointer-events-none absolute top-70 bottom-10 flex flex-row-reverse items-start"
         style="z-index: 2800; right: 270px"
       >
-        <!-- 图标高级设置 begin-->
+        <!-- 高级设置 begin-->
         <div
           v-show="iconSettingShow"
           class="WidgetItem__Container-jIGPcu kPHASw pointer-events-auto mr-10 max-h-full overflow-y-scroll rounded bg-black py-10 pl-10 pr-4"
           style="width: 200px"
         >
           <div class="mb-10 flex items-center justify-between"
-            >图标高级设置
+            >高级设置
             <svg
               @click.stop="handlerIconSetting"
               width="16"
@@ -1041,23 +1128,7 @@
                   class="custom-slider"
                   v-model:value="currMarkerObj.scale"
                   :min="1"
-                  :max="100"
-                />
-              </div>
-            </div>
-          </div>
-          <div class="mb-10 rounded bg-black-#28 p-10">
-            <div class="mb-10 flex justify-between">
-              图标高度：
-              <div>{{ currMarkerObj.width }}</div>
-            </div>
-            <div class="relative">
-              <div id="headlessui-menu-button-37">
-                <Slider
-                  class="custom-slider"
-                  v-model:value="currMarkerObj.width"
-                  :min="30"
-                  :max="100"
+                  :max="200"
                 />
               </div>
             </div>
@@ -1065,6 +1136,22 @@
           <div class="mb-10 rounded bg-black-#28 p-10">
             <div class="mb-10 flex justify-between">
               图标宽度：
+              <div>{{ currMarkerObj.width }}</div>
+            </div>
+            <div class="relative">
+              <div id="headlessui-menu-button-37">
+                <Slider
+                  class="custom-slider"
+                  v-model:value="currMarkerObj.width"
+                  :min="1"
+                  :max="getMenuType === isIconSetting ? 100 : 2000"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="mb-10 rounded bg-black-#28 p-10">
+            <div class="mb-10 flex justify-between">
+              图标高度：
               <div>{{ currMarkerObj.height }}</div>
             </div>
             <div class="relative">
@@ -1072,8 +1159,8 @@
                 <Slider
                   class="custom-slider"
                   v-model:value="currMarkerObj.height"
-                  :min="30"
-                  :max="100"
+                  :min="1"
+                  :max="getMenuType === isIconSetting ? 100 : 2000"
                 />
               </div>
             </div>
@@ -1116,7 +1203,11 @@
     <!--素材库组件-->
     <MaterialIndex @register="registerMaterialIndex" @success="handleSelectMateriaSuccess" />
     <!--全景列表-->
-    <PanoList @register="registerPanoListIndex" :record="sceneRecord" @success="handleSelectPanoListSuccess" />
+    <PanoList
+      @register="registerPanoListIndex"
+      :record="sceneRecord"
+      @success="handleSelectPanoListSuccess"
+    />
     <!---对话框 Modal-->
     <modalContextHolder />
   </div>
@@ -1153,7 +1244,7 @@
     Menu,
     MenuItem,
     Form,
-    FormItem
+    FormItem,
   } from 'ant-design-vue';
   import { ExclamationCircleOutlined } from '@ant-design/icons-vue';
   import { retrieveVrCategoryAllApi } from '@/api/pano/VrCategoryApi';
@@ -1169,11 +1260,13 @@
     LinkOpenType,
     MarkerType,
     VideoSource,
-    MediaType,
     FileClassified,
     MateriaBusType,
     MateriaUserType,
     RowSelectType,
+    HotFunTypeEnum,
+    MenuEnum,
+    DefaultImageEnum,
   } from '@/enums/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
@@ -1191,7 +1284,14 @@
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const panoramaStore = usePanoramaStoreWithOut();
-  const { getMarkersBySceneId, dragPosition, markersPluginObj, scene } = storeToRefs(panoramaStore);
+  const {
+    getMarkersBySceneId,
+    dragPosition,
+    markersPluginObj,
+    scene,
+    getMenuType,
+    getMarkersByHotType,
+  } = storeToRefs(panoramaStore);
 
   const emit = defineEmits([
     'success',
@@ -1242,6 +1342,22 @@
     videoUrl: null,
     videoSource: VideoSource.LOCAL,
     videoName: null,
+    hotFunType: HotFunTypeEnum.HOTSPOT,
+    pasterAutoPlay: false,
+    pasterCover: null,
+    pasterLoopPlay: false,
+  };
+
+  const defaultImageMarker = {
+    width: 60,
+    height: 60,
+    scale: 100,
+  };
+
+  const defaultElementMarker = {
+    width: 150,
+    height: 150,
+    scale: 100,
   };
 
   nextTick(() => {
@@ -1260,13 +1376,24 @@
   const oldCurrMarkerObj = ref({ ...currMarkerObj.value });
   //用于热点标记排序
   const dragMarkers = ref(getMarkersBySceneId.value);
+  //是否Icon 设置(icon 设置宽高最大100)
+  const isIconSetting = ref(true);
+  const isDragPosition = ref(false);
+
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
+      //不更新数据，防止图片一直闪烁
+      if (isDragPosition.value) {
+        isDragPosition.value = false;
+        return;
+      }
       markerIsChange.value = isFirst.value ? false : true;
+      console.log(isFirst.value)
 
       markerValueChange(newValue, oldCurrMarkerObj.value);
       oldCurrMarkerObj.value = { ...newValue };
+
       setStoreNewCurrMarker();
       if (isFirst.value) {
         isFirst.value = false;
@@ -1283,6 +1410,7 @@
       if (currMarkerObj.value.elementId === newValue.elementId) {
         currMarkerObj.value.pitch = newValue.pitch;
         currMarkerObj.value.yaw = newValue.yaw;
+        isDragPosition.value = true;
       }
     },
     { deep: true },
@@ -1347,10 +1475,26 @@
     let position = panoramaStore.getViewerPosition;
     currMarkerObj.value.yaw = position.yaw;
     currMarkerObj.value.pitch = position.pitch;
+    console.log('添加热点',position.yaw ,position.pitch)
+    //非热点类型功能设置默认数据
+    if (
+      getMenuType.value == MenuEnum.HOT_PASTER_SETTING ||
+      getMenuType.value == MenuEnum.HOT_RULER_SETTING
+    ) {
+      currMarkerObj.value.markerType = MarkerType.NO_OPERATE;
+      currMarkerObj.value.markerWay = MarkerWay.IMAGE;
+      currMarkerObj.value.showTitle = false;
+      currMarkerObj.value.width = defaultElementMarker.width;
+      currMarkerObj.value.height = defaultElementMarker.height;
+      currMarkerObj.value.scale = defaultElementMarker.scale;
+      currMarkerObj.value.hotFunType =
+        getMenuType.value == MenuEnum.HOT_PASTER_SETTING
+          ? HotFunTypeEnum.PASTER
+          : HotFunTypeEnum.RULER;
+    }
 
     setStoreNewCurrMarker();
     addOrUpdateHotMarker({ flag: true });
-
     nextTick(() => {
       redSceneGroupSvgEvent();
     });
@@ -1394,18 +1538,18 @@
       console.log('修改标记', mk);
       markersPluginObj.value.updateMarker(mk);
     }
-    // if (!currMarker.showTitle) {
-    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    // } else {
-    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    // }
-    // if (!currMarker.showTitle) {
-    //   markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
-    // } else {
-    //   markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
-    // }
+    if (!currMarker.showTitle) {
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    } else {
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    }
+    if (!currMarker.showTitle) {
+      markersPluginObj.value.hideMarkerTooltip(currMarker.elementId);
+    } else {
+      markersPluginObj.value.showMarkerTooltip(currMarker.elementId);
+    }
     if (operateObj.saveToScene) {
       const sceneIndex = panoramaStore.getSceneIndex;
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(currMarker);
@@ -1434,8 +1578,6 @@
    * 通用操作标记方法
    */
   function commonOperateMarker(newValue: Object, oldValue: Object) {
-    console.log('通用操作标记方法-新的值', newValue);
-    console.log('通用操作标记方法-旧的值', oldValue);
     const isOldImage =
       oldValue.markerWay == MarkerWay.SYSTEM_ICON || oldValue.markerWay == MarkerWay.IMAGE;
     const isNewImage =
@@ -1445,6 +1587,16 @@
     const isOldText = oldValue.markerWay == MarkerWay.TEXT;
     const isNewVideo = newValue.markerWay == MarkerWay.VIDEO;
     const isOldVideo = oldValue.markerWay == MarkerWay.VIDEO;
+
+    const isImageLayer = newValue.markerWay == MarkerWay.IMAGE_LAYER;
+    const isOldImageLayer = oldValue.markerWay == MarkerWay.IMAGE_LAYER;
+
+    const isVideoLayer = newValue.markerWay == MarkerWay.VIDEO_LAYER;
+    const isOldVideoLayer = oldValue.markerWay == MarkerWay.VIDEO_LAYER;
+
+    const isElementLayer = newValue.markerWay == MarkerWay.ELEMENT_LAYER;
+    const isOldElementLayer = oldValue.markerWay == MarkerWay.ELEMENT_LAYER;
+
 
     if (isOldImage && isNewImage) {
       addOrUpdateHotMarker({ flag: false });
@@ -1459,10 +1611,19 @@
     ) {
       addOrUpdateHotMarker({ flag: false });
       console.log(3);
+    } else if (isImageLayer && isOldImageLayer) {
+      addOrUpdateHotMarker({ flag: false });
+      console.log(4);
+    } else if (isVideoLayer && isOldVideoLayer) {
+      addOrUpdateHotMarker({ flag: false });
+      console.log(5);
+    } else if (isElementLayer && isOldElementLayer) {
+      addOrUpdateHotMarker({ flag: false });
+      console.log(6);
     } else {
       delMarkerPLuginHotMarker();
       addOrUpdateHotMarker({ flag: true });
-      console.log(4);
+      console.log(7);
     }
   }
 
@@ -1477,7 +1638,6 @@
     handerSelectMarker(marker);
     //移动视图以面对特定标记。
     markersPluginObj.value.gotoMarker(marker.elementId, '8rpm').then(() => {
-      // console.log(999)
     });
   }
 
@@ -1537,22 +1697,27 @@
    * 设置类型默认相关的图片
    */
   const setDefaultMarkerIcon = () => {
-    const sceneIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
+    const sceneIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.SCENE_CHANGE);
     defaultMarker.markerWayValue = vrDefaultLogos[sceneIconIndex].logoUrl;
   };
 
   //重置设置
   const resetSetting = () => {
-    currMarkerObj.value.width = defaultMarker.width;
-    currMarkerObj.value.height = defaultMarker.height;
-    currMarkerObj.value.scale = defaultMarker.scale;
+    if (isIconSetting.value) {
+      currMarkerObj.value.width = defaultMarker.width;
+      currMarkerObj.value.height = defaultMarker.height;
+      currMarkerObj.value.scale = defaultMarker.scale;
+    } else {
+      currMarkerObj.value.width = defaultElementMarker.width;
+      currMarkerObj.value.height = defaultElementMarker.height;
+      currMarkerObj.value.scale = defaultElementMarker.scale;
+    }
   };
 
   /**
    * 删除当前标记
    */
   const delHotMarker = () => {
-    console.log('执行delHotMarker');
     panoramaStore.setCurrMarker(currMarkerObj.value);
     emit('delMarker');
     rightFormInfoSwitchStatus.value = false;
@@ -1593,25 +1758,25 @@
   function getLogoType(val) {
     let logoType = '';
     if (val == MarkerType.NO_OPERATE) {
-      logoType = MarkerType.NO_OPERATE;
+      logoType = DefaultImageEnum.NO_OPERATE;
     } else if (
       val == MarkerType.SCENE_CHANGE ||
       val == MarkerType.PRE_SCENE ||
       val == MarkerType.NEXT_SCENE
     ) {
-      logoType = MarkerType.SCENE_CHANGE;
+      logoType = DefaultImageEnum.SCENE_CHANGE;
     } else if (val == MarkerType.LINK) {
-      logoType = MarkerType.LINK;
+      logoType = DefaultImageEnum.LINK;
     } else if (val == MarkerType.PHONE) {
-      logoType = MarkerType.PHONE;
+      logoType = DefaultImageEnum.PHONE;
     } else if (val == MarkerType.TEXT) {
-      logoType = MarkerType.TEXT;
+      logoType = DefaultImageEnum.TEXT;
     } else if (val == MarkerType.ARTICLE) {
-      logoType = MarkerType.ARTICLE;
+      logoType = DefaultImageEnum.ARTICLE;
     } else if (val == MarkerType.VIDEO) {
-      logoType = MarkerType.VIDEO;
+      logoType = DefaultImageEnum.VIDEO;
     } else if (val == MarkerType.MESSAGE_INQUIRY) {
-      logoType = MarkerType.MESSAGE_INQUIRY;
+      logoType = DefaultImageEnum.MESSAGE_INQUIRY;
     }
     return logoType;
   }
@@ -1619,11 +1784,16 @@
    * 热点类型改变事件
    */
   function handlerMarkerTypeChange(val) {
-    let logoType = getLogoType(val);
-    currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
-    currMarkerObj.value.popContent = null;
-    const iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
-    currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    if (currMarkerObj.value.markerWay === MarkerWay.TEXT) {
+      return;
+    }
+    if(currMarkerObj.value.markerWay === MarkerWay.SYSTEM_ICON) {
+      let logoType = getLogoType(val);
+      currMarkerObj.value.linkOpenMethod = LinkOpenType.NEW_WINDOW;
+      currMarkerObj.value.popContent = null;
+      const iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === logoType);
+      currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    }
   }
 
   /**
@@ -1645,15 +1815,71 @@
   function handlerMarkerWayChange(val) {
     let markerType = currMarkerObj.value.markerType;
     //多增加一个条件  val == IMAGE 默认用户系统图，可以自己选择上传文件
-    if (
-      (val == MarkerWay.SYSTEM_ICON || val == MarkerWay.IMAGE) &&
+    if ((val == MarkerWay.SYSTEM_ICON) &&
       (markerType == 'SCENE_CHANGE' || markerType == 'PRE_SCENE' || markerType == 'NEXT_SCENE')
-    ) {
-      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === 'SCENE_CHANGE');
+    ){
+      restPasterVideoCover();
+      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.SCENE_CHANGE);
       currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+      
+    } else if (val == MarkerWay.IMAGE) {
+      restPasterVideoCover();
+      let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.IMAGE_LAYER);
+      currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+      
+    } else if (val == MarkerWay.VIDEO_LAYER  || val == MarkerWay.IMAGE_LAYER) {
+      
+      if(val == MarkerWay.IMAGE_LAYER) {
+        restPasterVideoCover();
+        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.IMAGE_LAYER);
+        currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+        
+      } else {
+        let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.VIDEO_LAYER);
+        currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+
+        let noIconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.NO_COVER_IMAGE);
+        currMarkerObj.value.pasterCover = vrDefaultLogos[noIconIndex].logoUrl;
+      }
+      
+      currMarkerObj.value.width = defaultElementMarker.width;
+      currMarkerObj.value.height = defaultElementMarker.height;
+      currMarkerObj.value.scale = defaultElementMarker.scale;
     } else {
       currMarkerObj.value.markerWayValue = '';
+      restPasterVideoCover();
     }
+
+    setIsIcon(val);
+    resetSetting();
+  }
+
+  function setIsIcon (val) {
+    //设置是否icon 设置区别在于宽度高度的大小设置
+    if (MarkerWay.IMAGE === val || MarkerWay.SYSTEM_ICON === val || MarkerWay.TEXT === val) {
+      isIconSetting.value = true;
+    } else {
+      isIconSetting.value = false;
+    }
+  }
+
+  //重置贴片视频
+  function restPasterVideoCover() {
+    currMarkerObj.value.markerWayValue = '';
+    currMarkerObj.value.pasterCover = null;
+    currMarkerObj.value.pasterAutoPlay = false;
+    currMarkerObj.value.pasterLoopPlay = false;
+  }
+
+  /**
+   * 删除贴片
+   */
+  function deletePasterVideoCover () {
+    restPasterVideoCover();
+    let iconIndex = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.VIDEO_LAYER);
+    currMarkerObj.value.markerWayValue = vrDefaultLogos[iconIndex].logoUrl;
+    let iconIndexCover = vrDefaultLogos.findIndex((item) => item.logoType === DefaultImageEnum.NO_COVER_IMAGE);
+    currMarkerObj.value.pasterCover = vrDefaultLogos[iconIndexCover].logoUrl;
   }
 
   /**
@@ -1661,13 +1887,13 @@
    */
   function handleModalMaterial(busType) {
     let data = {};
-    if (MateriaBusType.HOT_MARKER_ICON === busType) {
+    if (MateriaBusType.HOT_MARKER_ICON === busType || MateriaBusType.VIDEO_PASTER_COVER === busType) {
       data = {
         queryClassified: FileClassified.IMAGE,
         rowSelectType: RowSelectType.RADIO,
         categoryType: MateriaUserType.USER,
       };
-    } else if (MateriaBusType.HOT_MARKER_VIDEO === busType) {
+    } else if (MateriaBusType.HOT_MARKER_VIDEO === busType || MateriaBusType.HOT_VIDEO_PASTER === busType) {
       data = {
         queryClassified: FileClassified.VIDEO,
         rowSelectType: RowSelectType.RADIO,
@@ -1685,13 +1911,19 @@
    */
   function handleSelectMateriaSuccess(rowsData) {
     if (materiaBusType.value == MateriaBusType.HOT_MARKER_ICON) {
-      const isGif = rowsData[0].extendName.toLowerCase() === 'gif';
-      let thumbnail = isGif ? rowsData[0].directUrl : rowsData[0].thumbnail;
+      const isGif = rowsData[0].ext.toLowerCase() === 'gif';
+      let thumbnail = isGif ? rowsData[0].url : rowsData[0].thUrl;
       currMarkerObj.value.markerWayValue = thumbnail;
     } else if (materiaBusType.value == MateriaBusType.HOT_MARKER_VIDEO) {
       let row = rowsData[0];
-      currMarkerObj.value.videoUrl = row.directUrl;
+      currMarkerObj.value.videoUrl = row.url;
       currMarkerObj.value.videoName = row.originalFilename;
+    } else if (materiaBusType.value == MateriaBusType.HOT_VIDEO_PASTER) {
+      let row = rowsData[0];
+      currMarkerObj.value.markerWayValue = row.url;
+    } else if (materiaBusType.value == MateriaBusType.VIDEO_PASTER_COVER) {
+      let row = rowsData[0];
+      currMarkerObj.value.pasterCover = row.thUrl;
     }
   }
 
@@ -1784,11 +2016,12 @@
     tempArticle.value.popContent = value;
   }
 
-  function handerVideoSource(source){
+  function handerVideoSource(source) {
     currMarkerObj.value.videoSource = source;
     currMarkerObj.value.videoUrl = null;
     currMarkerObj.value.videoName = null;
   }
+
 
   /**
    * 表单验证
@@ -1813,13 +2046,17 @@
         createMessage.error('请输入热点文本');
         return false;
       }
-      if (markerObj.markerWay === MarkerWay.VIDEO && !markerObj.markerWayValue) {
+      if (markerObj.markerWay === MarkerWay.IMAGE_LAYER && !markerObj.markerWayValue) {
+        createMessage.error('请选择图片(贴片)');
+        return false;
+      }
+      if (markerObj.markerWay === MarkerWay.VIDEO_LAYER && !markerObj.markerWayValue?.endsWith('.mp4')) {
         createMessage.error('请选择视频');
         return false;
       }
     }
 
-    if (!markerObj.title) {
+    if (!markerObj.title && getMenuType.value === MenuEnum.HOT_SETTING) {
       createMessage.error('请输入热点标题');
       return false;
     }
@@ -1887,7 +2124,6 @@
    */
   function handerSelectMarker(marker) {
     if (marker) {
-      console.log('hot页面点击修改');
       currMarkerObj.value = { ...marker };
       currMarkerObjCopy.value = { ...marker };
     } else {
@@ -1904,6 +2140,8 @@
     isAdd.value = false;
     markerIsChange.value = false;
     isFirst.value = true;
+
+    setIsIcon(currMarkerObj.value.markerWay);
   }
 
   function isAddHot() {
@@ -1972,10 +2210,11 @@
 
     //新增的数据保存至场景里面
     const sceneIndex = panoramaStore.getSceneIndex;
-    console.log('当前场景下标', sceneIndex)
     const marker = currMarkerObj.value;
-    console.log(panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex])
+    console.log(panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex]);
     if (isAdd.value) {
+      // marker.pitch = dragPosition.value.pitch;
+      // marker.yaw = dragPosition.value.yaw;
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(marker);
     } else {
       //修改数据

@@ -15,6 +15,9 @@ export enum MenuEnum {
   RULER_SETTING = 'RULER_SETTING',
   CONTRAST_SETTING = 'CONTRAST_SETTING',
   COMPASS_SETTING = 'COMPASS_SETTING',
+  PASSWORD_SETTING = 'PASSWORD_SETTING',
+  HOT_PASTER_SETTING = 'HOT_PASTER_SETTING',
+  HOT_RULER_SETTING = 'HOT_RULER_SETTING',
 }
 
 /**
@@ -38,6 +41,9 @@ export enum MarkerWay {
   IMAGE = 'IMAGE',
   TEXT = 'TEXT',
   VIDEO = 'VIDEO',
+  IMAGE_LAYER = 'IMAGE_LAYER',
+  VIDEO_LAYER = 'VIDEO_LAYER',
+  ELEMENT_LAYER = 'ELEMENT_LAYER',
 }
 
 /**
@@ -103,7 +109,7 @@ export enum VideoSource {
 }
 
 /**
- * 视频来源
+ * 单选多选
  */
 export enum RowSelectType {
   RADIO = 'radio',
@@ -114,8 +120,14 @@ export enum RowSelectType {
  * 素材业务类型
  */
 export enum MateriaBusType {
+  //图片
   HOT_MARKER_ICON = 'HOT_MARKER_ICON',
+  //视频
   HOT_MARKER_VIDEO = 'HOT_MARKER_VIDEO',
+  //贴片视频
+  HOT_VIDEO_PASTER = 'HOT_VIDEO_PASTER',
+  //视频贴片封面
+  VIDEO_PASTER_COVER = 'VIDEO_PASTER_COVER',
 }
 
 /**
@@ -124,4 +136,38 @@ export enum MateriaBusType {
 export enum MateriaUserType {
   SYSTEM = 'SYSTEM',
   USER = 'USER',
+}
+
+/**
+ * 热点功能类型
+ */
+export enum HotFunTypeEnum {
+  HOTSPOT = 'HOTSPOT',
+  PASTER = 'PASTER',
+  RULER = 'RULER',
+}
+
+/**
+ * 默认图片枚举
+ */
+export enum DefaultImageEnum {
+  SCENE_CHANGE = 'SCENE_CHANGE',
+  PRE_SCENE = 'PRE_SCENE',
+  NEXT_SCENE = 'NEXT_SCENE',
+  LINK = 'LINK',
+  PHONE = 'PHONE',
+  TEXT = 'TEXT',
+  ARTICLE = 'ARTICLE',
+  VIDEO = 'VIDEO',
+  MESSAGE_INQUIRY = 'MESSAGE_INQUIRY',
+  NO_OPERATE = 'NO_OPERATE',
+  INTRODUCE = 'INTRODUCE',
+  SHARE = 'SHARE',
+  MESSAGE = 'MESSAGE',
+  SCENE = 'SCENE',
+
+  NO_COVER_IMAGE = 'NO_COVER_IMAGE',
+  SYSTEM_ICON = 'SYSTEM_ICON',
+  IMAGE_LAYER = 'IMAGE_LAYER',
+  VIDEO_LAYER = 'VIDEO_LAYER',
 }

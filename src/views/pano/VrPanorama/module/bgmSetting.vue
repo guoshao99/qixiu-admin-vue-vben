@@ -106,7 +106,7 @@
             >
 
             <div class="mt-10 flex items-center justify-between"
-              ><div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">文件体积不超过10MB</div
+              ><div class="Tip-wfKVt cLnSgJ text-sm text-black-gray">文件体积不超过20MB</div
               ><button
                 @click.stop="handerOpenModalMaterial"
                 class="Button-jTjrsS fToPnQ flex items-center justify-center rounded outline-none focus:outline-none px-10 text-white bg-blue hover:bg-blue-active h-25 text-sm"
@@ -187,7 +187,7 @@
    * 确定选择素材
    */
   function handleSelectMateriaSuccess(rowsData) {
-    currScene.value.audio = rowsData[0].directUrl;
+    currScene.value.audio = rowsData[0].url;
     currScene.value.audioName = rowsData[0].originalFilename;
   }
 </script>

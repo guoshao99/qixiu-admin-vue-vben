@@ -13,22 +13,22 @@ export interface OssFileInfoInsertOrUpdateForm {
   /**
    * 存储平台
    */
-  storagePlatform: string;
+  platform: string;
 
   /**
    * 基础存储路径
    */
-  storageBasePath: string;
+  basePath: string;
 
   /**
    * 存储路径
    */
-  storagePath: string;
+  path: string;
 
   /**
    * 存储文件名
    */
-  storageFilename: string;
+  filename: string;
 
   /**
    * 原始文件名
@@ -38,12 +38,12 @@ export interface OssFileInfoInsertOrUpdateForm {
   /**
    * 扩展名
    */
-  extendName: string;
+  ext: string;
 
   /**
    * 文件大小
    */
-  fileSize: string;
+  size: string;
 
   /**
    * MD5
@@ -58,7 +58,7 @@ export interface OssFileInfoInsertOrUpdateForm {
   /**
    * 对象存储直链
    */
-  directUrl: string;
+  url: string;
 }
 
 /*

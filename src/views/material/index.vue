@@ -62,31 +62,46 @@
           :rowSelection="rowSelection"
         >
           <template #toolbar>
-            <!--    上传    -->
-            <UploadFile
-              v-if="categoryType == 'USER'"
-              btnTitle="上传文件"
-              :accept="fileAccept"
-              :api="uploadApi"
-              :maxSize="maxSize"
-              :uploadParams="uploadParams"
-              :multiple="rowSelection.type === RowSelectType.CHECKBOX"
-              :maxNumber="rowSelection.type === RowSelectType.CHECKBOX ? 9 : 1"
-              @success="uploadSuccess"
-            />
+            <!--    上传-两个上传组件，一个是分片上传一个是普通组件    -->
+            <div
+              class="global-upload-container"
+              v-if="
+                uploadParams.classified === FileClassified.PANORAMA ||
+                uploadParams.classified === FileClassified.VIDEO
+              "
+            >
+              <GlobalUploader
+                :params="{ classified: uploadParams.classified }"
+                :options="{ accept: fileAccept }"
+                @file-success="uploadSuccess"
+              />
+            </div>
+            <div v-else>
+              <UploadFile
+                v-if="categoryType == 'USER' || categoryType == 'ALL'"
+                btnTitle="上传文件"
+                :accept="fileAccept"
+                :api="uploadApi"
+                :maxSize="maxSize"
+                :uploadParams="uploadParams"
+                :multiple="rowSelection.type === RowSelectType.CHECKBOX"
+                :maxNumber="rowSelection.type === RowSelectType.CHECKBOX ? 9 : 1"
+                @success="uploadSuccess"
+              />
+            </div>
           </template>
           <template #bodyCell="{ record, column }">
             <!-- 自定义显示模板 -->
             <div v-if="column.dataIndex === 'originalFilename'">
               <Image
                 :width="40"
-                :src="record.thumbnail || record.directUrl"
-                v-if="record.mediaType == 'image'"
+                :src="record.thUrl || record.url"
+                v-if="record.contentType == 'image'"
               />
               <Image
                 :width="40"
                 :src="getImageUrl('mp3.png')"
-                v-else-if="record.mediaType == 'audio'"
+                v-else-if="record.contentType == 'audio'"
               />
               <span class="ml-15">{{ record.originalFilename }}</span>
             </div>
@@ -128,7 +143,7 @@
   import { Modal, Input, Image } from 'ant-design-vue';
   import { columnsMate, queryFormSchemaMate } from '@/views/oss/OssFileInfo/data.ts';
   import { BasicTable, useTable } from '@/components/Table';
-  import { UploadFile } from '@/components/Upload';
+  import { UploadFile, GlobalUploader } from '@/components/Upload';
   import { uploadApi } from '@/api/sys/upload';
   import {
     insertCategoryOssFileCategoryApi,
@@ -140,7 +155,7 @@
 
   const { createMessage } = useMessage();
   //文件格式
-  const fileAccept = ref(['jpg', 'jpeg', 'png', 'gif', 'mp3', 'mp4', 'doc', 'pdf']);
+  const fileAccept = ref(['.jpg', '.jpeg', '.png', '.gif', '.mp3', '.mp4', '.doc', '.pdf']);
 
   const maxSize = ref(40);
 
@@ -225,13 +240,13 @@
             maxSize.value = 2;
             break;
           case FileClassified.PANORAMA:
-            maxSize.value = 30;
+            maxSize.value = 150;
             break;
           case FileClassified.AUDIO:
-            maxSize.value = 10;
+            maxSize.value = 20;
             break;
           case FileClassified.VIDEO:
-            maxSize.value = 30;
+            maxSize.value = 60;
             break;
           default:
             maxSize.value = 5;
@@ -257,12 +272,14 @@
    */
   function updateFileAccept() {
     let classified = uploadParams.classified;
-    if (classified == 'image' || classified == 'panorama') {
-      fileAccept.value = ['jpg', 'jpeg', 'png', 'gif'];
+    if (classified == 'image') {
+      fileAccept.value = ['.jpg', '.jpeg', '.png', '.gif'];
+    } else if (classified == 'panorama') {
+      fileAccept.value = ['.jpg', '.jpeg'];
     } else if (classified == 'audio') {
-      fileAccept.value = ['mp3'];
+      fileAccept.value = ['.mp3'];
     } else if (classified == 'video') {
-      fileAccept.value = ['mp4'];
+      fileAccept.value = ['.mp4'];
     }
   }
   /**

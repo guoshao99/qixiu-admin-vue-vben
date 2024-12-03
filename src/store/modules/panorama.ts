@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { store } from '@/store';
-import { MenuEnum, MarkerWay } from '@/enums/panoramaEnum';
+import { MenuEnum, MarkerWay, HotFunTypeEnum } from '@/enums/panoramaEnum';
 
 interface PanoramaObject {
   panoramaData: {};
@@ -11,7 +11,7 @@ interface PanoramaObject {
   scene: {};
   changeHotMarkerWay: '';
   dragPosition: {
-    elementId: null,
+    elementId: null;
     pitch: 0;
     yaw: 0;
   };
@@ -97,12 +97,27 @@ export const panoramaStore = defineStore({
       return markers?.length > 0 ? markers : [];
     },
     /**
+     * 获取当前选中场景的热点标记-通过热点功能类型查找
+     * @param hotFunType 热点功能类型
+     * @returns 热点标记对象
+     */
+    getMarkersByHotType(state) {
+      if (state.menuType === MenuEnum.HOT_SETTING) {
+        return state.scene?.markers.filter((item) => item.hotFunType === HotFunTypeEnum.HOTSPOT);
+      } else if (state.menuType === MenuEnum.HOT_PASTER_SETTING) {
+        return state.scene?.markers.filter((item) => item.hotFunType === HotFunTypeEnum.PASTER);
+      } else if (state.menuType === MenuEnum.HOT_RULER_SETTING) {
+        return state.scene?.markers.filter((item) => item.hotFunType === HotFunTypeEnum.RULER);
+      }
+      return [];
+    },
+    /**
      * 获取当前选中场景的热点标记中的某个热点标记
      * @param elementId 元素id
      * @returns 热点标记对象
      */
     getMarkersByElementId: (state) => (elementId) => {
-      return state.scene?.markers.find(item => item.elementId === elementId);
+      return state.scene?.markers.find((item) => item.elementId === elementId);
     },
     /**
      * 通过elementId获取热点标记下标
@@ -144,7 +159,7 @@ export const panoramaStore = defineStore({
      * 通过场景ID获取单个场景
      */
     getSceneById: (state) => (sceneId) => {
-      const scene = state.panoramaData.vrPanoramaScene.find(item => item.id === sceneId);
+      const scene = state.panoramaData.vrPanoramaScene.find((item) => item.id === sceneId);
       return scene;
     },
     /**
