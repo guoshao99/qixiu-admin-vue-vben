@@ -41,7 +41,7 @@ export function setMarker(currMarker: Object) {
   } else if (currMarker.markerWay == MarkerWay.IMAGE_LAYER) {
     mk.elementLayer = pasterDiv;
   } else if (currMarker.markerWay == MarkerWay.VIDEO_LAYER) {
-    mk.videoLayer = pasterDiv;
+    mk.elementLayer = pasterDiv;
   } else if (currMarker.markerWay == MarkerWay.ELEMENT_LAYER) {
     mk.elementLayer = pasterDiv;
   }
