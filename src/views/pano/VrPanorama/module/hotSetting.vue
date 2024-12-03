@@ -1276,6 +1276,7 @@
     checkedChildren,
     unCheckedChildren,
     hotMarkerTypes,
+    debounce,
   } from '../minix/common';
   import { setMarker } from '../minix/hotMarker';
   import { WangEditor } from '@/components/Editor';
@@ -1383,23 +1384,13 @@
   watch(
     currMarkerObj,
     (newValue, oldValue) => {
-      //不更新数据，防止图片一直闪烁
-      if (isDragPosition.value) {
-        isDragPosition.value = false;
-        return;
+      if (currMarkerObj.value.markerWay === MarkerWay.IMAGE_LAYER 
+      || currMarkerObj.value.markerWay === MarkerWay.VIDEO_LAYER) {
+        debouncedUpdateMarker(newValue);
+      } else {
+        watchUpdateMarker(newValue);
       }
-      markerIsChange.value = isFirst.value ? false : true;
-      console.log(isFirst.value)
-
-      markerValueChange(newValue, oldCurrMarkerObj.value);
-      oldCurrMarkerObj.value = { ...newValue };
-
-      setStoreNewCurrMarker();
-      if (isFirst.value) {
-        isFirst.value = false;
-        return;
-      }
-      isFirst.value = false;
+      
     },
     { deep: true },
   );
@@ -1436,6 +1427,29 @@
     listAllVrDefaultLogoApi().then((result) => {
       vrDefaultLogos = result;
     });
+  }
+
+  // 防抖后的更新函数
+  const debouncedUpdateMarker = debounce(watchUpdateMarker, 800);
+
+  function watchUpdateMarker (newValue) {
+    //不更新数据，防止图片一直闪烁
+    if (isDragPosition.value) {
+      isDragPosition.value = false;
+      return;
+    }
+    markerIsChange.value = isFirst.value ? false : true;
+    console.log(isFirst.value)
+
+    markerValueChange(newValue, oldCurrMarkerObj.value);
+    oldCurrMarkerObj.value = { ...newValue };
+
+    setStoreNewCurrMarker();
+    if (isFirst.value) {
+      isFirst.value = false;
+      return;
+    }
+    isFirst.value = false;
   }
 
   /**
