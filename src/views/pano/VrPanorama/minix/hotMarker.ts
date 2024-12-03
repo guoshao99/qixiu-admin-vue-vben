@@ -26,7 +26,11 @@ export function setMarker(currMarker: Object) {
     },
   };
 
-  const pasterDiv = createCustomiDom(currMarker);
+  //自定义dom
+  let pasterDiv = null;
+  if (MarkerWay.IMAGE_LAYER === currMarker.markerWay || MarkerWay.VIDEO_LAYER === currMarker.markerWay) {
+    pasterDiv = createCustomiDom(currMarker);
+  }
 
   if (currMarker.markerWay == MarkerWay.SYSTEM_ICON || currMarker.markerWay == MarkerWay.IMAGE) {
     mk.image = currMarker.markerWayValue;
@@ -37,7 +41,7 @@ export function setMarker(currMarker: Object) {
   } else if (currMarker.markerWay == MarkerWay.IMAGE_LAYER) {
     mk.elementLayer = pasterDiv;
   } else if (currMarker.markerWay == MarkerWay.VIDEO_LAYER) {
-    mk.elementLayer = pasterDiv;
+    mk.videoLayer = pasterDiv;
   } else if (currMarker.markerWay == MarkerWay.ELEMENT_LAYER) {
     mk.elementLayer = pasterDiv;
   }
@@ -52,6 +56,7 @@ export function setMarker(currMarker: Object) {
  * @returns 贴片div
  */
 function createCustomiDom(currMarker) {
+  console.log('贴片div', currMarker)
   //自定义dom
   let pasterDiv = document.createElement('div');
 
