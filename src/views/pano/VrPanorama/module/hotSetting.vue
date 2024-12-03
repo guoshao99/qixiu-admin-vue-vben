@@ -432,7 +432,7 @@
                       </div>
                     </div>
 
-                    <div class="flex items-center justify-between mt-20"
+                    <!-- <div class="flex items-center justify-between mt-20"
                     v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER">
                       自动播放
                       <Switch
@@ -441,9 +441,9 @@
                         :checked-children="checkedChildren"
                         :un-checked-children="unCheckedChildren"
                       />
-                    </div>
+                    </div> -->
 
-                    <div class="flex items-center justify-between mt-20"
+                    <!-- <div class="flex items-center justify-between mt-20"
                     v-show="currMarkerObj.markerWay == MarkerWay.VIDEO_LAYER">
                       循环播放
                       <Switch
@@ -452,7 +452,7 @@
                         :checked-children="checkedChildren"
                         :un-checked-children="unCheckedChildren"
                       />
-                    </div>
+                    </div> -->
 
                     <!-- 文件选择器 -->
                     <div
