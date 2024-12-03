@@ -2213,8 +2213,8 @@
     const marker = currMarkerObj.value;
     console.log(panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex]);
     if (isAdd.value) {
-      marker.pitch = dragPosition.value.pitch;
-      marker.yaw = dragPosition.value.yaw;
+      // marker.pitch = dragPosition.value.pitch;
+      // marker.yaw = dragPosition.value.yaw;
       panoramaStore.getPanoramaData.vrPanoramaScene[sceneIndex].markers.push(marker);
     } else {
       //修改数据
