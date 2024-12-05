@@ -163,3 +163,14 @@ export function nextMarkerId() {
   const markerId = markerPrefix + nanoid(10);
   return markerId;
 }
+
+// 定义防抖函数
+export function debounce(func, delay) {
+  let timer;
+  return function (...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      func.apply(this, args);
+    }, delay);
+  };
+}
