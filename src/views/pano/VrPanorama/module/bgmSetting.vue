@@ -168,8 +168,9 @@
   const currScene = ref(scene);
 
   function handerRemoveAudio() {
-    currScene.value.audio = null;
-    currScene.value.audioName = null;
+    // 设置为 空字符串，因为mybatis plus 原因不会修改值，临时解决
+    currScene.value.audio = '';
+    currScene.value.audioName = '';
   }
 
   function handerOpenModalMaterial() {
