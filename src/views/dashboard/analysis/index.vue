@@ -18,6 +18,7 @@
     >
       <div style="padding: 20px; text-align: center">
         <div>
+          <h3 style="color: red">提示：服务器配置低，请勿暴力测试，上传大文件</h3>
           <h3>联系微信：18175760278</h3>
           <h3>联系电话：18175760278</h3>
         </div>
