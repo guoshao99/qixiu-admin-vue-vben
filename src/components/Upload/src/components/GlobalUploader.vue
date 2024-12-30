@@ -153,6 +153,9 @@
           if (!params.fileId) {
             params.fileId = chunk.fileInfo?.id || null;
           }
+          if (!params.objectId) {
+            params.objectId = chunk.fileInfo?.objectId || null;
+          }
           return params;
         },
         query: (file, chunk) => {
@@ -340,7 +343,7 @@
         chunk.fileInfo.totalChunks = file.chunks.length;
         chunk.fileInfo.totalSize = file.size;
 
-        mergeFn({ ...chunk.fileInfo })
+        mergeFn({ ...chunk.fileInfo, classified: customParams.classified })
           .then(async (responseData) => {
             statusRemove(file.id);
             if (responseData.code === 200) {
