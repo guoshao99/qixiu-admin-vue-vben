@@ -383,7 +383,7 @@
               return result;
             }
             requestCount++;
-            if (requestCount === 30) {
+            if (requestCount === 50) {
               statusSet(fileId, 'timeout');
               clearInterval(intervalId);
               createMessage.success('制作超时,请刷新重试');
