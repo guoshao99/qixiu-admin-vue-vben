@@ -21,6 +21,10 @@
           <h3 style="color: red">提示：服务器配置低，请勿暴力测试，上传大文件</h3>
           <h3>联系微信：18175760278</h3>
           <h3>联系电话：18175760278</h3>
+          <h3
+            >新版星光云全景系统已升级，请前往新版系统.
+            <a href="https://720.ailemon.cc" target="_blank">去体验新版</a>
+          </h3>
         </div>
         <div>
           <img class="h-80 w-80 cursor-pointer" src="@/assets/images/wx-code.jpg" />
