@@ -1,4 +1,4 @@
-import { MenuEnum, MarkerAction, MarkerWay } from '@/enums/panoramaEnum';
+import { MenuEnum, MarkerAction, MarkerWay } from '@/modules/pano/enum/panoramaEnum';
 
 
 export function setMarker(currMarker: Object) {

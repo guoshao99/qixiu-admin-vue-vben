@@ -143,7 +143,7 @@
   import { ref, nextTick } from 'vue';
   import { Switch } from 'ant-design-vue';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
-  import { FileClassified, MateriaUserType, RowSelectType } from '@/enums/panoramaEnum';
+  import { FileClassified, MateriaUserType, RowSelectType } from '@/modules/pano/enum/panoramaEnum';
   import { storeToRefs } from 'pinia';
   import {
     redSceneGroupSvgEvent,
@@ -195,3 +195,4 @@
 <style scoped>
   @import '../css/pano-design.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

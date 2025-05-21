@@ -1,5 +1,6 @@
 import { BasicColumn, FormSchema } from '@/components/Table';
 import { DescItem } from '@/components/Description';
+import { panoMenuOptions }  from '@/modules/pano/panoConstant';
 
 /**
  * 表格列
@@ -34,11 +35,18 @@ export const columns: BasicColumn[] = [
     title: '菜单类型',
     dataIndex: 'menuType',
     width: 80,
+    customRender: ({ record }) => {
+      const os = panoMenuOptions.find((os) => os.value === record.menuType);
+      return os?.label;
+    },
   },
   {
     title: '菜单状态',
     dataIndex: 'status',
     width: 80,
+    customRender: ({ record }) => {
+      return record.status === 1 ? '启用' : '禁用';
+    },
   },
   {
     title: '创建时间',
@@ -54,41 +62,6 @@ export const queryFormSchema: FormSchema[] = [
   {
     field: 'menuName',
     label: '菜单名称',
-    component: 'Input',
-    componentProps: {},
-    colProps: { span: 8 },
-  },
-  {
-    field: 'menuImg',
-    label: '菜单图片',
-    component: 'Input',
-    componentProps: {},
-    colProps: { span: 8 },
-  },
-  {
-    field: 'menuImgAlt',
-    label: '菜单图片',
-    component: 'Input',
-    componentProps: {},
-    colProps: { span: 8 },
-  },
-  {
-    field: 'menuSort',
-    label: '排序',
-    component: 'Input',
-    componentProps: {},
-    colProps: { span: 8 },
-  },
-  {
-    field: 'prompt',
-    label: '提示文字',
-    component: 'Input',
-    componentProps: {},
-    colProps: { span: 8 },
-  },
-  {
-    field: 'menuType',
-    label: '菜单类型',
     component: 'Input',
     componentProps: {},
     colProps: { span: 8 },
@@ -130,6 +103,9 @@ export const retrieveDetailFormSchema: DescItem[] = [
   {
     field: 'status',
     label: '菜单状态',
+    render: (_, record) => {
+      return record.status === 1 ? '启用' : '禁用';
+    },
   },
   {
     field: 'prompt',
@@ -138,6 +114,10 @@ export const retrieveDetailFormSchema: DescItem[] = [
   {
     field: 'menuType',
     label: '菜单类型',
+    render: (_, record) => {
+      const os = panoMenuOptions.find((os) => os.value === record.menuType);
+      return os?.label;
+    },
   },
   {
     field: 'createdAt',

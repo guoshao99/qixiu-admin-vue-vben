@@ -34,7 +34,7 @@
           <Col :span="formAttr.span">
             <FormItem label="所属书架" name="bookshelfId">
               <Select v-model:value="formState.bookshelfId" placeholder="请选择所属书架">
-                <SelectOption :value="item.id" v-for="(item, index) in bookshelfList">
+                <SelectOption :value="item.id" v-for="(item, index) in bookshelfList" :key="item.id">
                   {{ item.name }}
                 </SelectOption>
               </Select>
@@ -42,9 +42,9 @@
           </Col>
           <Col :span="formAttr.span">
             <FormItem label="预览效果" name="viewEffect">
-              <Select v-model:value="formState.viewEffect" placeholder="请选择预览效果" disabled>
+              <Select v-model:value="formState.viewEffect" placeholder="请选择预览效果">
                 <SelectOption :value="ViewEffectEnum.TURN_BOOK">翻书</SelectOption>
-                <SelectOption :value="ViewEffectEnum.SLIDE_UP_DOWN">上下滑动</SelectOption>
+                <!-- <SelectOption :value="ViewEffectEnum.SLIDE_UP_DOWN">上下滑动</SelectOption> -->
               </Select>
             </FormItem>
           </Col>
@@ -397,7 +397,7 @@
   import MaterialIndex from '@/views/material/index.vue';
   import { useModal } from '@/components/Modal';
   import { useMessage } from '@/hooks/web/useMessage';
-  import { FileClassified, MateriaUserType, RowSelectType } from '@/enums/panoramaEnum';
+  import { FileClassified, MateriaUserType, RowSelectType } from '@/modules/pano/enum/panoramaEnum';
   import {
     insertElectronicAlbumApi,
     updateElectronicAlbumApi,
@@ -667,3 +667,4 @@
     }
   }
 </style>
+@/modules/pano/enum/panoramaEnum

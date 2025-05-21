@@ -1253,7 +1253,7 @@
   import 'jquery-ui-dist/jquery-ui';
   import { nanoid } from 'nanoid';
   import { storeToRefs } from 'pinia';
-  import { MenuEnum, MarkerAction, MarkerWay, DictUnderline } from '@/enums/panoramaEnum';
+  import { MenuEnum, MarkerAction, MarkerWay, DictUnderline } from '@/modules/pano/enum/panoramaEnum';
   import { redSceneGroupSvgEvent, nextMarkerId } from './minix/common';
   import { setMarker } from './minix/hotMarker';
 
@@ -2530,3 +2530,4 @@
 <style scoped>
   @import './css/pano-design.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

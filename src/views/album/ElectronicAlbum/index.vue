@@ -63,7 +63,7 @@
   import ElectronicAlbumDetailDrawer from './detail-drawer.vue';
   import ElectronicAlbumUpdateDrawer from './update-drawer.vue';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
-  import { DictUnderline } from '@/enums/panoramaEnum';
+  import { DictUnderline } from '@/modules/pano/enum/panoramaEnum';
 
   // 查看详情
   const [registerDetailDrawer, { openDrawer: openDetailDrawer }] = useDrawer();
@@ -157,3 +157,4 @@
     recordId.value = null;
   }
 </script>
+@/modules/pano/enum/panoramaEnum

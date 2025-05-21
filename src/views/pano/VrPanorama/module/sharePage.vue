@@ -169,7 +169,7 @@
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
   import MaterialIndex from '@/views/material/index.vue';
   import staticLogo from '@/assets/images/logo.png';
-  import { DictUnderline } from '@/enums/panoramaEnum';
+  import { DictUnderline } from '@/modules/pano/enum/panoramaEnum';
 
   // 素材库组件弹窗
   const [registerMaterialIndex, { openModal: openModalMaterialIndex }] = useModal();
@@ -244,3 +244,4 @@
   @import '../css/share.scss';
   @import '../css/pano-design.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

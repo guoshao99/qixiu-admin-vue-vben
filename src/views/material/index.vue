@@ -151,7 +151,7 @@
   } from '@/api/oss/OssFileCategoryApi';
   import { fileListOssFileInfoApi } from '@/api/oss/OssFileInfoApi';
   import { useMessage } from '@/hooks/web/useMessage';
-  import { FileClassified, RowSelectType } from '@/enums/panoramaEnum';
+  import { FileClassified, RowSelectType } from '@/modules/pano/enum/panoramaEnum';
 
   const { createMessage } = useMessage();
   //文件格式
@@ -346,3 +346,4 @@
 <style scoped>
   @import './index.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

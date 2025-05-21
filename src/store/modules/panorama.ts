@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { store } from '@/store';
-import { MenuEnum, MarkerWay, HotFunTypeEnum } from '@/enums/panoramaEnum';
+import { MenuEnum, MarkerWay, HotFunTypeEnum } from '@/modules/pano/enum/panoramaEnum';
 
 interface PanoramaObject {
   panoramaData: {};
