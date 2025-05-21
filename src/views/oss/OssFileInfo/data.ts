@@ -112,13 +112,6 @@ export const queryFormSchema: FormSchema[] = [
     colProps: { span: 8 },
   },
   {
-    field: 'ext',
-    label: '扩展名',
-    component: 'Input',
-    componentProps: {},
-    colProps: { span: 8 },
-  },
-  {
     field: 'classified',
     label: '文件类别',
     component: 'Input',
