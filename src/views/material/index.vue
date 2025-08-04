@@ -71,7 +71,10 @@
               "
             >
               <GlobalUploader
-                :params="{ classified: uploadParams.classified }"
+                :params="{
+                  classified: uploadParams.classified,
+                  fileCategoryId: uploadParams.fileCategoryId,
+                }"
                 :options="{ accept: fileAccept }"
                 @file-success="uploadSuccess"
               />
