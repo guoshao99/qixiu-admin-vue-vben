@@ -48,7 +48,12 @@
 ![](.readme_static/4.jpg)
 
 ## 微信
-<img src=".readme_static/wechat.jpg" width="250" style="display:inline-block;margin-right:10px;">
+<img src=".readme_static/wechat.jpg" width="250" 
+style="display:inline-block;margin-right:10px;">
+
+## 微信公众号
+<img src=".readme_static/qrcode.jpg" width="250" 
+style="display:inline-block;margin-right:10px;">
 
 ## 捐助
 如果觉得本项目对你有帮助，请作者喝杯咖啡吧~
