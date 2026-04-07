@@ -19,6 +19,9 @@ export const columns: BasicColumn[] = [
     title: '预览效果',
     dataIndex: 'viewEffect',
     width: 80,
+    customRender: ({ record }) => {
+      return record.viewEffect === 'TURN_BOOK' ? '翻书' : '';
+    },
   },
   {
     title: '作者昵称',
@@ -67,7 +70,7 @@ export const queryFormSchema: FormSchema[] = [
     componentProps: {
       options: [
         { label: '翻书', value: 'TURN_BOOK' },
-        { label: '上下滑动', value: 'SLIDE_UP_DOWN' },
+        // { label: '上下滑动', value: 'SLIDE_UP_DOWN' },
       ],
     },
     colProps: { span: 8 },

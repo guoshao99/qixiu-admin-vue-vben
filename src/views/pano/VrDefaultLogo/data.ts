@@ -15,6 +15,7 @@ export const columns: BasicColumn[] = [
     title: '类型',
     dataIndex: 'logoType',
     width: 80,
+    helpMessage: '用于开发人员识别',
   },
   {
     title: '备注',
@@ -45,7 +46,7 @@ export const queryFormSchema: FormSchema[] = [
     colProps: { span: 8 },
   },
   {
-    field: 'logoTypy',
+    field: 'logoType',
     label: '类型',
     component: 'Input',
     componentProps: {},

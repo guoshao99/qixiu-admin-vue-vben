@@ -2755,7 +2755,7 @@
     checkedChildren,
     unCheckedChildren
   } from '../minix/common';
-  import { DefaultImageEnum } from '@/enums/panoramaEnum';
+  import { DefaultImageEnum } from '@/modules/pano/enum/panoramaEnum';
 
   const { createMessage } = useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -3181,3 +3181,4 @@
   @import '../css/pano-design.scss';
   @import '../css/globalSetting.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

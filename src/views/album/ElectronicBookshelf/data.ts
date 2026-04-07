@@ -18,7 +18,7 @@ export const columns: BasicColumn[] = [
   },
   {
     title: '书架描述',
-    dataIndex: 'describe',
+    dataIndex: 'bookshelfDesc',
     width: 80,
   },
   {
@@ -66,7 +66,7 @@ export const retrieveDetailFormSchema: DescItem[] = [
     label: '封面图',
   },
   {
-    field: 'describe',
+    field: 'bookshelfDesc',
     label: '书架描述',
   },
   {
@@ -110,7 +110,7 @@ export const insertOrUpdateFormSchema: FormSchema[] = [
     },
   },
   {
-    field: 'describe',
+    field: 'bookshelfDesc',
     label: '书架描述',
     required: false,
     component: 'InputTextArea',

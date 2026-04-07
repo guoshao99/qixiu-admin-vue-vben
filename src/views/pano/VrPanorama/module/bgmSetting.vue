@@ -143,7 +143,7 @@
   import { ref, nextTick } from 'vue';
   import { Switch } from 'ant-design-vue';
   import { usePanoramaStoreWithOut } from '@/store/modules/panorama';
-  import { FileClassified, MateriaUserType, RowSelectType } from '@/enums/panoramaEnum';
+  import { FileClassified, MateriaUserType, RowSelectType } from '@/modules/pano/enum/panoramaEnum';
   import { storeToRefs } from 'pinia';
   import {
     redSceneGroupSvgEvent,
@@ -168,8 +168,9 @@
   const currScene = ref(scene);
 
   function handerRemoveAudio() {
-    currScene.value.audio = null;
-    currScene.value.audioName = null;
+    // 设置为 空字符串，因为mybatis plus 原因不会修改值，临时解决
+    currScene.value.audio = '';
+    currScene.value.audioName = '';
   }
 
   function handerOpenModalMaterial() {
@@ -194,3 +195,4 @@
 <style scoped>
   @import '../css/pano-design.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

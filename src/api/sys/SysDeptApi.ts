@@ -9,10 +9,10 @@ enum Api {
 /**
  * 部门-分页列表
  */
-export const listSysDeptApi = async () => {
+export const listSysDeptApi = async (queryForm: any) => {
   const res = await defHttp.get<SysDeptApiResult[]>({
     url: Api.REST,
-    // 没有入参
+    params: queryForm,
   });
   return list2Tree(res);
 };

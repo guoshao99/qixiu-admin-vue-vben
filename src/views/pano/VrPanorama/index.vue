@@ -89,7 +89,7 @@
   import VrPanoDesign from './pano-design.vue';
   import { notification } from 'ant-design-vue';
   import { listByUnderCaseKeySysDataDictApi } from '@/api/sys/SysDataDictApi';
-  import { DictUnderline } from '@/enums/panoramaEnum';
+  import { DictUnderline } from '@/modules/pano/enum/panoramaEnum';
   import { useMessage } from '@/hooks/web/useMessage';
 
   const { createMessage } = useMessage();
@@ -226,3 +226,4 @@
     return obj.categoryName;
   }
 </script>
+@/modules/pano/enum/panoramaEnum

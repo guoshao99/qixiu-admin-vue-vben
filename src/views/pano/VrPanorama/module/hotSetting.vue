@@ -1267,7 +1267,7 @@
     HotFunTypeEnum,
     MenuEnum,
     DefaultImageEnum,
-  } from '@/enums/panoramaEnum';
+  } from '@/modules/pano/enum/panoramaEnum';
   import {
     redSceneGroupSvgEvent,
     rightFormInfoOpenOrFold,
@@ -2245,3 +2245,4 @@
   @import '../css/pano-design.scss';
   @import '../css/hotSetting.scss';
 </style>
+@/modules/pano/enum/panoramaEnum

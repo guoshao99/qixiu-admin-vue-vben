@@ -127,7 +127,7 @@
         //只能选择单个文件
         singleFile: true,
         // 并发上传数，默认 3。
-        simultaneousUploads: 3,
+        simultaneousUploads: 2,
         headers: {
           // 需要携带token信息，当然看各项目情况具体定义
           Authorization: getToken(),
@@ -152,6 +152,9 @@
           }
           if (!params.fileId) {
             params.fileId = chunk.fileInfo?.id || null;
+          }
+          if (!params.objectId) {
+            params.objectId = chunk.fileInfo?.objectId || null;
           }
           return params;
         },
@@ -340,7 +343,11 @@
         chunk.fileInfo.totalChunks = file.chunks.length;
         chunk.fileInfo.totalSize = file.size;
 
-        mergeFn({ ...chunk.fileInfo })
+        mergeFn({
+          ...chunk.fileInfo,
+          classified: customParams.classified,
+          fileCategoryId: customParams.fileCategoryId,
+        })
           .then(async (responseData) => {
             statusRemove(file.id);
             if (responseData.code === 200) {
@@ -383,7 +390,7 @@
               return result;
             }
             requestCount++;
-            if (requestCount === 30) {
+            if (requestCount === 100) {
               statusSet(fileId, 'timeout');
               clearInterval(intervalId);
               createMessage.success('制作超时,请刷新重试');
