@@ -2,13 +2,13 @@
 
 ## 星光云全景系统源码
 
-<h3 align="center">
-  系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
-  星光云全景V2系统体验地址：https://vr.ailemon.cc/manager
-  账号：18175760278
-  密码：12345678
-  获取源码联系微信：2549789059
-</h3>
+系统简介CSDN：https://blog.csdn.net/qq_34523482/article/details/140058675
+
+星光云全景V2系统体验地址：https://vr.ailemon.cc/manager
+
+账号：18175760278
+
+密码：12345678
 
 
 ## 项目说明
@@ -36,15 +36,26 @@
     pnpm install
     npm run dev
     ```
-5. 浏览器访问http://127.0.0.1:5173 ，就能看到后台管理页面了，默认账户密码`admin admin`
+5. 浏览器访问http://127.0.0.1:5173 ，就能看到后台管理页面了，默认账户密码`admin 12345678`
 
+
+## 演示效果图
+![](.readme_static/1.jpg)
+![](.readme_static/2.jpg)
+![](.readme_static/3.jpg)
+![](.readme_static/4.jpg)
+
+## 微信
+<img src=".readme_static/wechat.jpg" width="250" style="display:inline-block;margin-right:10px;">
+
+## 捐助
+如果觉得本项目对你有帮助，请作者喝杯咖啡吧~
+<img src=".readme_static/wechatpay.jpg" width="250" style="display:inline-block;margin-right:10px;">
+<img src=".readme_static/alipay.jpg" width="250" style="display:inline-block;">
 
 ## License
 [MIT](./LICENSE)
 
+## 邮箱
 
-## 演示效果图
-![](.readme_static/helio-admin-vue-vben-1.JPG)
-![](.readme_static/helio-admin-vue-vben-2.JPG)
-![](.readme_static/helio-admin-vue-vben-3.JPG)
-
+邮箱: 2549789059@qq.com
