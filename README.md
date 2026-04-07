@@ -10,6 +10,8 @@
 
 密码：12345678
 
+获取源码联系微信：2549789059
+
 
 ## 项目说明
 基于[Vue Vben Admin](https://github.com/anncwb/vue-vben-admin/) 改造适配的后台管理前端模板，开箱即用
